@@ -1,0 +1,35 @@
+# Vocabulary entry schema version
+schema: vocabulary/v1
+
+# Globally unique, immutable UUIDv4
+id: "<entry-uuid>"
+
+# English word or expression
+term: "<term>"
+
+# IPA transcription
+pronunciation: "/.../"
+
+# List of meanings
+senses:
+  # Each meaning has its own globally unique UUIDv4
+  - id: "<sense-uuid>"
+
+    # Part of speech: noun, verb, adjective, adverb, etc.
+    pos: "<part-of-speech>"
+
+    # Definition in English
+    definition: "<definition>"
+
+    # Example sentences in English
+    # {{...}} marks the word or its inflected form
+    examples:
+      - "Example with {{highlighted word}}."
+      - "Another example with {{highlighted word}}."
+
+  # Repeat this block for additional meanings
+  - id: "<another-sense-uuid>"
+    pos: "<part-of-speech>"
+    definition: "<definition>"
+    examples:
+      - "Example with {{highlighted word}}."

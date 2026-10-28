@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ entry.term }}</title>
+</head>
+<body>
+    <main data-schema="{{ entry.schema }}"
+          data-id="{{ entry.id }}">
+
+        <h1>{{ entry.term }}</h1>
+        <p>{{ entry.pronunciation }}</p>
+
+        {% for sense in entry.senses %}
+        <section data-id="{{ sense.id }}">
+            <p>{{ sense.definition }}</p>
+
+            <ul>
+                {% for example in sense.examples %}
+                <li>{{ example }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endfor %}
+
+    </main>
+</body>
+</html>
