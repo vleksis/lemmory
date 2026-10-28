@@ -140,3 +140,253 @@ pub fn render_entry(entry: &Entry) -> Result<String, minijinja::Error> {
     env.get_template("entry.html")?
         .render(context!(entry => Serde(entry)))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn get_entry_preserves_yaml_fields() {
+        let yaml = include_str!("../tests/fixtures/entry.yaml");
+        let entry = get_entry(yaml.as_bytes()).unwrap();
+
+        assert_eq!(entry.schema.0, "vocabulary/v1");
+        assert_eq!(
+            entry.id.0.to_string(),
+            "00000000-0000-4000-8000-000000000001"
+        );
+        assert_eq!(entry.term, "light");
+        assert_eq!(entry.pronunciation, "/laɪt/");
+        assert_eq!(entry.senses.len(), 2);
+
+        let expected_senses = [
+            (
+                "00000000-0000-4000-8000-000000000002",
+                "noun",
+                "Something that makes things visible.",
+                ["Turn on the {{light}}.", "The {{light}} is bright."],
+            ),
+            (
+                "00000000-0000-4000-8000-000000000003",
+                "adjective",
+                "Not heavy.",
+                ["This bag is {{light}}.", "Pack {{light}} clothes."],
+            ),
+        ];
+        for (sense, (id, pos, definition, examples)) in entry.senses.iter().zip(expected_senses) {
+            assert_eq!(sense.id.0.to_string(), id);
+            assert_eq!(sense.pos, pos);
+            assert_eq!(sense.definition, definition);
+            assert_eq!(sense.examples, examples);
+        }
+    }
+
+    #[test]
+    fn get_entry_rejects_malformed_yaml() {
+        let yaml = include_str!("../tests/fixtures/malformed-yaml.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    }
+
+    #[test]
+    fn get_entry_rejects_invalid_entry_id() {
+        let yaml = include_str!("../tests/fixtures/malformed-entry-id.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    }
+
+    #[test]
+    fn get_entry_rejects_invalid_sense_id() {
+        let yaml = include_str!("../tests/fixtures/malformed-sense-id.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    }
+
+    #[test]
+    fn get_entry_rejects_missing_pronunciation() {
+        let yaml = include_str!("../tests/fixtures/malformed-missing-pronunciation.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    }
+
+    #[test]
+    fn get_entry_rejects_unknown_field() {
+        let yaml = include_str!("../tests/fixtures/malformed-unknown-field.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    }
+
+    #[test]
+    fn get_entry_rejects_empty_term() {
+        let yaml = include_str!("../tests/fixtures/malformed-empty-term.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::EmptyTerm)
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_leading_term_whitespace() {
+        let yaml = include_str!("../tests/fixtures/malformed-leading-term-whitespace.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::UntrimmedTerm)
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_trailing_term_whitespace() {
+        let yaml = include_str!("../tests/fixtures/malformed-trailing-term-whitespace.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::UntrimmedTerm)
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_empty_senses() {
+        let yaml = include_str!("../tests/fixtures/malformed-empty-senses.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::EmptySenses)
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_empty_definition() {
+        let yaml = include_str!("../tests/fixtures/malformed-empty-definition.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::EmptyDefinition { sense_id })
+                    if *sense_id == expected_id
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_leading_definition_whitespace() {
+        let yaml = include_str!("../tests/fixtures/malformed-leading-definition-whitespace.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::UntrimmedDefinition { sense_id })
+                    if *sense_id == expected_id
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_trailing_definition_whitespace() {
+        let yaml = include_str!("../tests/fixtures/malformed-trailing-definition-whitespace.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::UntrimmedDefinition { sense_id })
+                    if *sense_id == expected_id
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn get_entry_rejects_empty_second_definition() {
+        let yaml = include_str!("../tests/fixtures/malformed-empty-second-definition.yaml");
+        let error = get_entry(yaml.as_bytes()).unwrap_err();
+        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000003").unwrap());
+
+        assert!(
+            matches!(
+                &error,
+                ParseEntryError::Validation(ValidationError::EmptyDefinition { sense_id })
+                    if *sense_id == expected_id
+            ),
+            "{error:?}",
+        );
+    }
+
+    #[test]
+    fn validate_ids_accepts_unique_ids() {
+        let yaml = include_str!("../tests/fixtures/valid-entries.yaml");
+        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+
+        validate_ids(&entries).unwrap();
+    }
+
+    #[test]
+    fn validate_ids_rejects_duplicate_entry_ids() {
+        let yaml = include_str!("../tests/fixtures/malformed-duplicate-entry-ids.yaml");
+        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let duplicate_id =
+            EntryId(Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap());
+
+        assert_eq!(
+            validate_ids(&entries),
+            Err(ValidationError::DuplicateEntryId { id: duplicate_id }),
+        );
+    }
+
+    #[test]
+    fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
+        let yaml =
+            include_str!("../tests/fixtures/malformed-duplicate-sense-ids-within-entry.yaml");
+        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let duplicate_id =
+            SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
+
+        assert_eq!(
+            validate_ids(&entries),
+            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
+        );
+    }
+
+    #[test]
+    fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
+        let yaml =
+            include_str!("../tests/fixtures/malformed-duplicate-sense-ids-across-entries.yaml");
+        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let duplicate_id =
+            SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
+
+        assert_eq!(
+            validate_ids(&entries),
+            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
+        );
+    }
+}
