@@ -2,7 +2,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use clap::{Parser, Subcommand};
-use lemmory::{Entry, render_entry, validate};
+use lemmory::{Entry, get_entry, render_entry};
 
 #[derive(Parser)]
 #[command(name = "lemmory", version, about)]
@@ -25,15 +25,11 @@ fn main() {
                 .iter()
                 .map(|path| {
                     let bytes = fs::read(path).unwrap();
-                    yaml_serde::from_slice(&bytes).unwrap()
+                    get_entry(&bytes).unwrap()
                 })
                 .collect();
 
-            if validate(&entries).is_ok() {
-                println!("{:?}", entries);
-            } else {
-                println!("Something bad has happened")
-            }
+            println!("{:?}", entries);
         }
         Command::Html { path } => {
             let bytes = fs::read(path).unwrap();

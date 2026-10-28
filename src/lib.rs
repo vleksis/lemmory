@@ -68,7 +68,7 @@ fn validate_sense(sense: &Sense) -> Result<(), anyhow::Error> {
     Ok(())
 }
 
-pub fn validate(entries: &Vec<Entry>) -> Result<(), anyhow::Error> {
+pub fn validate_ids(entries: &Vec<Entry>) -> Result<(), anyhow::Error> {
     let is_entry_id_uniq = {
         let mut seen = HashSet::new();
         entries.iter().all(|e| seen.insert(e.id))
@@ -90,11 +90,14 @@ pub fn validate(entries: &Vec<Entry>) -> Result<(), anyhow::Error> {
         bail!("Sense ids are not unique");
     }
 
-    for entry in entries {
-        validate_entry(entry)?;
-    }
-
     Ok(())
+}
+
+pub fn get_entry(bytes: &[u8]) -> Result<Entry, anyhow::Error> {
+    let entry: Entry = yaml_serde::from_slice(bytes)?;
+    validate_entry(&entry)?;
+
+    Ok(entry)
 }
 
 pub fn render_entry(entry: &Entry) -> Result<String, minijinja::Error> {
