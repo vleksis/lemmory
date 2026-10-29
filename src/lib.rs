@@ -1,9 +1,11 @@
 use std::collections::HashSet;
 use std::fmt;
 
+use minijinja::Environment;
+use minijinja::context;
 use minijinja::value::Serde;
-use minijinja::{Environment, context};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
+use serde::Serialize;
 use thiserror::Error;
 use uuid::Uuid;
 

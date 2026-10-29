@@ -1,8 +1,11 @@
 use std::fs;
 use std::path::PathBuf;
 
-use clap::{Parser, Subcommand};
-use lemmory::{Entry, get_entry, render_entry};
+use clap::Parser;
+use clap::Subcommand;
+use lemmory::Entry;
+use lemmory::get_entry;
+use lemmory::render_entry;
 
 #[derive(Parser)]
 #[command(name = "lemmory", version, about)]
