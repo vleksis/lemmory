@@ -36,7 +36,7 @@ pub struct Schema(String);
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Sense {
     id: SenseId,
-    pos: String,
+    pos: Pos,
     definition: String,
     examples: Vec<String>,
 }
@@ -48,6 +48,28 @@ pub struct SenseId(Uuid);
 impl fmt::Display for SenseId {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.0.fmt(f)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Pos {
+    Noun,
+    Verb,
+    Adverb,
+    Adjective,
+}
+
+impl fmt::Display for Pos {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let s = match self {
+            Pos::Noun => "noun",
+            Pos::Verb => "verb",
+            Pos::Adverb => "adverb",
+            Pos::Adjective => "adjective",
+        };
+
+        s.fmt(f)
     }
 }
 
@@ -177,7 +199,7 @@ mod tests {
         ];
         for (sense, (id, pos, definition, examples)) in entry.senses.iter().zip(expected_senses) {
             assert_eq!(sense.id.0.to_string(), id);
-            assert_eq!(sense.pos, pos);
+            assert_eq!(sense.pos.to_string(), pos);
             assert_eq!(sense.definition, definition);
             assert_eq!(sense.examples, examples);
         }
