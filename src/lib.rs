@@ -131,7 +131,7 @@ fn validate_sense(sense: &Sense) -> Result<(), ValidationError> {
     Ok(())
 }
 
-pub fn validate_ids(entries: &Vec<Entry>) -> Result<(), ValidationError> {
+pub fn validate_ids(entries: &[Entry]) -> Result<(), ValidationError> {
     let mut entry_ids = HashSet::new();
     for entry in entries {
         if !entry_ids.insert(entry.id) {
