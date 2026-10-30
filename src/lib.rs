@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::fmt;
+use std::fmt::Write;
 
 use minijinja::Environment;
 use minijinja::context;
@@ -17,6 +18,19 @@ pub struct Entry {
     term: String,
     pronunciation: String,
     senses: Vec<Sense>,
+}
+
+impl Entry {
+    pub fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
+        self.senses.iter().map(|s| SenseView {
+            id: s.id,
+            term: &self.term,
+            pronunciation: &self.pronunciation,
+            pos: s.pos,
+            definition: &s.definition,
+            examples: &s.examples,
+        })
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -49,6 +63,15 @@ impl fmt::Display for SenseId {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.0.fmt(f)
     }
+}
+
+pub struct SenseView<'a> {
+    pub id: SenseId,
+    pub term: &'a str,
+    pub pronunciation: &'a str,
+    pub pos: Pos,
+    pub definition: &'a str,
+    pub examples: &'a [String],
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -163,6 +186,21 @@ pub fn render_entry(entry: &Entry) -> Result<String, minijinja::Error> {
 
     env.get_template("entry.html")?
         .render(context!(entry => Serde(entry)))
+}
+
+pub fn export_tsv<'a>(senses: impl IntoIterator<Item = SenseView<'a>>) -> String {
+    let mut result = String::new();
+
+    for s in senses {
+        writeln!(
+            result,
+            "{}\t{}\t{}\t{}\t{}",
+            s.id, s.term, s.pronunciation, s.pos, s.definition,
+        )
+        .unwrap();
+    }
+
+    result
 }
 
 #[cfg(test)]
