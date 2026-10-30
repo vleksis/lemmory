@@ -1,6 +1,11 @@
 use std::fs;
+use std::io;
+use std::io::Write;
+use std::path::Path;
 use std::path::PathBuf;
 
+use anyhow::Context;
+use anyhow::Result;
 use anyhow::bail;
 use clap::Parser;
 use clap::Subcommand;
@@ -34,23 +39,33 @@ enum Command {
     },
 }
 
-fn check_recursive(paths: &[PathBuf], recursive: bool) -> Result<(), anyhow::Error> {
-    if !recursive && !paths.iter().all(|p| p.is_file()) {
-        bail!("Wrong input");
-    }
-
-    Ok(())
-}
-
-fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>, anyhow::Error> {
-    check_recursive(paths, recursive)?;
-
+fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
     let mut files = Vec::new();
     for path in paths {
+        let metadata =
+            fs::metadata(path).with_context(|| format!("Failed to inspect {}", path.display()))?;
+
+        if metadata.is_file() {
+            files.push(path.clone());
+            continue;
+        }
+
+        if !metadata.is_dir() {
+            bail!("{} is not a regular file or directory", path.display());
+        }
+
+        if !recursive {
+            bail!(
+                "{} is a directory; use -r or --recursive to include directories",
+                path.display()
+            );
+        }
+
         for entry in WalkDir::new(path) {
-            let entry = entry.unwrap();
+            let entry = entry
+                .with_context(|| format!("Failed to traverse directory {}", path.display()))?;
             if entry.file_type().is_file() {
-                files.push(entry.path().to_owned());
+                files.push(entry.into_path());
             }
         }
     }
@@ -58,45 +73,43 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>, any
     Ok(files)
 }
 
-fn load_entries(files: &[PathBuf]) -> Result<Vec<Entry>, anyhow::Error> {
-    files
-        .iter()
-        .map(|f| -> Result<_, anyhow::Error> {
-            let bytes = std::fs::read(f)?;
-            let entry = get_entry(&bytes)?;
-            Ok(entry)
-        })
-        .collect()
+fn load_entry(path: &Path) -> Result<Entry> {
+    let bytes = fs::read(path).with_context(|| format!("Failed to read {}", path.display()))?;
+    get_entry(&bytes).with_context(|| format!("Invalid vocabulary entry in {}", path.display()))
 }
 
-fn main() {
+fn load_entries(paths: &[PathBuf]) -> Result<Vec<Entry>> {
+    paths.iter().map(|path| load_entry(path)).collect()
+}
+
+fn write_stdout(output: &str) -> Result<()> {
+    let mut stdout = io::stdout().lock();
+    stdout
+        .write_all(output.as_bytes())
+        .context("Failed to write to stdout")?;
+    stdout.flush().context("Failed to flush stdout")
+}
+
+fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
         Command::Read { paths } => {
-            let entries: Vec<Entry> = paths
-                .iter()
-                .map(|path| {
-                    let bytes = fs::read(path).unwrap();
-                    get_entry(&bytes).unwrap()
-                })
-                .collect();
-
-            println!("{:?}", entries);
+            let entries = load_entries(&paths)?;
+            write_stdout(&format!("{entries:?}\n"))?;
         }
         Command::Html { path } => {
-            let bytes = fs::read(path).unwrap();
-            let entry = get_entry(&bytes).unwrap();
-            let html = render_entry(&entry).unwrap();
-            fs::write("card.html", html).unwrap();
+            let entry = load_entry(&path)?;
+            let html = render_entry(&entry)
+                .with_context(|| format!("Failed to render {} as HTML", path.display()))?;
+            write_stdout(&html)?;
         }
         Command::Export { paths, recursive } => {
-            let files = collect_files(&paths, recursive).unwrap();
-            let entries = load_entries(&files).unwrap();
-
-            std::print!(
-                "{}",
-                export_tsv(entries.iter().flat_map(Entry::sense_views))
-            );
+            let files = collect_files(&paths, recursive)?;
+            let entries = load_entries(&files)?;
+            let tsv = export_tsv(entries.iter().flat_map(Entry::sense_views));
+            write_stdout(&tsv)?;
         }
-    };
+    }
+
+    Ok(())
 }
