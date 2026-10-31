@@ -80,9 +80,7 @@ fn load_entry(path: &Path) -> Result<Entry> {
     let bytes = fs::read(path)
         .into_diagnostic()
         .with_context(|| format!("Failed to read {}", path.display()))?;
-    get_entry(&bytes)
-        .into_diagnostic()
-        .with_context(|| format!("Invalid vocabulary entry in {}", path.display()))
+    get_entry(&bytes).with_context(|| format!("Invalid vocabulary entry in {}", path.display()))
 }
 
 fn load_entries(paths: &[PathBuf]) -> Result<Vec<Entry>> {

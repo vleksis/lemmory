@@ -2,6 +2,7 @@ use std::collections::HashSet;
 use std::fmt;
 use std::fmt::Write;
 
+use miette::Diagnostic;
 use minijinja::Environment;
 use minijinja::context;
 use minijinja::value::Serde;
@@ -96,9 +97,9 @@ impl fmt::Display for Pos {
     }
 }
 
-#[derive(Debug, Error)]
+#[derive(Debug, Error, Diagnostic)]
 pub enum ParseEntryError {
-    #[error("Failed to parse entry YAML: {0}")]
+    #[error("Failed to parse entry YAML")]
     Yaml(#[from] serde_saphyr::Error),
     #[error(transparent)]
     Validation(#[from] ValidationError),
