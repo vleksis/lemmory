@@ -99,7 +99,7 @@ impl fmt::Display for Pos {
 #[derive(Debug, Error)]
 pub enum ParseEntryError {
     #[error("Failed to parse entry YAML: {0}")]
-    Yaml(#[from] yaml_serde::Error),
+    Yaml(#[from] serde_saphyr::Error),
     #[error(transparent)]
     Validation(#[from] ValidationError),
 }
@@ -173,7 +173,7 @@ pub fn validate_ids(entries: &[Entry]) -> Result<(), ValidationError> {
 }
 
 pub fn get_entry(bytes: &[u8]) -> Result<Entry, ParseEntryError> {
-    let entry: Entry = yaml_serde::from_slice(bytes)?;
+    let entry: Entry = serde_saphyr::from_slice(bytes)?;
     validate_entry(&entry)?;
 
     Ok(entry)
@@ -406,7 +406,7 @@ mod tests {
     #[test]
     fn validate_ids_accepts_unique_ids() {
         let yaml = include_str!("../tests/fixtures/valid-entries.yaml");
-        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
 
         validate_ids(&entries).unwrap();
     }
@@ -414,7 +414,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_entry_ids() {
         let yaml = include_str!("../tests/fixtures/malformed-duplicate-entry-ids.yaml");
-        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
         let duplicate_id =
             EntryId(Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap());
 
@@ -428,7 +428,7 @@ mod tests {
     fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
         let yaml =
             include_str!("../tests/fixtures/malformed-duplicate-sense-ids-within-entry.yaml");
-        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
         let duplicate_id =
             SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
 
@@ -442,7 +442,7 @@ mod tests {
     fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
         let yaml =
             include_str!("../tests/fixtures/malformed-duplicate-sense-ids-across-entries.yaml");
-        let entries: Vec<Entry> = yaml_serde::from_str(yaml).unwrap();
+        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
         let duplicate_id =
             SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
 
