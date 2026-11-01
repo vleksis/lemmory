@@ -1,24 +1,227 @@
+#![allow(clippy::result_large_err)] // TODO: Reduce error size
+
 use std::collections::HashSet;
 use std::fmt;
 use std::fmt::Write;
+use std::fs;
+use std::io;
+use std::path::Path;
+use std::path::PathBuf;
 
 use miette::Diagnostic;
+use miette::NamedSource;
+use miette::SourceSpan;
 use minijinja::Environment;
 use minijinja::context;
 use minijinja::value::Serde;
 use serde::Deserialize;
 use serde::Serialize;
+use serde_saphyr::Location;
+use serde_saphyr::Spanned;
 use thiserror::Error;
 use uuid::Uuid;
 
-#[derive(Debug, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Error, Diagnostic)]
+#[error("Found {} errors", .errors.len())]
+pub struct ErrCollection {
+    #[related]
+    errors: Vec<MyError>,
+}
+
+fn load(path: &Path) -> Result<NamedSource<String>, MyError> {
+    let source = match fs::read_to_string(path) {
+        Ok(source) => source,
+        Err(e) => {
+            return Err(MyError::Io {
+                path: path.to_owned(),
+                source: e,
+            });
+        }
+    };
+
+    Ok(NamedSource::new(path.display().to_string(), source))
+}
+
+pub fn get_collection(paths: &[PathBuf]) -> Result<Vec<Entry>, ErrCollection> {
+    let mut errors = Vec::new();
+    let mut entries = Vec::new();
+    for path in paths {
+        match get_entry(path) {
+            Ok(entry) => entries.push(entry),
+            Err(errs) => errors.extend(errs),
+        }
+    }
+
+    if errors.is_empty() {
+        Ok(entries)
+    } else {
+        Err(ErrCollection { errors })
+    }
+}
+
+fn read_entry(input: NamedSource<String>) -> Result<Entry, Vec<MyError>> {
+    let mut errors: Vec<MyError> = Vec::new();
+
+    let options = serde_saphyr::options! { with_snippet: false };
+    let entry: ParsedEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
+        Ok(entry) => entry,
+        Err(e) => {
+            errors.push(MyError::Yaml {
+                span: yaml_error_span(&e, input.inner()),
+                source: e,
+                input,
+            });
+            return Err(errors);
+        }
+    };
+
+    let entry: Entry = match entry.try_into() {
+        Ok(entry) => entry,
+        Err(e) => {
+            errors.extend(e.into_iter().map(|e| MyError::Validation {
+                error: e.error,
+                span: e.span,
+                input: input.clone(),
+            }));
+            return Err(errors);
+        }
+    };
+
+    Ok(entry)
+}
+
+fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpan> {
+    let span = error.location()?.span();
+    if span == serde_saphyr::Span::UNKNOWN {
+        return None;
+    }
+    if let Some((offset, len)) = span.byte_offset().zip(span.byte_len()) {
+        return Some((usize::try_from(offset).ok()?, usize::try_from(len).ok()?).into());
+    }
+
+    // Scanner errors use character offsets; miette expects byte offsets.
+    let offset = usize::try_from(span.offset()).ok()?;
+    let len = usize::try_from(span.len()).ok()?;
+    let start = input
+        .char_indices()
+        .nth(offset)
+        .map_or(input.len(), |(offset, _)| offset);
+    let len = input[start..]
+        .chars()
+        .take(len)
+        .map(char::len_utf8)
+        .sum::<usize>();
+
+    Some((start, len).into())
+}
+
+fn get_entry(path: &Path) -> Result<Entry, Vec<MyError>> {
+    let input = match load(path) {
+        Ok(input) => input,
+        Err(e) => {
+            return Err(vec![e]);
+        }
+    };
+
+    read_entry(input)
+}
+
+#[derive(Debug, Error, Diagnostic)]
+pub enum MyError {
+    #[error("Failed to read {}", path.display())]
+    Io {
+        #[source]
+        source: io::Error,
+        path: PathBuf,
+    },
+
+    #[error("Invalid YAML in {}", input.name())]
+    Yaml {
+        #[source]
+        source: serde_saphyr::Error,
+        #[label]
+        span: Option<SourceSpan>,
+        #[source_code]
+        input: NamedSource<String>,
+    },
+
+    #[error("{error}")]
+    Validation {
+        error: ValidationError,
+        #[label]
+        span: Option<SourceSpan>,
+        #[source_code]
+        input: NamedSource<String>,
+    },
+}
+
+#[derive(Debug, Serialize)]
 pub struct Entry {
     schema: Schema,
     id: EntryId,
     term: String,
     pronunciation: String,
     senses: Vec<Sense>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ParsedEntry {
+    schema: Spanned<Schema>,
+    id: Spanned<EntryId>,
+    term: Spanned<String>,
+    pronunciation: Spanned<String>,
+    senses: Spanned<Vec<ParsedSense>>,
+}
+
+impl TryFrom<ParsedEntry> for Entry {
+    type Error = Vec<ValidationDiagnostic>;
+
+    fn try_from(entry: ParsedEntry) -> Result<Self, Self::Error> {
+        let mut errors = Vec::new();
+
+        if entry.term.value.trim() != entry.term.value {
+            errors.push(ValidationDiagnostic::new(
+                ValidationError::UntrimmedTerm,
+                entry.term.referenced,
+            ));
+        }
+
+        if entry.term.value.is_empty() {
+            errors.push(ValidationDiagnostic::new(
+                ValidationError::EmptyTerm,
+                entry.term.referenced,
+            ));
+        }
+
+        if entry.senses.value.is_empty() {
+            errors.push(ValidationDiagnostic::new(
+                ValidationError::EmptySenses,
+                entry.senses.referenced,
+            ));
+        }
+
+        let mut senses = Vec::new();
+
+        for parsed in entry.senses.value {
+            match Sense::try_from(parsed) {
+                Ok(sense) => senses.push(sense),
+                Err(errs) => errors.extend(errs),
+            }
+        }
+
+        if errors.is_empty() {
+            Ok(Self {
+                schema: entry.schema.value,
+                id: entry.id.value,
+                term: entry.term.value,
+                pronunciation: entry.pronunciation.value,
+                senses,
+            })
+        } else {
+            Err(errors)
+        }
+    }
 }
 
 impl Entry {
@@ -48,7 +251,15 @@ impl fmt::Display for EntryId {
 #[serde(transparent)]
 pub struct Schema(String);
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Deserialize)]
+struct ParsedSense {
+    id: Spanned<SenseId>,
+    pos: Spanned<Pos>,
+    definition: Spanned<String>,
+    examples: Vec<Spanned<String>>,
+}
+
+#[derive(Debug, Serialize)]
 pub struct Sense {
     id: SenseId,
     pos: Pos,
@@ -59,6 +270,45 @@ pub struct Sense {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct SenseId(Uuid);
+
+impl TryFrom<ParsedSense> for Sense {
+    type Error = Vec<ValidationDiagnostic>;
+
+    fn try_from(sense: ParsedSense) -> Result<Self, Self::Error> {
+        let mut errors = Vec::new();
+
+        if sense.definition.value.trim() != sense.definition.value {
+            errors.push(ValidationDiagnostic::new(
+                ValidationError::UntrimmedDefinition {
+                    sense_id: sense.id.value,
+                },
+                sense.definition.referenced,
+            ));
+        }
+
+        if sense.definition.value.is_empty() {
+            errors.push(ValidationDiagnostic::new(
+                ValidationError::EmptyDefinition {
+                    sense_id: sense.id.value,
+                },
+                sense.definition.referenced,
+            ));
+        }
+
+        let examples = sense.examples.into_iter().map(|e| e.value).collect();
+
+        if errors.is_empty() {
+            Ok(Self {
+                id: sense.id.value,
+                pos: sense.pos.value,
+                definition: sense.definition.value,
+                examples,
+            })
+        } else {
+            Err(errors)
+        }
+    }
+}
 
 impl fmt::Display for SenseId {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -97,12 +347,26 @@ impl fmt::Display for Pos {
     }
 }
 
-#[derive(Debug, Error, Diagnostic)]
-pub enum ParseEntryError {
-    #[error("Failed to parse entry YAML")]
-    Yaml(#[from] serde_saphyr::Error),
-    #[error(transparent)]
-    Validation(#[from] ValidationError),
+#[derive(Debug)]
+struct ValidationDiagnostic {
+    error: ValidationError,
+    span: Option<SourceSpan>,
+}
+
+impl ValidationDiagnostic {
+    fn new(error: ValidationError, location: Location) -> Self {
+        let span = location.span();
+        let span = span
+            .byte_offset()
+            .zip(span.byte_len())
+            .and_then(|(offset, len)| {
+                let offset = usize::try_from(offset).ok()?;
+                let len = usize::try_from(len).ok()?;
+                Some((offset, len).into())
+            });
+
+        Self { error, span }
+    }
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -123,38 +387,6 @@ pub enum ValidationError {
     DuplicateSenseId { id: SenseId },
 }
 
-fn validate_entry(entry: &Entry) -> Result<(), ValidationError> {
-    if entry.term.trim() != entry.term {
-        return Err(ValidationError::UntrimmedTerm);
-    }
-
-    if entry.term.is_empty() {
-        return Err(ValidationError::EmptyTerm);
-    }
-
-    if entry.senses.is_empty() {
-        return Err(ValidationError::EmptySenses);
-    }
-
-    for sense in &entry.senses {
-        validate_sense(sense)?;
-    }
-
-    Ok(())
-}
-
-fn validate_sense(sense: &Sense) -> Result<(), ValidationError> {
-    if sense.definition.trim() != sense.definition {
-        return Err(ValidationError::UntrimmedDefinition { sense_id: sense.id });
-    }
-
-    if sense.definition.is_empty() {
-        return Err(ValidationError::EmptyDefinition { sense_id: sense.id });
-    }
-
-    Ok(())
-}
-
 pub fn validate_ids(entries: &[Entry]) -> Result<(), ValidationError> {
     let mut entry_ids = HashSet::new();
     for entry in entries {
@@ -171,13 +403,6 @@ pub fn validate_ids(entries: &[Entry]) -> Result<(), ValidationError> {
     }
 
     Ok(())
-}
-
-pub fn get_entry(bytes: &[u8]) -> Result<Entry, ParseEntryError> {
-    let entry: Entry = serde_saphyr::from_slice(bytes)?;
-    validate_entry(&entry)?;
-
-    Ok(entry)
 }
 
 pub fn render_entry(entry: &Entry) -> Result<String, minijinja::Error> {
@@ -208,10 +433,59 @@ pub fn export_tsv<'a>(senses: impl IntoIterator<Item = SenseView<'a>>) -> String
 mod tests {
     use super::*;
 
+    macro_rules! fixture {
+        ($name:literal) => {
+            NamedSource::new(
+                $name,
+                include_str!(concat!(
+                    env!("CARGO_MANIFEST_DIR"),
+                    "/tests/fixtures/",
+                    $name
+                ))
+                .to_owned(),
+            )
+        };
+    }
+
+    fn assert_yaml_error(input: NamedSource<String>) {
+        let errors = read_entry(input).unwrap_err();
+
+        assert!(
+            matches!(errors.as_slice(), [MyError::Yaml { .. }]),
+            "Expected exactly one YAML error, got: {errors:?}"
+        );
+    }
+
+    fn assert_validation_error(input: NamedSource<String>, expected: ValidationError) {
+        let errors = read_entry(input).unwrap_err();
+
+        let [MyError::Validation { error, .. }] = errors.as_slice() else {
+            panic!("Expected exactly one validation error, got: {errors:?}");
+        };
+
+        assert_eq!(*error, expected);
+    }
+
+    fn read_entries(input: NamedSource<String>) -> Vec<Entry> {
+        let parsed: Vec<ParsedEntry> = serde_saphyr::from_str(input.inner()).unwrap();
+
+        parsed
+            .into_iter()
+            .map(|entry| entry.try_into().unwrap())
+            .collect()
+    }
+
     #[test]
-    fn get_entry_preserves_yaml_fields() {
-        let yaml = include_str!("../tests/fixtures/entry.yaml");
-        let entry = get_entry(yaml.as_bytes()).unwrap();
+    fn read_entry_parses_valid_yaml() {
+        let entry = read_entry(fixture!("entry.yaml")).unwrap();
+
+        assert_eq!(entry.term, "light");
+        assert_eq!(entry.senses.len(), 2);
+    }
+
+    #[test]
+    fn parse_entry_preserves_yaml_fields() {
+        let entry = read_entry(fixture!("entry.yaml")).unwrap();
 
         assert_eq!(entry.schema.0, "vocabulary/v1");
         assert_eq!(
@@ -236,6 +510,7 @@ mod tests {
                 ["This bag is {{light}}.", "Pack {{light}} clothes."],
             ),
         ];
+
         for (sense, (id, pos, definition, examples)) in entry.senses.iter().zip(expected_senses) {
             assert_eq!(sense.id.0.to_string(), id);
             assert_eq!(sense.pos.to_string(), pos);
@@ -245,177 +520,111 @@ mod tests {
     }
 
     #[test]
-    fn get_entry_rejects_malformed_yaml() {
-        let yaml = include_str!("../tests/fixtures/malformed-yaml.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    fn parse_entry_rejects_malformed_yaml() {
+        assert_yaml_error(fixture!("malformed-yaml.yaml"));
     }
 
     #[test]
-    fn get_entry_rejects_invalid_entry_id() {
-        let yaml = include_str!("../tests/fixtures/malformed-entry-id.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    fn parse_entry_rejects_invalid_entry_id() {
+        assert_yaml_error(fixture!("malformed-entry-id.yaml"));
     }
 
     #[test]
-    fn get_entry_rejects_invalid_sense_id() {
-        let yaml = include_str!("../tests/fixtures/malformed-sense-id.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    fn parse_entry_rejects_invalid_sense_id() {
+        assert_yaml_error(fixture!("malformed-sense-id.yaml"));
     }
 
     #[test]
-    fn get_entry_rejects_missing_pronunciation() {
-        let yaml = include_str!("../tests/fixtures/malformed-missing-pronunciation.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    fn parse_entry_rejects_missing_pronunciation() {
+        assert_yaml_error(fixture!("malformed-missing-pronunciation.yaml"));
     }
 
     #[test]
-    fn get_entry_rejects_unknown_field() {
-        let yaml = include_str!("../tests/fixtures/malformed-unknown-field.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(matches!(&error, ParseEntryError::Yaml(_)), "{error:?}");
+    fn parse_entry_rejects_unknown_field() {
+        assert_yaml_error(fixture!("malformed-unknown-field.yaml"));
     }
 
     #[test]
-    fn get_entry_rejects_empty_term() {
-        let yaml = include_str!("../tests/fixtures/malformed-empty-term.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::EmptyTerm)
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_empty_term() {
+        assert_validation_error(
+            fixture!("malformed-empty-term.yaml"),
+            ValidationError::EmptyTerm,
         );
     }
 
     #[test]
-    fn get_entry_rejects_leading_term_whitespace() {
-        let yaml = include_str!("../tests/fixtures/malformed-leading-term-whitespace.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::UntrimmedTerm)
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_leading_term_whitespace() {
+        assert_validation_error(
+            fixture!("malformed-leading-term-whitespace.yaml"),
+            ValidationError::UntrimmedTerm,
         );
     }
 
     #[test]
-    fn get_entry_rejects_trailing_term_whitespace() {
-        let yaml = include_str!("../tests/fixtures/malformed-trailing-term-whitespace.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::UntrimmedTerm)
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_trailing_term_whitespace() {
+        assert_validation_error(
+            fixture!("malformed-trailing-term-whitespace.yaml"),
+            ValidationError::UntrimmedTerm,
         );
     }
 
     #[test]
-    fn get_entry_rejects_empty_senses() {
-        let yaml = include_str!("../tests/fixtures/malformed-empty-senses.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::EmptySenses)
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_empty_senses() {
+        assert_validation_error(
+            fixture!("malformed-empty-senses.yaml"),
+            ValidationError::EmptySenses,
         );
     }
 
     #[test]
-    fn get_entry_rejects_empty_definition() {
-        let yaml = include_str!("../tests/fixtures/malformed-empty-definition.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::EmptyDefinition { sense_id })
-                    if *sense_id == expected_id
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_empty_definition() {
+        assert_validation_error(
+            fixture!("malformed-empty-definition.yaml"),
+            ValidationError::EmptyDefinition {
+                sense_id: SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap()),
+            },
         );
     }
 
     #[test]
-    fn get_entry_rejects_leading_definition_whitespace() {
-        let yaml = include_str!("../tests/fixtures/malformed-leading-definition-whitespace.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::UntrimmedDefinition { sense_id })
-                    if *sense_id == expected_id
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_leading_definition_whitespace() {
+        assert_validation_error(
+            fixture!("malformed-leading-definition-whitespace.yaml"),
+            ValidationError::UntrimmedDefinition {
+                sense_id: SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap()),
+            },
         );
     }
 
     #[test]
-    fn get_entry_rejects_trailing_definition_whitespace() {
-        let yaml = include_str!("../tests/fixtures/malformed-trailing-definition-whitespace.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::UntrimmedDefinition { sense_id })
-                    if *sense_id == expected_id
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_trailing_definition_whitespace() {
+        assert_validation_error(
+            fixture!("malformed-trailing-definition-whitespace.yaml"),
+            ValidationError::UntrimmedDefinition {
+                sense_id: SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap()),
+            },
         );
     }
 
     #[test]
-    fn get_entry_rejects_empty_second_definition() {
-        let yaml = include_str!("../tests/fixtures/malformed-empty-second-definition.yaml");
-        let error = get_entry(yaml.as_bytes()).unwrap_err();
-        let expected_id = SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000003").unwrap());
-
-        assert!(
-            matches!(
-                &error,
-                ParseEntryError::Validation(ValidationError::EmptyDefinition { sense_id })
-                    if *sense_id == expected_id
-            ),
-            "{error:?}",
+    fn parse_entry_rejects_empty_second_definition() {
+        assert_validation_error(
+            fixture!("malformed-empty-second-definition.yaml"),
+            ValidationError::EmptyDefinition {
+                sense_id: SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000003").unwrap()),
+            },
         );
     }
 
     #[test]
     fn validate_ids_accepts_unique_ids() {
-        let yaml = include_str!("../tests/fixtures/valid-entries.yaml");
-        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
-
+        let entries = read_entries(fixture!("valid-entries.yaml"));
         validate_ids(&entries).unwrap();
     }
 
     #[test]
     fn validate_ids_rejects_duplicate_entry_ids() {
-        let yaml = include_str!("../tests/fixtures/malformed-duplicate-entry-ids.yaml");
-        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
+        let entries = read_entries(fixture!("malformed-duplicate-entry-ids.yaml"));
         let duplicate_id =
             EntryId(Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap());
 
@@ -427,9 +636,7 @@ mod tests {
 
     #[test]
     fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
-        let yaml =
-            include_str!("../tests/fixtures/malformed-duplicate-sense-ids-within-entry.yaml");
-        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
+        let entries = read_entries(fixture!("malformed-duplicate-sense-ids-within-entry.yaml"));
         let duplicate_id =
             SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
 
@@ -441,9 +648,9 @@ mod tests {
 
     #[test]
     fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
-        let yaml =
-            include_str!("../tests/fixtures/malformed-duplicate-sense-ids-across-entries.yaml");
-        let entries: Vec<Entry> = serde_saphyr::from_str(yaml).unwrap();
+        let entries = read_entries(fixture!(
+            "malformed-duplicate-sense-ids-across-entries.yaml"
+        ));
         let duplicate_id =
             SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
 

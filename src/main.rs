@@ -1,14 +1,13 @@
 use std::fs;
 use std::io;
 use std::io::Write;
-use std::path::Path;
 use std::path::PathBuf;
 
 use clap::Parser;
 use clap::Subcommand;
 use lemmory::Entry;
 use lemmory::export_tsv;
-use lemmory::get_entry;
+use lemmory::get_collection;
 use lemmory::render_entry;
 use miette::Context;
 use miette::IntoDiagnostic;
@@ -76,15 +75,9 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
     Ok(files)
 }
 
-fn load_entry(path: &Path) -> Result<Entry> {
-    let bytes = fs::read(path)
-        .into_diagnostic()
-        .with_context(|| format!("Failed to read {}", path.display()))?;
-    get_entry(&bytes).with_context(|| format!("Invalid vocabulary entry in {}", path.display()))
-}
-
 fn load_entries(paths: &[PathBuf]) -> Result<Vec<Entry>> {
-    paths.iter().map(|path| load_entry(path)).collect()
+    let entries = get_collection(paths)?;
+    Ok(entries)
 }
 
 fn write_stdout(output: &str) -> Result<()> {
@@ -107,8 +100,9 @@ fn main() -> Result<()> {
             write_stdout(&format!("{entries:?}\n"))?;
         }
         Command::Html { path } => {
-            let entry = load_entry(&path)?;
-            let html = render_entry(&entry)
+            let entries = load_entries(std::slice::from_ref(&path))?;
+            let entry = entries.first().unwrap();
+            let html = render_entry(entry)
                 .into_diagnostic()
                 .with_context(|| format!("Failed to render {} as HTML", path.display()))?;
             write_stdout(&html)?;

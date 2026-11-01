@@ -508,6 +508,7 @@ dependencies = [
  "annotate-snippets",
  "encoding_rs_io",
  "granit-parser",
+ "miette",
  "num-traits",
  "serde_core",
  "smallvec",
