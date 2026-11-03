@@ -535,14 +535,38 @@ pub fn render_entry(entry: &Entry) -> Result<String, minijinja::Error> {
         .render(context!(entry => Serde(entry)))
 }
 
+fn render_example(example: &HighlightedText) -> String {
+    let mut html = String::new();
+
+    for part in example.parts() {
+        match part {
+            TextPart::Text(text) => {
+                html.push_str(&html_escape::encode_text(text));
+            }
+            TextPart::Highlight(text) => {
+                write!(html, "<b>{}</b>", html_escape::encode_text(text)).unwrap();
+            }
+        }
+    }
+
+    html
+}
+
 pub fn export_tsv<'a>(senses: impl IntoIterator<Item = SenseView<'a>>) -> String {
     let mut result = String::new();
 
     for s in senses {
+        let examples = s
+            .examples
+            .iter()
+            .map(render_example)
+            .collect::<Vec<_>>()
+            .join("<br>");
+
         writeln!(
             result,
-            "{}\t{}\t{}\t{}\t{}",
-            s.id, s.term, s.pronunciation, s.pos, s.definition,
+            "{}\t{}\t{}\t{}\t{}\t{}",
+            s.id, s.term, s.pronunciation, s.pos, s.definition, examples,
         )
         .unwrap();
     }
