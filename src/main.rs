@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use clap::Parser;
 use clap::Subcommand;
 use lemmory::Entry;
+use lemmory::Vocabulary;
 use lemmory::export_tsv;
 use lemmory::get_collection;
 use lemmory::render_entry;
@@ -75,9 +76,8 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
     Ok(files)
 }
 
-fn load_entries(paths: &[PathBuf]) -> Result<Vec<Entry>> {
-    let entries = get_collection(paths)?.into_iter().collect();
-    Ok(entries)
+fn load_entries(paths: &[PathBuf]) -> Result<Vocabulary> {
+    Ok(get_collection(paths)?)
 }
 
 fn write_stdout(output: &str) -> Result<()> {
@@ -97,11 +97,11 @@ fn main() -> Result<()> {
     match cli.command {
         Command::Read { paths } => {
             let entries = load_entries(&paths)?;
-            write_stdout(&format!("{entries:?}\n"))?;
+            write_stdout(&format!("{:?}\n", entries.entries()))?;
         }
         Command::Html { path } => {
             let entries = load_entries(std::slice::from_ref(&path))?;
-            let entry = entries.first().unwrap();
+            let entry = entries.entries().first().unwrap();
             let html = render_entry(entry)
                 .into_diagnostic()
                 .with_context(|| format!("Failed to render {} as HTML", path.display()))?;
@@ -110,7 +110,7 @@ fn main() -> Result<()> {
         Command::Export { paths, recursive } => {
             let files = collect_files(&paths, recursive)?;
             let entries = load_entries(&files)?;
-            let tsv = export_tsv(entries.iter().flat_map(Entry::sense_views));
+            let tsv = export_tsv(entries.entries().iter().flat_map(Entry::sense_views));
             write_stdout(&tsv)?;
         }
     }
