@@ -42,9 +42,10 @@ fn load(path: &Path) -> Result<NamedSource<String>, MyError> {
     Ok(NamedSource::new(path.display().to_string(), source))
 }
 
-pub fn get_collection(paths: &[PathBuf]) -> Result<Vec<Entry>, ErrCollection> {
+pub fn get_collection(paths: &[PathBuf]) -> Result<Vocabulary, ErrCollection> {
     let mut errors = Vec::new();
     let mut entries = Vec::new();
+
     for path in paths {
         match get_entry(path) {
             Ok(entry) => entries.push(entry),
@@ -53,7 +54,7 @@ pub fn get_collection(paths: &[PathBuf]) -> Result<Vec<Entry>, ErrCollection> {
     }
 
     if errors.is_empty() {
-        Ok(entries)
+        Ok(Vocabulary { entries })
     } else {
         Err(ErrCollection { errors })
     }
@@ -153,6 +154,29 @@ pub enum MyError {
         #[source_code]
         input: NamedSource<String>,
     },
+}
+
+#[derive(Debug)]
+pub struct Vocabulary {
+    entries: Vec<Entry>,
+}
+
+impl IntoIterator for Vocabulary {
+    type Item = Entry;
+    type IntoIter = std::vec::IntoIter<Entry>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.entries.into_iter()
+    }
+}
+
+impl<'a> IntoIterator for &'a Vocabulary {
+    type Item = &'a Entry;
+    type IntoIter = std::slice::Iter<'a, Entry>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.entries.iter()
+    }
 }
 
 #[derive(Debug, Serialize)]

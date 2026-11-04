@@ -76,7 +76,7 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
 }
 
 fn load_entries(paths: &[PathBuf]) -> Result<Vec<Entry>> {
-    let entries = get_collection(paths)?;
+    let entries = get_collection(paths)?.into_iter().collect();
     Ok(entries)
 }
 
