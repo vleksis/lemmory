@@ -74,6 +74,7 @@ impl Entry {
             pronunciation: &self.pronunciation,
             pos: s.pos,
             definition: &s.definition,
+            cue: s.cue.as_deref(),
             examples: &s.examples,
         })
     }
@@ -98,6 +99,7 @@ pub struct Sense {
     id: SenseId,
     pos: Pos,
     definition: String,
+    cue: Option<String>,
     examples: Vec<HighlightedText>,
 }
 
@@ -110,12 +112,14 @@ impl Sense {
         id: SenseId,
         pos: Pos,
         definition: String,
+        cue: Option<String>,
         examples: Vec<HighlightedText>,
     ) -> Self {
         Self {
             id,
             pos,
             definition,
+            cue,
             examples,
         }
     }
@@ -133,6 +137,7 @@ pub struct SenseView<'a> {
     pub pronunciation: &'a str,
     pub pos: Pos,
     pub definition: &'a str,
+    pub cue: Option<&'a str>,
     pub examples: &'a [HighlightedText],
 }
 

@@ -7,6 +7,7 @@ use serde_saphyr::Spanned;
 use crate::diagnostic::MyError;
 use crate::highlighted_text::HighlightedText;
 use crate::validation::ValidationError;
+use crate::validation::validate_cue;
 use crate::validation::validate_definition;
 use crate::validation::validate_entry;
 use crate::vocabulary::Entry;
@@ -87,6 +88,7 @@ struct ParsedSense {
     id: Spanned<SenseId>,
     pos: Spanned<Pos>,
     definition: Spanned<String>,
+    cue: Option<Spanned<String>>,
     examples: Vec<Spanned<String>>,
 }
 
@@ -159,6 +161,14 @@ impl TryFrom<ParsedSense> for Sense {
             .map(|error| ValidationDiagnostic::new(error, sense.definition.referenced))
             .collect();
 
+        if let Some(cue) = &sense.cue {
+            errors.extend(
+                validate_cue(sense.id.value, &cue.value)
+                    .into_iter()
+                    .map(|error| ValidationDiagnostic::new(error, cue.referenced)),
+            );
+        }
+
         let mut examples = Vec::new();
         for example in sense.examples {
             match HighlightedText::parse(&example.value) {
@@ -169,11 +179,13 @@ impl TryFrom<ParsedSense> for Sense {
             }
         }
 
+        let cue = sense.cue.map(|v| v.value);
         if errors.is_empty() {
             Ok(Self::from_validated(
                 sense.id.value,
                 sense.pos.value,
                 sense.definition.value,
+                cue,
                 examples,
             ))
         } else {
@@ -299,6 +311,67 @@ mod tests {
             fixture!("malformed-empty-second-definition.yaml"),
             ValidationError::EmptyDefinition {
                 sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000003").unwrap(),
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_preserves_cue() {
+        let entry = read_entry(fixture!("valid-cue.yaml")).unwrap();
+
+        assert_eq!(entry.sense_views().next().unwrap().cue, Some("electricity"));
+    }
+
+    #[test]
+    fn parse_entry_accepts_missing_cue() {
+        let entry = read_entry(fixture!("valid-missing-cue.yaml")).unwrap();
+
+        assert_eq!(entry.sense_views().next().unwrap().cue, None);
+    }
+
+    #[test]
+    fn parse_entry_accepts_null_cue() {
+        let entry = read_entry(fixture!("valid-null-cue.yaml")).unwrap();
+
+        assert_eq!(entry.sense_views().next().unwrap().cue, None);
+    }
+
+    #[test]
+    fn parse_entry_rejects_empty_cue() {
+        assert_validation_error(
+            fixture!("malformed-empty-cue.yaml"),
+            ValidationError::EmptyCue {
+                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_whitespace_only_cue() {
+        assert_validation_error(
+            fixture!("malformed-whitespace-only-cue.yaml"),
+            ValidationError::EmptyCue {
+                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_leading_cue_whitespace() {
+        assert_validation_error(
+            fixture!("malformed-leading-cue-whitespace.yaml"),
+            ValidationError::UntrimmedCue {
+                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_trailing_cue_whitespace() {
+        assert_validation_error(
+            fixture!("malformed-trailing-cue-whitespace.yaml"),
+            ValidationError::UntrimmedCue {
+                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
             },
         );
     }

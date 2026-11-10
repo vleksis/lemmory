@@ -15,6 +15,10 @@ pub enum ValidationError {
     UntrimmedDefinition { sense_id: SenseId },
     #[error("Definition for sense {sense_id} cannot be empty")]
     EmptyDefinition { sense_id: SenseId },
+    #[error("Cue for sense {sense_id} should be trimmed")]
+    UntrimmedCue { sense_id: SenseId },
+    #[error("Cue for sense {sense_id} cannot be empty")]
+    EmptyCue { sense_id: SenseId },
 
     #[error("Text must contain at least one highlighted fragment")]
     MissingHighlight,
@@ -60,6 +64,18 @@ pub(crate) fn validate_definition(sense_id: SenseId, definition: &str) -> Vec<Va
 
     if definition.is_empty() {
         errors.push(ValidationError::EmptyDefinition { sense_id });
+    }
+
+    errors
+}
+
+pub(crate) fn validate_cue(sense_id: SenseId, cue: &str) -> Vec<ValidationError> {
+    let mut errors = Vec::new();
+
+    if cue.trim().is_empty() {
+        errors.push(ValidationError::EmptyCue { sense_id });
+    } else if cue.trim() != cue {
+        errors.push(ValidationError::UntrimmedCue { sense_id });
     }
 
     errors

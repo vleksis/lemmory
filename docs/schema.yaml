@@ -21,6 +21,11 @@ senses:
     # Definition in English
     definition: "<definition>"
 
+    # Optional short hint in English to distinguish this meaning on the card front
+    # Usually 1–3 words indicating a topic or situation, without revealing the answer
+    # Omit when unnecessary; if provided, must be non-empty and trimmed
+    cue: "<cue>"
+
     # Example sentences in English
     # {{...}} marks the word or its inflected form
     examples:

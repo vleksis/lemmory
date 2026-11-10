@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 00000000-0000-4000-8000-000000000001
+term: charge
+pronunciation: "/tʃɑːdʒ/"
+
+senses:
+  - id: 00000000-0000-4000-8000-000000000002
+    pos: verb
+    definition: To put electricity into a battery.
+    cue: " electricity"
+    examples:
+      - "I need to {{charge}} my phone."
