@@ -2,13 +2,16 @@ use minijinja::Environment;
 use minijinja::context;
 use minijinja::value::Serde;
 
-use crate::vocabulary::Entry;
+use crate::vocabulary::Vocabulary;
 
-pub fn render_entry(entry: &Entry) -> Result<String, minijinja::Error> {
+pub fn render_html(vocabulary: &Vocabulary) -> Result<String, minijinja::Error> {
     let mut env = Environment::new();
 
-    env.add_template("entry.html", include_str!("../templates/entry.html"))?;
+    env.add_template(
+        "vocabulary.html",
+        include_str!("../templates/vocabulary.html"),
+    )?;
 
-    env.get_template("entry.html")?
-        .render(context!(entry => Serde(entry)))
+    env.get_template("vocabulary.html")?
+        .render(context!(entries => Serde(vocabulary.entries())))
 }

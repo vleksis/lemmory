@@ -67,7 +67,7 @@ impl Entry {
         }
     }
 
-    pub fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
+    pub(crate) fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
         self.senses.iter().map(|s| SenseView {
             id: s.id,
             term: &self.term,

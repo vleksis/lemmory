@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ entry.term }}</title>
+    <title>{% if entries|length == 1 %}{{ entries[0].term }}{% else %}Vocabulary{% endif %}</title>
 </head>
 <body>
+    {% for entry in entries %}
     <main data-schema="{{ entry.schema }}"
           data-id="{{ entry.id }}">
 
@@ -24,5 +25,6 @@
         {% endfor %}
 
     </main>
+    {% endfor %}
 </body>
 </html>

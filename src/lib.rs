@@ -14,7 +14,7 @@ pub use export::export_tsv;
 pub use highlighted_text::HighlightedText;
 pub use highlighted_text::TextPart;
 pub use input::get_collection;
-pub use preview::render_entry;
+pub use preview::render_html;
 pub use validation::ValidationError;
 pub use vocabulary::Entry;
 pub use vocabulary::EntryId;

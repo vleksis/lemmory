@@ -2,7 +2,8 @@ use std::fmt::Write;
 
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::TextPart;
-use crate::vocabulary::SenseView;
+use crate::vocabulary::Entry;
+use crate::vocabulary::Vocabulary;
 
 fn render_example(example: &HighlightedText) -> String {
     let mut html = String::new();
@@ -21,10 +22,10 @@ fn render_example(example: &HighlightedText) -> String {
     html
 }
 
-pub fn export_tsv<'a>(senses: impl IntoIterator<Item = SenseView<'a>>) -> String {
+pub fn export_tsv(vocabulary: &Vocabulary) -> String {
     let mut result = String::new();
 
-    for s in senses {
+    for s in vocabulary.into_iter().flat_map(Entry::sense_views) {
         let examples = s
             .examples
             .iter()

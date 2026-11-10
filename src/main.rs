@@ -3,13 +3,12 @@ use std::io;
 use std::io::Write;
 use std::path::PathBuf;
 
+use clap::Args;
 use clap::Parser;
 use clap::Subcommand;
-use lemmory::Entry;
-use lemmory::Vocabulary;
 use lemmory::export_tsv;
 use lemmory::get_collection;
-use lemmory::render_entry;
+use lemmory::render_html;
 use miette::Context;
 use miette::IntoDiagnostic;
 use miette::Result;
@@ -25,19 +24,27 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    Read {
-        paths: Vec<PathBuf>,
-    },
-    Html {
-        path: PathBuf,
-    },
-    Export {
-        paths: Vec<PathBuf>,
+    Read(InputArgs),
+    Html(InputArgs),
+    Export(InputArgs),
+}
 
-        /// Process directories with all its content
-        #[arg(short, long)]
-        recursive: bool,
-    },
+#[derive(Args)]
+struct InputArgs {
+    #[arg(required = true)]
+    paths: Vec<PathBuf>,
+
+    /// Process directories recursively
+    #[arg(short, long)]
+    recursive: bool,
+}
+
+impl Command {
+    fn input(&self) -> &InputArgs {
+        match self {
+            Self::Read(input) | Self::Html(input) | Self::Export(input) => input,
+        }
+    }
 }
 
 fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
@@ -76,10 +83,6 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
     Ok(files)
 }
 
-fn load_entries(paths: &[PathBuf]) -> Result<Vocabulary> {
-    Ok(get_collection(paths)?)
-}
-
 fn write_stdout(output: &str) -> Result<()> {
     let mut stdout = io::stdout().lock();
     stdout
@@ -94,26 +97,17 @@ fn write_stdout(output: &str) -> Result<()> {
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
-    match cli.command {
-        Command::Read { paths } => {
-            let entries = load_entries(&paths)?;
-            write_stdout(&format!("{:?}\n", entries.entries()))?;
-        }
-        Command::Html { path } => {
-            let entries = load_entries(std::slice::from_ref(&path))?;
-            let entry = entries.entries().first().unwrap();
-            let html = render_entry(entry)
-                .into_diagnostic()
-                .with_context(|| format!("Failed to render {} as HTML", path.display()))?;
-            write_stdout(&html)?;
-        }
-        Command::Export { paths, recursive } => {
-            let files = collect_files(&paths, recursive)?;
-            let entries = load_entries(&files)?;
-            let tsv = export_tsv(entries.entries().iter().flat_map(Entry::sense_views));
-            write_stdout(&tsv)?;
-        }
-    }
+    let input = cli.command.input();
+    let files = collect_files(&input.paths, input.recursive)?;
+    let vocabulary = get_collection(&files)?;
 
-    Ok(())
+    let output = match cli.command {
+        Command::Read(_) => format!("{:?}\n", vocabulary.entries()),
+        Command::Html(_) => render_html(&vocabulary)
+            .into_diagnostic()
+            .context("Failed to render vocabulary as HTML")?,
+        Command::Export(_) => export_tsv(&vocabulary),
+    };
+
+    write_stdout(&output)
 }
