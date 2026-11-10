@@ -156,14 +156,14 @@ impl TryFrom<ParsedSense> for Sense {
     type Error = Vec<ValidationDiagnostic>;
 
     fn try_from(sense: ParsedSense) -> Result<Self, Self::Error> {
-        let mut errors: Vec<_> = validate_definition(sense.id.value, &sense.definition.value)
+        let mut errors: Vec<_> = validate_definition(&sense.definition.value)
             .into_iter()
             .map(|error| ValidationDiagnostic::new(error, sense.definition.referenced))
             .collect();
 
         if let Some(cue) = &sense.cue {
             errors.extend(
-                validate_cue(sense.id.value, &cue.value)
+                validate_cue(&cue.value)
                     .into_iter()
                     .map(|error| ValidationDiagnostic::new(error, cue.referenced)),
             );
@@ -279,9 +279,7 @@ mod tests {
     fn parse_entry_rejects_empty_definition() {
         assert_validation_error(
             fixture!("malformed-empty-definition.yaml"),
-            ValidationError::EmptyDefinition {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::EmptyDefinition,
         );
     }
 
@@ -289,9 +287,7 @@ mod tests {
     fn parse_entry_rejects_leading_definition_whitespace() {
         assert_validation_error(
             fixture!("malformed-leading-definition-whitespace.yaml"),
-            ValidationError::UntrimmedDefinition {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::UntrimmedDefinition,
         );
     }
 
@@ -299,9 +295,7 @@ mod tests {
     fn parse_entry_rejects_trailing_definition_whitespace() {
         assert_validation_error(
             fixture!("malformed-trailing-definition-whitespace.yaml"),
-            ValidationError::UntrimmedDefinition {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::UntrimmedDefinition,
         );
     }
 
@@ -309,9 +303,7 @@ mod tests {
     fn parse_entry_rejects_empty_second_definition() {
         assert_validation_error(
             fixture!("malformed-empty-second-definition.yaml"),
-            ValidationError::EmptyDefinition {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000003").unwrap(),
-            },
+            ValidationError::EmptyDefinition,
         );
     }
 
@@ -340,9 +332,7 @@ mod tests {
     fn parse_entry_rejects_empty_cue() {
         assert_validation_error(
             fixture!("malformed-empty-cue.yaml"),
-            ValidationError::EmptyCue {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::EmptyCue,
         );
     }
 
@@ -350,9 +340,7 @@ mod tests {
     fn parse_entry_rejects_whitespace_only_cue() {
         assert_validation_error(
             fixture!("malformed-whitespace-only-cue.yaml"),
-            ValidationError::EmptyCue {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::EmptyCue,
         );
     }
 
@@ -360,9 +348,7 @@ mod tests {
     fn parse_entry_rejects_leading_cue_whitespace() {
         assert_validation_error(
             fixture!("malformed-leading-cue-whitespace.yaml"),
-            ValidationError::UntrimmedCue {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::UntrimmedCue,
         );
     }
 
@@ -370,9 +356,7 @@ mod tests {
     fn parse_entry_rejects_trailing_cue_whitespace() {
         assert_validation_error(
             fixture!("malformed-trailing-cue-whitespace.yaml"),
-            ValidationError::UntrimmedCue {
-                sense_id: serde_saphyr::from_str("00000000-0000-4000-8000-000000000002").unwrap(),
-            },
+            ValidationError::UntrimmedCue,
         );
     }
 }

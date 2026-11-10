@@ -11,14 +11,14 @@ pub enum ValidationError {
     EmptyTerm,
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
-    #[error("Definition for sense {sense_id} should be trimmed")]
-    UntrimmedDefinition { sense_id: SenseId },
-    #[error("Definition for sense {sense_id} cannot be empty")]
-    EmptyDefinition { sense_id: SenseId },
-    #[error("Cue for sense {sense_id} should be trimmed")]
-    UntrimmedCue { sense_id: SenseId },
-    #[error("Cue for sense {sense_id} cannot be empty")]
-    EmptyCue { sense_id: SenseId },
+    #[error("Definition should be trimmed")]
+    UntrimmedDefinition,
+    #[error("Definition cannot be empty")]
+    EmptyDefinition,
+    #[error("Cue should be trimmed")]
+    UntrimmedCue,
+    #[error("Cue cannot be empty")]
+    EmptyCue,
 
     #[error("Text must contain at least one highlighted fragment")]
     MissingHighlight,
@@ -55,27 +55,27 @@ pub(crate) fn validate_entry(term: &str, sense_count: usize) -> Vec<ValidationEr
     errors
 }
 
-pub(crate) fn validate_definition(sense_id: SenseId, definition: &str) -> Vec<ValidationError> {
+pub(crate) fn validate_definition(definition: &str) -> Vec<ValidationError> {
     let mut errors = Vec::new();
 
     if definition.trim() != definition {
-        errors.push(ValidationError::UntrimmedDefinition { sense_id });
+        errors.push(ValidationError::UntrimmedDefinition);
     }
 
     if definition.is_empty() {
-        errors.push(ValidationError::EmptyDefinition { sense_id });
+        errors.push(ValidationError::EmptyDefinition);
     }
 
     errors
 }
 
-pub(crate) fn validate_cue(sense_id: SenseId, cue: &str) -> Vec<ValidationError> {
+pub(crate) fn validate_cue(cue: &str) -> Vec<ValidationError> {
     let mut errors = Vec::new();
 
     if cue.trim().is_empty() {
-        errors.push(ValidationError::EmptyCue { sense_id });
+        errors.push(ValidationError::EmptyCue);
     } else if cue.trim() != cue {
-        errors.push(ValidationError::UntrimmedCue { sense_id });
+        errors.push(ValidationError::UntrimmedCue);
     }
 
     errors
