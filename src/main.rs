@@ -1,6 +1,7 @@
 use std::fs;
 use std::io;
 use std::io::Write;
+use std::path::Path;
 use std::path::PathBuf;
 
 use clap::Args;
@@ -47,6 +48,13 @@ impl Command {
     }
 }
 
+fn is_yaml(path: &Path) -> bool {
+    matches!(
+        path.extension().and_then(|extension| extension.to_str()),
+        Some("yaml" | "yml")
+    )
+}
+
 fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
     let mut files = Vec::new();
     for path in paths {
@@ -74,7 +82,7 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
             let entry = entry
                 .into_diagnostic()
                 .with_context(|| format!("Failed to traverse directory {}", path.display()))?;
-            if entry.file_type().is_file() {
+            if entry.file_type().is_file() && is_yaml(entry.path()) {
                 files.push(entry.into_path());
             }
         }
@@ -82,6 +90,10 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
 
     files.sort();
     files.dedup();
+
+    if files.is_empty() {
+        bail!("No YAML files found");
+    }
 
     Ok(files)
 }
