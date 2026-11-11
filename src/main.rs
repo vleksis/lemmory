@@ -80,6 +80,9 @@ fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
         }
     }
 
+    files.sort();
+    files.dedup();
+
     Ok(files)
 }
 
