@@ -17,35 +17,45 @@ use crate::vocabulary::Schema;
 use crate::vocabulary::Sense;
 use crate::vocabulary::SenseId;
 
-pub(crate) fn read_entry(input: NamedSource<String>) -> Result<Entry, Vec<MyError>> {
-    let mut errors: Vec<MyError> = Vec::new();
+pub(crate) struct ParsedDocument {
+    input: NamedSource<String>,
+    data: ParsedEntry,
+}
 
-    let options = serde_saphyr::options! { with_snippet: false };
-    let entry: ParsedEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
-        Ok(entry) => entry,
-        Err(e) => {
-            errors.push(MyError::Yaml {
-                span: yaml_error_span(&e, input.inner()),
-                source: e,
-                input,
-            });
-            return Err(errors);
-        }
-    };
+impl ParsedDocument {
+    pub(crate) fn parse(input: NamedSource<String>) -> Result<Self, MyError> {
+        let options = serde_saphyr::options! { with_snippet: false };
+        let entry = match serde_saphyr::from_str_with_options(input.inner(), options) {
+            Ok(entry) => entry,
+            Err(e) => {
+                return Err(MyError::Yaml {
+                    span: yaml_error_span(&e, input.inner()),
+                    source: e,
+                    input,
+                });
+            }
+        };
 
-    let entry: Entry = match entry.try_into() {
-        Ok(entry) => entry,
-        Err(e) => {
-            errors.extend(e.into_iter().map(|e| MyError::Validation {
-                error: e.error,
-                span: e.span,
-                input: input.clone(),
-            }));
-            return Err(errors);
-        }
-    };
+        Ok(Self { input, data: entry })
+    }
 
-    Ok(entry)
+    pub(crate) fn into_entry(self) -> Result<Entry, Vec<MyError>> {
+        let mut errors: Vec<MyError> = Vec::new();
+
+        let entry: Entry = match self.data.try_into() {
+            Ok(entry) => entry,
+            Err(e) => {
+                errors.extend(e.into_iter().map(|e| MyError::Validation {
+                    error: e.error,
+                    span: e.span,
+                    input: self.input.clone(),
+                }));
+                return Err(errors);
+            }
+        };
+
+        Ok(entry)
+    }
 }
 
 fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpan> {
@@ -198,6 +208,7 @@ impl TryFrom<ParsedSense> for Sense {
 mod tests {
     use super::*;
     use crate::test_support::fixture;
+    use crate::test_support::read_entry;
 
     fn assert_yaml_error(input: NamedSource<String>) {
         let errors = read_entry(input).unwrap_err();

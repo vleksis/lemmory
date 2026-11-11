@@ -6,12 +6,10 @@ use miette::NamedSource;
 
 use crate::diagnostic::ErrCollection;
 use crate::diagnostic::MyError;
-use crate::vocabulary::Entry;
+use crate::input::yaml::ParsedDocument;
 use crate::vocabulary::Vocabulary;
 
 pub(crate) mod yaml;
-
-use yaml::read_entry;
 
 fn load(path: &Path) -> Result<NamedSource<String>, MyError> {
     let source = match fs::read_to_string(path) {
@@ -29,29 +27,34 @@ fn load(path: &Path) -> Result<NamedSource<String>, MyError> {
 
 pub fn get_collection(paths: &[PathBuf]) -> Result<Vocabulary, ErrCollection> {
     let mut errors = Vec::new();
-    let mut entries = Vec::new();
 
-    for path in paths {
-        match get_entry(path) {
-            Ok(entry) => entries.push(entry),
-            Err(errs) => errors.extend(errs),
+    let documents = {
+        let mut documents = Vec::new();
+        for path in paths {
+            match load(path).and_then(ParsedDocument::parse) {
+                Ok(document) => documents.push(document),
+                Err(err) => errors.push(err),
+            }
         }
-    }
+
+        documents
+    };
+
+    let entries = {
+        let mut entries = Vec::new();
+        for document in documents {
+            match document.into_entry() {
+                Ok(entry) => entries.push(entry),
+                Err(errs) => errors.extend(errs),
+            }
+        }
+
+        entries
+    };
 
     if errors.is_empty() {
         Ok(Vocabulary::from_entries(entries))
     } else {
         Err(ErrCollection::new(errors))
     }
-}
-
-fn get_entry(path: &Path) -> Result<Entry, Vec<MyError>> {
-    let input = match load(path) {
-        Ok(input) => input,
-        Err(e) => {
-            return Err(vec![e]);
-        }
-    };
-
-    read_entry(input)
 }

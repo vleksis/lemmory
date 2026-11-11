@@ -184,9 +184,9 @@ pub fn validate_ids(entries: &[Entry]) -> Result<(), ValidationError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::input::yaml::read_entry;
     use crate::test_support::fixture;
     use crate::test_support::read_entries;
+    use crate::test_support::read_entry;
 
     #[test]
     fn read_entry_parses_valid_yaml() {
