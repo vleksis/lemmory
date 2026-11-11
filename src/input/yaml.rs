@@ -94,6 +94,7 @@ pub(crate) struct ParsedEntry {
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct ParsedSense {
     id: Spanned<SenseId>,
     pos: Spanned<Pos>,
