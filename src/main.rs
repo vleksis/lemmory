@@ -25,7 +25,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    Read(InputArgs),
+    /// Validate vocabulary files and report errors
+    Validate(InputArgs),
     Html(InputArgs),
     Export(InputArgs),
 }
@@ -43,7 +44,7 @@ struct InputArgs {
 impl Command {
     fn input(&self) -> &InputArgs {
         match self {
-            Self::Read(input) | Self::Html(input) | Self::Export(input) => input,
+            Self::Validate(input) | Self::Html(input) | Self::Export(input) => input,
         }
     }
 }
@@ -117,7 +118,7 @@ fn main() -> Result<()> {
     let vocabulary = get_collection(&files)?;
 
     let output = match cli.command {
-        Command::Read(_) => format!("{:?}\n", vocabulary.entries()),
+        Command::Validate(_) => return Ok(()),
         Command::Html(_) => render_html(&vocabulary)
             .into_diagnostic()
             .context("Failed to render vocabulary as HTML")?,
