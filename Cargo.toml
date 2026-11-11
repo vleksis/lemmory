@@ -13,3 +13,6 @@ uuid = { version = "1.29.0", features = ["v4", "serde"] }
 walkdir = "2.5.0"
 serde-saphyr = { version = "2", default-features = false, features = ["deserialize", "miette"] }
 html-escape = "0.3.0"
+
+[dev-dependencies]
+include_dir = "0.7"
