@@ -122,7 +122,9 @@ fn main() -> Result<()> {
         Command::Html(_) => render_html(&vocabulary)
             .into_diagnostic()
             .context("Failed to render vocabulary as HTML")?,
-        Command::Export(_) => export_tsv(&vocabulary),
+        Command::Export(_) => export_tsv(&vocabulary)
+            .into_diagnostic()
+            .context("Failed to export vocabulary as TSV")?,
     };
 
     write_stdout(&output)

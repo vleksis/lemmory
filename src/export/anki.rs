@@ -1,45 +1,57 @@
-use std::fmt::Write;
+use std::io;
 
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::TextPart;
 use crate::vocabulary::Entry;
 use crate::vocabulary::Vocabulary;
 
+fn render_text(text: &str) -> String {
+    html_escape::encode_text(text)
+        .replace("\r\n", "\n")
+        .replace('\r', "\n")
+        .replace('\n', "<br>")
+}
+
 fn render_example(example: &HighlightedText) -> String {
-    let mut html = String::new();
+    let mut html = String::from("<p>");
 
     for part in example.parts() {
         match part {
             TextPart::Text(text) => {
-                html.push_str(&html_escape::encode_text(text));
+                html.push_str(&render_text(text));
             }
             TextPart::Highlight(text) => {
-                write!(html, "<b>{}</b>", html_escape::encode_text(text)).unwrap();
+                html.push_str("<b>");
+                html.push_str(&render_text(text));
+                html.push_str("</b>");
             }
         }
     }
 
+    html.push_str("</p>");
     html
 }
 
-pub fn export_tsv(vocabulary: &Vocabulary) -> String {
-    let mut result = String::new();
+pub fn export_tsv(vocabulary: &Vocabulary) -> Result<String, csv::Error> {
+    let mut writer = csv::WriterBuilder::new()
+        .delimiter(b'\t')
+        .from_writer(Vec::new());
 
     for s in vocabulary.into_iter().flat_map(Entry::sense_views) {
-        let examples = s
-            .examples
-            .iter()
-            .map(render_example)
-            .collect::<Vec<_>>()
-            .join("<br>");
+        let examples = s.examples.iter().map(render_example).collect::<String>();
 
-        writeln!(
-            result,
-            "{}\t{}\t{}\t{}\t{}\t{}",
-            s.id, s.term, s.pronunciation, s.pos, s.definition, examples,
-        )
-        .unwrap();
+        writer.write_record([
+            s.id.to_string(),
+            render_text(s.term),
+            render_text(s.pronunciation),
+            s.pos.to_string(),
+            render_text(s.definition),
+            examples,
+        ])?;
     }
 
-    result
+    let result = writer.into_inner().map_err(|error| error.into_error())?;
+
+    String::from_utf8(result)
+        .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error).into())
 }
