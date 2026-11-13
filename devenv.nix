@@ -1,8 +1,6 @@
 {
   pkgs,
-  lib,
   config,
-  inputs,
   ...
 }:
 
@@ -22,6 +20,8 @@
     toolchainFile = ./rust-toolchain.toml;
   };
 
+  languages.nix.enable = true;
+
   git-hooks.hooks = {
     rustfmt = {
       enable = true;
@@ -37,5 +37,8 @@
         extraArgs = "--workspace --all-targets";
       };
     };
+
+    deadnix.enable = true;
+    statix.enable = true;
   };
 }
