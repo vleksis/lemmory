@@ -21,4 +21,21 @@
     enable = true;
     toolchainFile = ./rust-toolchain.toml;
   };
+
+  git-hooks.hooks = {
+    rustfmt = {
+      enable = true;
+      settings.check = true;
+    };
+
+    clippy = {
+      enable = true;
+      files = "\\.rs$|(^|/)Cargo\\.(toml|lock)$";
+
+      settings = {
+        denyWarnings = true;
+        extraArgs = "--workspace --all-targets";
+      };
+    };
+  };
 }

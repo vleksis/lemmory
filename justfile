@@ -36,12 +36,16 @@ fmt: fmt-rust fmt-just
 
 # Check code formatting without modifying files
 check-format:
-    cargo fmt --all --check
+    prek run rustfmt --all-files
     just --fmt --check
 
 # Run Clippy
 check-lint:
-    cargo clippy --workspace --all-targets --no-deps -- -D warnings
+    prek run clippy --all-files
+
+# Run all Git hooks without modifying files
+check-hooks:
+    prek run --all-files
 
 # Run tests; additional arguments are passed to cargo test
 [positional-arguments]
