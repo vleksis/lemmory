@@ -9,6 +9,7 @@
   packages = with pkgs; [
     git
     just
+    cargo-sort
   ];
 
   # Prevent cargo fmt and cargo clippy from picking global rustup proxies
@@ -37,6 +38,8 @@
         extraArgs = "--workspace --all-targets";
       };
     };
+
+    cargo-sort.enable = true;
 
     deadnix.enable = true;
     statix.enable = true;
