@@ -20,7 +20,7 @@ _rustc := require("rustc")
 
 # Format Rust code
 fmt-rust:
-    cargo +nightly fmt --all
+    cargo fmt --all
 
 # Format the justfile
 fmt-just:
@@ -36,7 +36,7 @@ fmt: fmt-rust fmt-just
 
 # Check code formatting without modifying files
 check-format:
-    cargo +nightly fmt --all --check
+    cargo fmt --all --check
     just --fmt --check
 
 # Run Clippy

@@ -2,3 +2,7 @@
 
 /local/*
 !/local/.gitkeep
+
+# Editor settings
+/.zed/
+/.vscode/
