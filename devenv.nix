@@ -40,5 +40,15 @@
 
     deadnix.enable = true;
     statix.enable = true;
+
+    gitleaks.enable = true;
+    check-merge-conflicts = {
+      enable = true;
+      args = [ "--assume-in-merge" ];
+    };
+
+    check-case-conflicts.enable = true;
+    trim-trailing-whitespace.enable = true;
+    end-of-file-fixer.enable = true;
   };
 }
