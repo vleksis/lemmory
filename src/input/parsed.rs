@@ -39,20 +39,19 @@ pub(crate) struct ParsedDocument {
 
 impl ParsedDocument {
     pub(crate) fn into_entry(self) -> Result<Entry, Vec<MyError>> {
-        let mut errors: Vec<MyError> = Vec::new();
-
-        let entry: Entry = match self.data.try_into() {
-            Ok(entry) => entry,
-            Err(e) => {
-                errors.extend(e.into_iter().map(|e| MyError::Validation {
-                    error: e.value,
-                    span: e.span,
-                    input: self.input.clone(),
-                }));
-                return Err(errors);
+        match Entry::try_from(self.data) {
+            Ok(entry) => Ok(entry),
+            Err(errors) => {
+                let errors = errors
+                    .into_iter()
+                    .map(|error| MyError::Validation {
+                        error: error.value,
+                        span: error.span,
+                        input: self.input.clone(),
+                    })
+                    .collect();
+                Err(errors)
             }
-        };
-
-        Ok(entry)
+        }
     }
 }
