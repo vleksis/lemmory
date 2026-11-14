@@ -6,9 +6,9 @@ use miette::NamedSource;
 
 use crate::diagnostic::ErrCollection;
 use crate::diagnostic::MyError;
-use crate::input::yaml::ParsedDocument;
 use crate::vocabulary::Vocabulary;
 
+pub(crate) mod parsed;
 pub(crate) mod yaml;
 
 fn load(path: &Path) -> Result<NamedSource<String>, MyError> {
@@ -31,7 +31,7 @@ pub fn get_collection(paths: &[PathBuf]) -> Result<Vocabulary, ErrCollection> {
     let documents = {
         let mut documents = Vec::new();
         for path in paths {
-            match load(path).and_then(ParsedDocument::parse) {
+            match load(path).and_then(yaml::parse_yaml) {
                 Ok(document) => documents.push(document),
                 Err(err) => errors.push(err),
             }

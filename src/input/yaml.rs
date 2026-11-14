@@ -1,61 +1,35 @@
 use miette::NamedSource;
 use miette::SourceSpan;
 use serde::Deserialize;
-use serde_saphyr::Location;
 use serde_saphyr::Spanned;
 
 use crate::diagnostic::MyError;
-use crate::highlighted_text::HighlightedText;
-use crate::validation::ValidationError;
-use crate::validation::validate_cue;
-use crate::validation::validate_definition;
-use crate::validation::validate_entry;
-use crate::vocabulary::Entry;
+use crate::input::parsed::Located;
+use crate::input::parsed::ParsedDocument;
+use crate::input::parsed::ParsedEntry;
+use crate::input::parsed::ParsedSense;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
-use crate::vocabulary::Sense;
 use crate::vocabulary::SenseId;
 
-pub(crate) struct ParsedDocument {
-    input: NamedSource<String>,
-    data: ParsedEntry,
-}
+pub(crate) fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, MyError> {
+    let options = serde_saphyr::options! { with_snippet: false };
+    let entry: YamlEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
+        Ok(entry) => entry,
+        Err(e) => {
+            return Err(MyError::Yaml {
+                span: yaml_error_span(&e, input.inner()),
+                source: e,
+                input,
+            });
+        }
+    };
 
-impl ParsedDocument {
-    pub(crate) fn parse(input: NamedSource<String>) -> Result<Self, MyError> {
-        let options = serde_saphyr::options! { with_snippet: false };
-        let entry = match serde_saphyr::from_str_with_options(input.inner(), options) {
-            Ok(entry) => entry,
-            Err(e) => {
-                return Err(MyError::Yaml {
-                    span: yaml_error_span(&e, input.inner()),
-                    source: e,
-                    input,
-                });
-            }
-        };
-
-        Ok(Self { input, data: entry })
-    }
-
-    pub(crate) fn into_entry(self) -> Result<Entry, Vec<MyError>> {
-        let mut errors: Vec<MyError> = Vec::new();
-
-        let entry: Entry = match self.data.try_into() {
-            Ok(entry) => entry,
-            Err(e) => {
-                errors.extend(e.into_iter().map(|e| MyError::Validation {
-                    error: e.error,
-                    span: e.span,
-                    input: self.input.clone(),
-                }));
-                return Err(errors);
-            }
-        };
-
-        Ok(entry)
-    }
+    Ok(ParsedDocument {
+        input,
+        data: entry.into(),
+    })
 }
 
 fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpan> {
@@ -85,17 +59,17 @@ fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpa
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub(crate) struct ParsedEntry {
+struct YamlEntry {
     schema: Spanned<Schema>,
     id: Spanned<EntryId>,
     term: Spanned<String>,
     pronunciation: Spanned<String>,
-    senses: Spanned<Vec<ParsedSense>>,
+    senses: Spanned<Vec<YamlSense>>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct ParsedSense {
+struct YamlSense {
     id: Spanned<SenseId>,
     pos: Spanned<Pos>,
     definition: Spanned<String>,
@@ -103,15 +77,9 @@ struct ParsedSense {
     examples: Vec<Spanned<String>>,
 }
 
-#[derive(Debug)]
-pub(crate) struct ValidationDiagnostic {
-    error: ValidationError,
-    span: Option<SourceSpan>,
-}
-
-impl ValidationDiagnostic {
-    fn new(error: ValidationError, location: Location) -> Self {
-        let span = location.span();
+impl<T> From<Spanned<T>> for Located<T> {
+    fn from(value: Spanned<T>) -> Self {
+        let span = value.referenced.span();
         let span = span
             .byte_offset()
             .zip(span.byte_len())
@@ -121,86 +89,38 @@ impl ValidationDiagnostic {
                 Some((offset, len).into())
             });
 
-        Self { error, span }
-    }
-}
-
-impl TryFrom<ParsedEntry> for Entry {
-    type Error = Vec<ValidationDiagnostic>;
-
-    fn try_from(entry: ParsedEntry) -> Result<Self, Self::Error> {
-        let mut errors: Vec<_> = validate_entry(&entry.term.value, entry.senses.value.len())
-            .into_iter()
-            .map(|error| {
-                let location = match &error {
-                    ValidationError::EmptySenses => entry.senses.referenced,
-                    _ => entry.term.referenced,
-                };
-                ValidationDiagnostic::new(error, location)
-            })
-            .collect();
-
-        let mut senses = Vec::new();
-
-        for parsed in entry.senses.value {
-            match Sense::try_from(parsed) {
-                Ok(sense) => senses.push(sense),
-                Err(errs) => errors.extend(errs),
-            }
-        }
-
-        if errors.is_empty() {
-            Ok(Self::from_validated(
-                entry.schema.value,
-                entry.id.value,
-                entry.term.value,
-                entry.pronunciation.value,
-                senses,
-            ))
-        } else {
-            Err(errors)
+        Self {
+            value: value.value,
+            span,
         }
     }
 }
 
-impl TryFrom<ParsedSense> for Sense {
-    type Error = Vec<ValidationDiagnostic>;
+impl From<YamlEntry> for ParsedEntry {
+    fn from(entry: YamlEntry) -> Self {
+        let senses = Located::from(entry.senses);
 
-    fn try_from(sense: ParsedSense) -> Result<Self, Self::Error> {
-        let mut errors: Vec<_> = validate_definition(&sense.definition.value)
-            .into_iter()
-            .map(|error| ValidationDiagnostic::new(error, sense.definition.referenced))
-            .collect();
-
-        if let Some(cue) = &sense.cue {
-            errors.extend(
-                validate_cue(&cue.value)
-                    .into_iter()
-                    .map(|error| ValidationDiagnostic::new(error, cue.referenced)),
-            );
+        Self {
+            schema: entry.schema.into(),
+            id: entry.id.into(),
+            term: entry.term.into(),
+            pronunciation: entry.pronunciation.into(),
+            senses: Located {
+                value: senses.value.into_iter().map(ParsedSense::from).collect(),
+                span: senses.span,
+            },
         }
+    }
+}
 
-        let mut examples = Vec::new();
-        for example in sense.examples {
-            match HighlightedText::parse(&example.value) {
-                Ok(example) => examples.push(example),
-                Err(error) => {
-                    errors.push(ValidationDiagnostic::new(error, example.referenced));
-                }
-            }
-        }
-
-        let cue = sense.cue.map(|v| v.value);
-        if errors.is_empty() {
-            Ok(Self::from_validated(
-                sense.id.value,
-                sense.pos.value,
-                sense.definition.value,
-                cue,
-                examples,
-            ))
-        } else {
-            Err(errors)
+impl From<YamlSense> for ParsedSense {
+    fn from(sense: YamlSense) -> Self {
+        Self {
+            id: sense.id.into(),
+            pos: sense.pos.into(),
+            definition: sense.definition.into(),
+            cue: sense.cue.map(Located::from),
+            examples: sense.examples.into_iter().map(Located::from).collect(),
         }
     }
 }
@@ -209,6 +129,7 @@ impl TryFrom<ParsedSense> for Sense {
 mod tests {
     use super::*;
     use crate::test_support::parse_fixture;
+    use crate::validation::ValidationError;
 
     fn assert_yaml_error(path: &str) {
         let errors = parse_fixture(path).unwrap_err();

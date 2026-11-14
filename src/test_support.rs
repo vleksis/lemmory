@@ -5,7 +5,7 @@ use include_dir::include_dir;
 use miette::NamedSource;
 
 use crate::MyError;
-use crate::input::yaml::ParsedDocument;
+use crate::input::yaml;
 use crate::vocabulary::Entry;
 
 static FIXTURES: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/tests/fixtures");
@@ -56,9 +56,7 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
 }
 
 fn parse_source(source: NamedSource<String>) -> Result<Entry, Vec<MyError>> {
-    ParsedDocument::parse(source)
-        .map_err(|e| vec![e])?
-        .into_entry()
+    yaml::parse_yaml(source).map_err(|e| vec![e])?.into_entry()
 }
 
 pub(crate) fn parse_fixture(path: &str) -> Result<Entry, Vec<MyError>> {
