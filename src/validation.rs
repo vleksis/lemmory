@@ -1,7 +1,10 @@
+use std::fmt;
+
 use miette::SourceSpan;
 use thiserror::Error;
 
 use crate::highlighted_text::HighlightedText;
+use crate::input::parsed::Located;
 use crate::input::parsed::ParsedEntry;
 use crate::input::parsed::ParsedSense;
 use crate::vocabulary::Entry;
@@ -9,22 +12,47 @@ use crate::vocabulary::EntryId;
 use crate::vocabulary::Sense;
 use crate::vocabulary::SenseId;
 
+#[derive(Debug, PartialEq, Eq)]
+pub enum TextField {
+    Term,
+    Definition,
+    Cue,
+}
+
+impl fmt::Display for TextField {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::Term => "Term",
+            Self::Definition => "Definition",
+            Self::Cue => "Cue",
+        })
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum TextViolation {
+    Empty,
+    Untrimmed,
+}
+
+impl fmt::Display for TextViolation {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::Empty => "cannot be empty",
+            Self::Untrimmed => "should be trimmed",
+        })
+    }
+}
+
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum ValidationError {
-    #[error("Term should be trimmed")]
-    UntrimmedTerm,
-    #[error("Term cannot be empty")]
-    EmptyTerm,
+    #[error("{field} {violation}")]
+    InvalidText {
+        field: TextField,
+        violation: TextViolation,
+    },
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
-    #[error("Definition should be trimmed")]
-    UntrimmedDefinition,
-    #[error("Definition cannot be empty")]
-    EmptyDefinition,
-    #[error("Cue should be trimmed")]
-    UntrimmedCue,
-    #[error("Cue cannot be empty")]
-    EmptyCue,
 
     #[error("Text must contain at least one highlighted fragment")]
     MissingHighlight,
@@ -43,48 +71,27 @@ pub enum ValidationError {
     DuplicateSenseId { id: SenseId },
 }
 
-pub(crate) fn validate_entry(term: &str, sense_count: usize) -> Vec<ValidationError> {
-    let mut errors = Vec::new();
+fn validate_text(value: &str) -> Option<TextViolation> {
+    let trimmed = value.trim();
 
-    if term.trim() != term {
-        errors.push(ValidationError::UntrimmedTerm);
+    if trimmed.is_empty() {
+        return Some(TextViolation::Empty);
     }
 
-    if term.is_empty() {
-        errors.push(ValidationError::EmptyTerm);
+    if trimmed != value {
+        return Some(TextViolation::Untrimmed);
     }
 
-    if sense_count == 0 {
-        errors.push(ValidationError::EmptySenses);
-    }
-
-    errors
+    None
 }
 
-pub(crate) fn validate_definition(definition: &str) -> Vec<ValidationError> {
-    let mut errors = Vec::new();
+fn validate_text_field(field: TextField, value: &Located<String>) -> Option<ValidationDiagnostic> {
+    let violation = validate_text(&value.value)?;
 
-    if definition.trim() != definition {
-        errors.push(ValidationError::UntrimmedDefinition);
-    }
-
-    if definition.is_empty() {
-        errors.push(ValidationError::EmptyDefinition);
-    }
-
-    errors
-}
-
-pub(crate) fn validate_cue(cue: &str) -> Vec<ValidationError> {
-    let mut errors = Vec::new();
-
-    if cue.trim().is_empty() {
-        errors.push(ValidationError::EmptyCue);
-    } else if cue.trim() != cue {
-        errors.push(ValidationError::UntrimmedCue);
-    }
-
-    errors
+    Some(ValidationDiagnostic::new(
+        ValidationError::InvalidText { field, violation },
+        value.span,
+    ))
 }
 
 #[derive(Debug)]
@@ -103,16 +110,15 @@ impl TryFrom<ParsedEntry> for Entry {
     type Error = Vec<ValidationDiagnostic>;
 
     fn try_from(entry: ParsedEntry) -> Result<Self, Self::Error> {
-        let mut errors: Vec<_> = validate_entry(&entry.term.value, entry.senses.value.len())
-            .into_iter()
-            .map(|error| {
-                let span = match &error {
-                    ValidationError::EmptySenses => entry.senses.span,
-                    _ => entry.term.span,
-                };
-                ValidationDiagnostic::new(error, span)
-            })
-            .collect();
+        let mut errors = Vec::new();
+        errors.extend(validate_text_field(TextField::Term, &entry.term));
+
+        if entry.senses.value.is_empty() {
+            errors.push(ValidationDiagnostic::new(
+                ValidationError::EmptySenses,
+                entry.senses.span,
+            ));
+        }
 
         let mut senses = Vec::new();
 
@@ -141,17 +147,14 @@ impl TryFrom<ParsedSense> for Sense {
     type Error = Vec<ValidationDiagnostic>;
 
     fn try_from(sense: ParsedSense) -> Result<Self, Self::Error> {
-        let mut errors: Vec<_> = validate_definition(&sense.definition.value)
-            .into_iter()
-            .map(|error| ValidationDiagnostic::new(error, sense.definition.span))
-            .collect();
+        let mut errors = Vec::new();
+        errors.extend(validate_text_field(
+            TextField::Definition,
+            &sense.definition,
+        ));
 
         if let Some(cue) = &sense.cue {
-            errors.extend(
-                validate_cue(&cue.value)
-                    .into_iter()
-                    .map(|error| ValidationDiagnostic::new(error, cue.span)),
-            );
+            errors.extend(validate_text_field(TextField::Cue, cue));
         }
 
         let mut examples = Vec::new();
@@ -176,5 +179,148 @@ impl TryFrom<ParsedSense> for Sense {
         } else {
             Err(errors)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::diagnostic::MyError;
+    use crate::test_support::parse_fixture;
+
+    fn assert_validation_error(path: &str, expected: ValidationError) {
+        let errors = parse_fixture(path).unwrap_err();
+
+        let [MyError::Validation { error, .. }] = errors.as_slice() else {
+            panic!("Expected exactly one validation error, got: {errors:?}");
+        };
+
+        assert_eq!(*error, expected);
+    }
+
+    #[test]
+    fn parse_entry_rejects_empty_term() {
+        assert_validation_error(
+            "malformed-empty-term.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Term,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_leading_term_whitespace() {
+        assert_validation_error(
+            "malformed-leading-term-whitespace.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Term,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_trailing_term_whitespace() {
+        assert_validation_error(
+            "malformed-trailing-term-whitespace.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Term,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_empty_senses() {
+        assert_validation_error("malformed-empty-senses.yaml", ValidationError::EmptySenses);
+    }
+
+    #[test]
+    fn parse_entry_rejects_empty_definition() {
+        assert_validation_error(
+            "malformed-empty-definition.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Definition,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_leading_definition_whitespace() {
+        assert_validation_error(
+            "malformed-leading-definition-whitespace.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Definition,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_trailing_definition_whitespace() {
+        assert_validation_error(
+            "malformed-trailing-definition-whitespace.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Definition,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_empty_second_definition() {
+        assert_validation_error(
+            "malformed-empty-second-definition.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Definition,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_empty_cue() {
+        assert_validation_error(
+            "malformed-empty-cue.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Cue,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_whitespace_only_cue() {
+        assert_validation_error(
+            "malformed-whitespace-only-cue.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Cue,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_leading_cue_whitespace() {
+        assert_validation_error(
+            "malformed-leading-cue-whitespace.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Cue,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn parse_entry_rejects_trailing_cue_whitespace() {
+        assert_validation_error(
+            "malformed-trailing-cue-whitespace.yaml",
+            ValidationError::InvalidText {
+                field: TextField::Cue,
+                violation: TextViolation::Untrimmed,
+            },
+        );
     }
 }

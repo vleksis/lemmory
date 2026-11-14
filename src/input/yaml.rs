@@ -129,7 +129,6 @@ impl From<YamlSense> for ParsedSense {
 mod tests {
     use super::*;
     use crate::test_support::parse_fixture;
-    use crate::validation::ValidationError;
 
     fn assert_yaml_error(path: &str) {
         let errors = parse_fixture(path).unwrap_err();
@@ -138,16 +137,6 @@ mod tests {
             matches!(errors.as_slice(), [MyError::Yaml { .. }]),
             "Expected exactly one YAML error, got: {errors:?}"
         );
-    }
-
-    fn assert_validation_error(path: &str, expected: ValidationError) {
-        let errors = parse_fixture(path).unwrap_err();
-
-        let [MyError::Validation { error, .. }] = errors.as_slice() else {
-            panic!("Expected exactly one validation error, got: {errors:?}");
-        };
-
-        assert_eq!(*error, expected);
     }
 
     #[test]
@@ -176,64 +165,6 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_empty_term() {
-        assert_validation_error("malformed-empty-term.yaml", ValidationError::EmptyTerm);
-    }
-
-    #[test]
-    fn parse_entry_rejects_leading_term_whitespace() {
-        assert_validation_error(
-            "malformed-leading-term-whitespace.yaml",
-            ValidationError::UntrimmedTerm,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_trailing_term_whitespace() {
-        assert_validation_error(
-            "malformed-trailing-term-whitespace.yaml",
-            ValidationError::UntrimmedTerm,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_empty_senses() {
-        assert_validation_error("malformed-empty-senses.yaml", ValidationError::EmptySenses);
-    }
-
-    #[test]
-    fn parse_entry_rejects_empty_definition() {
-        assert_validation_error(
-            "malformed-empty-definition.yaml",
-            ValidationError::EmptyDefinition,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_leading_definition_whitespace() {
-        assert_validation_error(
-            "malformed-leading-definition-whitespace.yaml",
-            ValidationError::UntrimmedDefinition,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_trailing_definition_whitespace() {
-        assert_validation_error(
-            "malformed-trailing-definition-whitespace.yaml",
-            ValidationError::UntrimmedDefinition,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_empty_second_definition() {
-        assert_validation_error(
-            "malformed-empty-second-definition.yaml",
-            ValidationError::EmptyDefinition,
-        );
-    }
-
-    #[test]
     fn parse_entry_preserves_cue() {
         let entry = parse_fixture("valid-cue.yaml").unwrap();
 
@@ -252,34 +183,5 @@ mod tests {
         let entry = parse_fixture("valid-null-cue.yaml").unwrap();
 
         assert_eq!(entry.sense_views().next().unwrap().cue, None);
-    }
-
-    #[test]
-    fn parse_entry_rejects_empty_cue() {
-        assert_validation_error("malformed-empty-cue.yaml", ValidationError::EmptyCue);
-    }
-
-    #[test]
-    fn parse_entry_rejects_whitespace_only_cue() {
-        assert_validation_error(
-            "malformed-whitespace-only-cue.yaml",
-            ValidationError::EmptyCue,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_leading_cue_whitespace() {
-        assert_validation_error(
-            "malformed-leading-cue-whitespace.yaml",
-            ValidationError::UntrimmedCue,
-        );
-    }
-
-    #[test]
-    fn parse_entry_rejects_trailing_cue_whitespace() {
-        assert_validation_error(
-            "malformed-trailing-cue-whitespace.yaml",
-            ValidationError::UntrimmedCue,
-        );
     }
 }
