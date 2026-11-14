@@ -45,7 +45,7 @@ impl ParsedDocument {
             Ok(entry) => entry,
             Err(e) => {
                 errors.extend(e.into_iter().map(|e| MyError::Validation {
-                    error: e.error,
+                    error: e.value,
                     span: e.span,
                     input: self.input.clone(),
                 }));

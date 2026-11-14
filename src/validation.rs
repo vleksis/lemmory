@@ -1,6 +1,5 @@
 use std::fmt;
 
-use miette::SourceSpan;
 use thiserror::Error;
 
 use crate::highlighted_text::HighlightedText;
@@ -85,39 +84,30 @@ fn validate_text(value: &str) -> Option<TextViolation> {
     None
 }
 
-fn validate_text_field(field: TextField, value: &Located<String>) -> Option<ValidationDiagnostic> {
+fn validate_text_field(
+    field: TextField,
+    value: &Located<String>,
+) -> Option<Located<ValidationError>> {
     let violation = validate_text(&value.value)?;
 
-    Some(ValidationDiagnostic::new(
-        ValidationError::InvalidText { field, violation },
-        value.span,
-    ))
-}
-
-#[derive(Debug)]
-pub(crate) struct ValidationDiagnostic {
-    pub(crate) error: ValidationError,
-    pub(crate) span: Option<SourceSpan>,
-}
-
-impl ValidationDiagnostic {
-    fn new(error: ValidationError, span: Option<SourceSpan>) -> Self {
-        Self { error, span }
-    }
+    Some(Located {
+        value: ValidationError::InvalidText { field, violation },
+        span: value.span,
+    })
 }
 
 impl TryFrom<ParsedEntry> for Entry {
-    type Error = Vec<ValidationDiagnostic>;
+    type Error = Vec<Located<ValidationError>>;
 
     fn try_from(entry: ParsedEntry) -> Result<Self, Self::Error> {
         let mut errors = Vec::new();
         errors.extend(validate_text_field(TextField::Term, &entry.term));
 
         if entry.senses.value.is_empty() {
-            errors.push(ValidationDiagnostic::new(
-                ValidationError::EmptySenses,
-                entry.senses.span,
-            ));
+            errors.push(Located {
+                value: ValidationError::EmptySenses,
+                span: entry.senses.span,
+            });
         }
 
         let mut senses = Vec::new();
@@ -144,7 +134,7 @@ impl TryFrom<ParsedEntry> for Entry {
 }
 
 impl TryFrom<ParsedSense> for Sense {
-    type Error = Vec<ValidationDiagnostic>;
+    type Error = Vec<Located<ValidationError>>;
 
     fn try_from(sense: ParsedSense) -> Result<Self, Self::Error> {
         let mut errors = Vec::new();
@@ -162,7 +152,10 @@ impl TryFrom<ParsedSense> for Sense {
             match HighlightedText::parse(&example.value) {
                 Ok(example) => examples.push(example),
                 Err(error) => {
-                    errors.push(ValidationDiagnostic::new(error, example.span));
+                    errors.push(Located {
+                        value: error,
+                        span: example.span,
+                    });
                 }
             }
         }
