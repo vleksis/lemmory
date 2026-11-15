@@ -4,10 +4,10 @@ use serde::Deserialize;
 use serde_saphyr::Spanned;
 
 use crate::diagnostic::MyError;
-use crate::input::parsed::Located;
-use crate::input::parsed::ParsedDocument;
-use crate::input::parsed::UnvalidatedEntry;
-use crate::input::parsed::UnvalidatedSense;
+use crate::unvalidated::Located;
+use crate::unvalidated::ParsedDocument;
+use crate::unvalidated::UnvalidatedEntry;
+use crate::unvalidated::UnvalidatedSense;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;

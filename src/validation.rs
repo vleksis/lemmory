@@ -8,11 +8,11 @@ use thiserror::Error;
 
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
-use crate::input::parsed::Located;
-use crate::input::parsed::ParsedDocument;
-use crate::input::parsed::UnvalidatedEntry;
-use crate::input::parsed::UnvalidatedSense;
-use crate::input::parsed::UnvalidatedVocabulary;
+use crate::unvalidated::Located;
+use crate::unvalidated::ParsedDocument;
+use crate::unvalidated::UnvalidatedEntry;
+use crate::unvalidated::UnvalidatedSense;
+use crate::unvalidated::UnvalidatedVocabulary;
 use crate::vocabulary::Entry;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Sense;

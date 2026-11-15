@@ -6,10 +6,9 @@ use miette::NamedSource;
 
 use crate::diagnostic::ErrCollection;
 use crate::diagnostic::MyError;
-use crate::input::parsed::UnvalidatedVocabulary;
+use crate::unvalidated::UnvalidatedVocabulary;
 use crate::vocabulary::Vocabulary;
 
-pub(crate) mod parsed;
 pub(crate) mod yaml;
 
 fn load(path: &Path) -> Result<NamedSource<String>, MyError> {

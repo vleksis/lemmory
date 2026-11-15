@@ -5,9 +5,9 @@ use include_dir::include_dir;
 use miette::NamedSource;
 
 use crate::MyError;
-use crate::input::parsed::ParsedDocument;
 use crate::input::yaml;
 use crate::input::yaml::parse_yaml;
+use crate::unvalidated::ParsedDocument;
 use crate::vocabulary::Entry;
 
 static FIXTURES: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/tests/fixtures");
