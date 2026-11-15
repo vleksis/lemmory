@@ -26,7 +26,6 @@ pub use vocabulary::Sense;
 pub use vocabulary::SenseId;
 pub use vocabulary::SenseView;
 pub use vocabulary::Vocabulary;
-pub use vocabulary::validate_ids;
 
 #[cfg(test)]
 mod test_support;

@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::fmt;
 
 use serde::Deserialize;
@@ -6,7 +5,6 @@ use serde::Serialize;
 use uuid::Uuid;
 
 use crate::highlighted_text::HighlightedText;
-use crate::validation::ValidationError;
 
 #[derive(Debug)]
 pub struct Vocabulary {
@@ -163,29 +161,10 @@ impl fmt::Display for Pos {
     }
 }
 
-pub fn validate_ids(entries: &[Entry]) -> Result<(), ValidationError> {
-    let mut entry_ids = HashSet::new();
-    for entry in entries {
-        if !entry_ids.insert(entry.id) {
-            return Err(ValidationError::DuplicateEntryId { id: entry.id });
-        }
-    }
-
-    let mut sense_ids = HashSet::new();
-    for sense in entries.iter().flat_map(|entry| &entry.senses) {
-        if !sense_ids.insert(sense.id) {
-            return Err(ValidationError::DuplicateSenseId { id: sense.id });
-        }
-    }
-
-    Ok(())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::test_support::parse_fixture;
-    use crate::test_support::parse_fixtures;
 
     #[test]
     fn read_entry_parses_valid_yaml() {
@@ -236,51 +215,5 @@ mod tests {
                 examples,
             );
         }
-    }
-
-    #[test]
-    fn validate_ids_accepts_unique_ids() {
-        let entries = parse_fixtures(&["valid-entries"]).unwrap();
-        assert!(
-            entries.len() >= 2,
-            "Unique ids should be checked with multiple files"
-        );
-        validate_ids(&entries).unwrap();
-    }
-
-    #[test]
-    fn validate_ids_rejects_duplicate_entry_ids() {
-        let entries = parse_fixtures(&["malformed-duplicate-entry-ids"]).unwrap();
-        let duplicate_id =
-            EntryId(Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap());
-
-        assert_eq!(
-            validate_ids(&entries),
-            Err(ValidationError::DuplicateEntryId { id: duplicate_id }),
-        );
-    }
-
-    #[test]
-    fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
-        let entry = parse_fixture("malformed-duplicate-sense-ids-within-entry.yaml").unwrap();
-        let duplicate_id =
-            SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
-
-        assert_eq!(
-            validate_ids(&[entry]),
-            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
-        );
-    }
-
-    #[test]
-    fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
-        let entries = parse_fixtures(&["malformed-duplicate-sense-ids-across-entries"]).unwrap();
-        let duplicate_id =
-            SenseId(Uuid::parse_str("00000000-0000-4000-8000-000000000002").unwrap());
-
-        assert_eq!(
-            validate_ids(&entries),
-            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
-        );
     }
 }

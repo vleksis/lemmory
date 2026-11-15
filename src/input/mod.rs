@@ -6,6 +6,7 @@ use miette::NamedSource;
 
 use crate::diagnostic::ErrCollection;
 use crate::diagnostic::MyError;
+use crate::validation::validate_ids;
 use crate::vocabulary::Vocabulary;
 
 pub(crate) mod parsed;
@@ -39,6 +40,9 @@ pub fn get_collection(paths: &[PathBuf]) -> Result<Vocabulary, ErrCollection> {
 
         documents
     };
+
+    // TODO: integrate somehow
+    let _ = validate_ids(&documents);
 
     let entries = {
         let mut entries = Vec::new();

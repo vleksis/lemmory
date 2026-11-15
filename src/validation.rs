@@ -1,9 +1,11 @@
+use std::collections::HashSet;
 use std::fmt;
 
 use thiserror::Error;
 
 use crate::highlighted_text::HighlightedText;
 use crate::input::parsed::Located;
+use crate::input::parsed::ParsedDocument;
 use crate::input::parsed::UnvalidatedEntry;
 use crate::input::parsed::UnvalidatedSense;
 use crate::vocabulary::Entry;
@@ -184,10 +186,31 @@ impl UnvalidatedEntry {
     }
 }
 
+pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), ValidationError> {
+    let mut entry_ids = HashSet::new();
+    let mut sense_ids = HashSet::new();
+
+    for doc in documents {
+        let entry = &doc.data;
+        if !entry_ids.insert(entry.id.value) {
+            return Err(ValidationError::DuplicateEntryId { id: entry.id.value });
+        }
+
+        for sense in entry.senses.value.iter() {
+            if !sense_ids.insert(sense.id.value) {
+                return Err(ValidationError::DuplicateSenseId { id: sense.id.value });
+            }
+        }
+    }
+
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::diagnostic::MyError;
+    use crate::test_support::parse_documents;
     use crate::test_support::parse_fixture;
 
     fn assert_validation_error(path: &str, expected: ValidationError) {
@@ -323,6 +346,49 @@ mod tests {
                 field: TextField::Cue,
                 violation: TextViolation::Untrimmed,
             },
+        );
+    }
+
+    #[test]
+    fn validate_ids_accepts_unique_ids() {
+        let documents = parse_documents(&["valid-entries"]);
+        assert!(
+            documents.len() >= 2,
+            "Unique ids should be checked with multiple files"
+        );
+        validate_ids(&documents).unwrap();
+    }
+
+    #[test]
+    fn validate_ids_rejects_duplicate_entry_ids() {
+        let documents = parse_documents(&["malformed-duplicate-entry-ids"]);
+        let duplicate_id = documents[0].data.id.value;
+
+        assert_eq!(
+            validate_ids(&documents),
+            Err(ValidationError::DuplicateEntryId { id: duplicate_id }),
+        );
+    }
+
+    #[test]
+    fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
+        let documents = parse_documents(&["malformed-duplicate-sense-ids-within-entry.yaml"]);
+        let duplicate_id = documents[0].data.senses.value[0].id.value;
+
+        assert_eq!(
+            validate_ids(&documents),
+            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
+        );
+    }
+
+    #[test]
+    fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
+        let documents = parse_documents(&["malformed-duplicate-sense-ids-across-entries"]);
+        let duplicate_id = documents[0].data.senses.value[0].id.value;
+
+        assert_eq!(
+            validate_ids(&documents),
+            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
         );
     }
 }
