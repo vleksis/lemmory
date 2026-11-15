@@ -37,6 +37,6 @@ pub(crate) struct ParsedDocument {
 }
 
 #[derive(Debug)]
-pub(crate) struct UnvalidatedVocabulary {
-    pub documents: Vec<ParsedDocument>,
+pub struct UnvalidatedVocabulary {
+    pub(crate) documents: Vec<ParsedDocument>,
 }

@@ -21,6 +21,12 @@ impl ErrCollection {
     }
 }
 
+impl From<Vec<ValidationDiagnostic>> for ErrCollection {
+    fn from(errors: Vec<ValidationDiagnostic>) -> Self {
+        Self::new(errors.into_iter().map(MyError::from).collect())
+    }
+}
+
 #[derive(Debug, Error, Diagnostic)]
 pub enum MyError {
     #[error("Failed to read {}", path.display())]

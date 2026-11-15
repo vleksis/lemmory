@@ -222,7 +222,7 @@ pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), Validatio
 }
 
 impl UnvalidatedVocabulary {
-    pub(crate) fn validate(self) -> Result<Vocabulary, Vec<ValidationDiagnostic>> {
+    pub fn validate(self) -> Result<Vocabulary, Vec<ValidationDiagnostic>> {
         // TODO: integrate somehow
         let _ = validate_ids(&self.documents);
 

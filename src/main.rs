@@ -7,8 +7,9 @@ use std::path::PathBuf;
 use clap::Args;
 use clap::Parser;
 use clap::Subcommand;
+use lemmory::ErrCollection;
 use lemmory::export_tsv;
-use lemmory::get_collection;
+use lemmory::load_unvalidated;
 use lemmory::render_html;
 use miette::Context;
 use miette::IntoDiagnostic;
@@ -115,7 +116,8 @@ fn main() -> Result<()> {
     let cli = Cli::parse();
     let input = cli.command.input();
     let files = collect_files(&input.paths, input.recursive)?;
-    let vocabulary = get_collection(&files)?;
+    let unvalidated = load_unvalidated(&files)?;
+    let vocabulary = unvalidated.validate().map_err(ErrCollection::from)?;
 
     let output = match cli.command {
         Command::Validate(_) => return Ok(()),

@@ -5,8 +5,7 @@ use include_dir::include_dir;
 use miette::NamedSource;
 
 use crate::MyError;
-use crate::input::yaml;
-use crate::input::yaml::parse_yaml;
+use crate::input::parse_yaml;
 use crate::unvalidated::ParsedDocument;
 use crate::vocabulary::Entry;
 
@@ -58,7 +57,7 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
 }
 
 fn parse_source(source: NamedSource<String>) -> Result<Entry, Vec<MyError>> {
-    yaml::parse_yaml(source)
+    parse_yaml(source)
         .map_err(|e| vec![e])?
         .into_entry()
         .map_err(|e| e.into_iter().map(MyError::from).collect())
