@@ -4,8 +4,8 @@ use thiserror::Error;
 
 use crate::highlighted_text::HighlightedText;
 use crate::input::parsed::Located;
-use crate::input::parsed::ParsedEntry;
-use crate::input::parsed::ParsedSense;
+use crate::input::parsed::UnvalidatedEntry;
+use crate::input::parsed::UnvalidatedSense;
 use crate::vocabulary::Entry;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Sense;
@@ -114,7 +114,10 @@ fn validate_examples(
     result
 }
 
-fn validate_sense(sense: ParsedSense, errors: &mut Vec<Located<ValidationError>>) -> Option<Sense> {
+fn validate_sense(
+    sense: UnvalidatedSense,
+    errors: &mut Vec<Located<ValidationError>>,
+) -> Option<Sense> {
     let error_count = errors.len();
 
     errors.extend(validate_text_field(
@@ -142,7 +145,7 @@ fn validate_sense(sense: ParsedSense, errors: &mut Vec<Located<ValidationError>>
 }
 
 fn validate_senses(
-    senses: Located<Vec<ParsedSense>>,
+    senses: Located<Vec<UnvalidatedSense>>,
     errors: &mut Vec<Located<ValidationError>>,
 ) -> Vec<Sense> {
     if senses.value.is_empty() {
@@ -160,24 +163,22 @@ fn validate_senses(
     result
 }
 
-impl TryFrom<ParsedEntry> for Entry {
-    type Error = Vec<Located<ValidationError>>;
-
-    fn try_from(entry: ParsedEntry) -> Result<Self, Self::Error> {
+impl UnvalidatedEntry {
+    pub(crate) fn validate(self) -> Result<Entry, Vec<Located<ValidationError>>> {
         let mut errors = Vec::new();
-        errors.extend(validate_text_field(TextField::Term, &entry.term));
+        errors.extend(validate_text_field(TextField::Term, &self.term));
 
-        let senses = validate_senses(entry.senses, &mut errors);
+        let senses = validate_senses(self.senses, &mut errors);
 
         if !errors.is_empty() {
             return Err(errors);
         }
 
-        Ok(Self::from_validated(
-            entry.schema.value,
-            entry.id.value,
-            entry.term.value,
-            entry.pronunciation.value,
+        Ok(Entry::from_validated(
+            self.schema.value,
+            self.id.value,
+            self.term.value,
+            self.pronunciation.value,
             senses,
         ))
     }

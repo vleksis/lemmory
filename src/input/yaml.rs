@@ -6,8 +6,8 @@ use serde_saphyr::Spanned;
 use crate::diagnostic::MyError;
 use crate::input::parsed::Located;
 use crate::input::parsed::ParsedDocument;
-use crate::input::parsed::ParsedEntry;
-use crate::input::parsed::ParsedSense;
+use crate::input::parsed::UnvalidatedEntry;
+use crate::input::parsed::UnvalidatedSense;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
@@ -96,7 +96,7 @@ impl<T> From<Spanned<T>> for Located<T> {
     }
 }
 
-impl From<YamlEntry> for ParsedEntry {
+impl From<YamlEntry> for UnvalidatedEntry {
     fn from(entry: YamlEntry) -> Self {
         let senses = Located::from(entry.senses);
 
@@ -106,14 +106,18 @@ impl From<YamlEntry> for ParsedEntry {
             term: entry.term.into(),
             pronunciation: entry.pronunciation.into(),
             senses: Located {
-                value: senses.value.into_iter().map(ParsedSense::from).collect(),
+                value: senses
+                    .value
+                    .into_iter()
+                    .map(UnvalidatedSense::from)
+                    .collect(),
                 span: senses.span,
             },
         }
     }
 }
 
-impl From<YamlSense> for ParsedSense {
+impl From<YamlSense> for UnvalidatedSense {
     fn from(sense: YamlSense) -> Self {
         Self {
             id: sense.id.into(),

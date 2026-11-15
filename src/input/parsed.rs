@@ -15,16 +15,16 @@ pub(crate) struct Located<T> {
 }
 
 #[derive(Debug)]
-pub(crate) struct ParsedEntry {
+pub(crate) struct UnvalidatedEntry {
     pub schema: Located<Schema>,
     pub id: Located<EntryId>,
     pub term: Located<String>,
     pub pronunciation: Located<String>,
-    pub senses: Located<Vec<ParsedSense>>,
+    pub senses: Located<Vec<UnvalidatedSense>>,
 }
 
 #[derive(Debug)]
-pub(crate) struct ParsedSense {
+pub(crate) struct UnvalidatedSense {
     pub id: Located<SenseId>,
     pub pos: Located<Pos>,
     pub definition: Located<String>,
@@ -34,12 +34,12 @@ pub(crate) struct ParsedSense {
 
 pub(crate) struct ParsedDocument {
     pub input: NamedSource<String>,
-    pub data: ParsedEntry,
+    pub data: UnvalidatedEntry,
 }
 
 impl ParsedDocument {
     pub(crate) fn into_entry(self) -> Result<Entry, Vec<MyError>> {
-        match Entry::try_from(self.data) {
+        match self.data.validate() {
             Ok(entry) => Ok(entry),
             Err(errors) => {
                 let errors = errors
