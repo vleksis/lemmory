@@ -1,9 +1,11 @@
 use std::collections::HashSet;
 use std::fmt;
 
+use miette::Diagnostic;
+use miette::NamedSource;
+use miette::SourceSpan;
 use thiserror::Error;
 
-use crate::MyError;
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::input::parsed::Located;
@@ -73,6 +75,16 @@ pub enum ValidationError {
     DuplicateEntryId { id: EntryId },
     #[error("Duplicate sense ID: {id}")]
     DuplicateSenseId { id: SenseId },
+}
+
+#[derive(Debug, Error, Diagnostic)]
+#[error("{error}")]
+pub struct ValidationDiagnostic {
+    error: ValidationError,
+    #[label]
+    span: Option<SourceSpan>,
+    #[source_code]
+    input: NamedSource<String>,
 }
 
 fn validate_text(value: &str) -> Option<TextViolation> {
@@ -210,7 +222,7 @@ pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), Validatio
 }
 
 impl UnvalidatedVocabulary {
-    pub(crate) fn validate(self) -> Result<Vocabulary, Vec<MyError>> {
+    pub(crate) fn validate(self) -> Result<Vocabulary, Vec<ValidationDiagnostic>> {
         // TODO: integrate somehow
         let _ = validate_ids(&self.documents);
 
@@ -232,6 +244,25 @@ impl UnvalidatedVocabulary {
     }
 }
 
+impl ParsedDocument {
+    pub(crate) fn into_entry(self) -> Result<Entry, Vec<ValidationDiagnostic>> {
+        match self.data.validate() {
+            Ok(entry) => Ok(entry),
+            Err(errors) => {
+                let errors = errors
+                    .into_iter()
+                    .map(|error| ValidationDiagnostic {
+                        error: error.value,
+                        span: error.span,
+                        input: self.input.clone(),
+                    })
+                    .collect();
+                Err(errors)
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -242,11 +273,11 @@ mod tests {
     fn assert_validation_error(path: &str, expected: ValidationError) {
         let errors = parse_fixture(path).unwrap_err();
 
-        let [MyError::Validation { error, .. }] = errors.as_slice() else {
+        let [MyError::Validation(diagnostic)] = errors.as_slice() else {
             panic!("Expected exactly one validation error, got: {errors:?}");
         };
 
-        assert_eq!(*error, expected);
+        assert_eq!(diagnostic.error, expected);
     }
 
     #[test]

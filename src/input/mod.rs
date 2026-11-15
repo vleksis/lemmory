@@ -53,7 +53,7 @@ pub fn get_collection(paths: &[PathBuf]) -> Result<Vocabulary, ErrCollection> {
             }
         }
         Err(e) => {
-            errors.extend(e);
+            errors.extend(e.into_iter().map(MyError::from));
             Err(ErrCollection::new(errors))
         }
     }

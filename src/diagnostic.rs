@@ -6,7 +6,7 @@ use miette::NamedSource;
 use miette::SourceSpan;
 use thiserror::Error;
 
-use crate::validation::ValidationError;
+use crate::validation::ValidationDiagnostic;
 
 #[derive(Debug, Error, Diagnostic)]
 #[error("Found {} errors", .errors.len())]
@@ -40,12 +40,7 @@ pub enum MyError {
         input: NamedSource<String>,
     },
 
-    #[error("{error}")]
-    Validation {
-        error: ValidationError,
-        #[label]
-        span: Option<SourceSpan>,
-        #[source_code]
-        input: NamedSource<String>,
-    },
+    #[error(transparent)]
+    #[diagnostic(transparent)]
+    Validation(#[from] ValidationDiagnostic),
 }

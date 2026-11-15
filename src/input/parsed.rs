@@ -1,8 +1,6 @@
 use miette::NamedSource;
 use miette::SourceSpan;
 
-use crate::diagnostic::MyError;
-use crate::vocabulary::Entry;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
@@ -41,23 +39,4 @@ pub(crate) struct ParsedDocument {
 #[derive(Debug)]
 pub(crate) struct UnvalidatedVocabulary {
     pub documents: Vec<ParsedDocument>,
-}
-
-impl ParsedDocument {
-    pub(crate) fn into_entry(self) -> Result<Entry, Vec<MyError>> {
-        match self.data.validate() {
-            Ok(entry) => Ok(entry),
-            Err(errors) => {
-                let errors = errors
-                    .into_iter()
-                    .map(|error| MyError::Validation {
-                        error: error.value,
-                        span: error.span,
-                        input: self.input.clone(),
-                    })
-                    .collect();
-                Err(errors)
-            }
-        }
-    }
 }

@@ -58,7 +58,10 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
 }
 
 fn parse_source(source: NamedSource<String>) -> Result<Entry, Vec<MyError>> {
-    yaml::parse_yaml(source).map_err(|e| vec![e])?.into_entry()
+    yaml::parse_yaml(source)
+        .map_err(|e| vec![e])?
+        .into_entry()
+        .map_err(|e| e.into_iter().map(MyError::from).collect())
 }
 
 pub(crate) fn parse_fixture(path: &str) -> Result<Entry, Vec<MyError>> {
