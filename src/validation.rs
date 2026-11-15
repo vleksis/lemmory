@@ -3,11 +3,14 @@ use std::fmt;
 
 use thiserror::Error;
 
+use crate::MyError;
+use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::input::parsed::Located;
 use crate::input::parsed::ParsedDocument;
 use crate::input::parsed::UnvalidatedEntry;
 use crate::input::parsed::UnvalidatedSense;
+use crate::input::parsed::UnvalidatedVocabulary;
 use crate::vocabulary::Entry;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Sense;
@@ -204,6 +207,29 @@ pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), Validatio
     }
 
     Ok(())
+}
+
+impl UnvalidatedVocabulary {
+    pub(crate) fn validate(self) -> Result<Vocabulary, Vec<MyError>> {
+        // TODO: integrate somehow
+        let _ = validate_ids(&self.documents);
+
+        let mut entries = Vec::new();
+        let mut errors = Vec::new();
+
+        for document in self.documents {
+            match document.into_entry() {
+                Ok(entry) => entries.push(entry),
+                Err(errs) => errors.extend(errs),
+            }
+        }
+
+        if errors.is_empty() {
+            Ok(Vocabulary::from_entries(entries))
+        } else {
+            Err(errors)
+        }
+    }
 }
 
 #[cfg(test)]

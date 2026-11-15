@@ -32,9 +32,15 @@ pub(crate) struct UnvalidatedSense {
     pub examples: Vec<Located<String>>,
 }
 
+#[derive(Debug)]
 pub(crate) struct ParsedDocument {
     pub input: NamedSource<String>,
     pub data: UnvalidatedEntry,
+}
+
+#[derive(Debug)]
+pub(crate) struct UnvalidatedVocabulary {
+    pub documents: Vec<ParsedDocument>,
 }
 
 impl ParsedDocument {
