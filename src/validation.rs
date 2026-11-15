@@ -96,6 +96,70 @@ fn validate_text_field(
     })
 }
 
+fn validate_examples(
+    examples: Vec<Located<String>>,
+    errors: &mut Vec<Located<ValidationError>>,
+) -> Vec<HighlightedText> {
+    let mut result = Vec::new();
+    for example in examples {
+        match HighlightedText::parse(&example.value) {
+            Ok(example) => result.push(example),
+            Err(error) => errors.push(Located {
+                value: error,
+                span: example.span,
+            }),
+        }
+    }
+
+    result
+}
+
+fn validate_sense(sense: ParsedSense, errors: &mut Vec<Located<ValidationError>>) -> Option<Sense> {
+    let error_count = errors.len();
+
+    errors.extend(validate_text_field(
+        TextField::Definition,
+        &sense.definition,
+    ));
+
+    if let Some(cue) = &sense.cue {
+        errors.extend(validate_text_field(TextField::Cue, cue));
+    }
+
+    let examples = validate_examples(sense.examples, errors);
+
+    if errors.len() != error_count {
+        return None;
+    }
+
+    Some(Sense::from_validated(
+        sense.id.value,
+        sense.pos.value,
+        sense.definition.value,
+        sense.cue.map(|cue| cue.value),
+        examples,
+    ))
+}
+
+fn validate_senses(
+    senses: Located<Vec<ParsedSense>>,
+    errors: &mut Vec<Located<ValidationError>>,
+) -> Vec<Sense> {
+    if senses.value.is_empty() {
+        errors.push(Located {
+            value: ValidationError::EmptySenses,
+            span: senses.span,
+        });
+    }
+
+    let mut result = Vec::new();
+    for sense in senses.value {
+        result.extend(validate_sense(sense, errors));
+    }
+
+    result
+}
+
 impl TryFrom<ParsedEntry> for Entry {
     type Error = Vec<Located<ValidationError>>;
 
@@ -103,75 +167,19 @@ impl TryFrom<ParsedEntry> for Entry {
         let mut errors = Vec::new();
         errors.extend(validate_text_field(TextField::Term, &entry.term));
 
-        if entry.senses.value.is_empty() {
-            errors.push(Located {
-                value: ValidationError::EmptySenses,
-                span: entry.senses.span,
-            });
+        let senses = validate_senses(entry.senses, &mut errors);
+
+        if !errors.is_empty() {
+            return Err(errors);
         }
 
-        let mut senses = Vec::new();
-
-        for parsed in entry.senses.value {
-            match Sense::try_from(parsed) {
-                Ok(sense) => senses.push(sense),
-                Err(errs) => errors.extend(errs),
-            }
-        }
-
-        if errors.is_empty() {
-            Ok(Self::from_validated(
-                entry.schema.value,
-                entry.id.value,
-                entry.term.value,
-                entry.pronunciation.value,
-                senses,
-            ))
-        } else {
-            Err(errors)
-        }
-    }
-}
-
-impl TryFrom<ParsedSense> for Sense {
-    type Error = Vec<Located<ValidationError>>;
-
-    fn try_from(sense: ParsedSense) -> Result<Self, Self::Error> {
-        let mut errors = Vec::new();
-        errors.extend(validate_text_field(
-            TextField::Definition,
-            &sense.definition,
-        ));
-
-        if let Some(cue) = &sense.cue {
-            errors.extend(validate_text_field(TextField::Cue, cue));
-        }
-
-        let mut examples = Vec::new();
-        for example in sense.examples {
-            match HighlightedText::parse(&example.value) {
-                Ok(example) => examples.push(example),
-                Err(error) => {
-                    errors.push(Located {
-                        value: error,
-                        span: example.span,
-                    });
-                }
-            }
-        }
-
-        let cue = sense.cue.map(|v| v.value);
-        if errors.is_empty() {
-            Ok(Self::from_validated(
-                sense.id.value,
-                sense.pos.value,
-                sense.definition.value,
-                cue,
-                examples,
-            ))
-        } else {
-            Err(errors)
-        }
+        Ok(Self::from_validated(
+            entry.schema.value,
+            entry.id.value,
+            entry.term.value,
+            entry.pronunciation.value,
+            senses,
+        ))
     }
 }
 
