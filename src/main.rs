@@ -18,14 +18,14 @@ use miette::Result;
 use miette::bail;
 use walkdir::WalkDir;
 
-#[derive(Parser)]
+#[derive(Debug, Parser)]
 #[command(name = "lemmory", version, about)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
 }
 
-#[derive(Subcommand)]
+#[derive(Debug, Subcommand)]
 enum Command {
     /// Validate vocabulary files and report errors
     Validate(InputArgs),
@@ -33,7 +33,7 @@ enum Command {
     Export(InputArgs),
 }
 
-#[derive(Args)]
+#[derive(Debug, Args)]
 struct InputArgs {
     #[arg(required = true)]
     paths: Vec<PathBuf>,

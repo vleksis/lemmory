@@ -6,7 +6,7 @@ use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 use crate::vocabulary::SenseId;
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub(crate) struct Located<T> {
     pub value: T,
     pub span: Option<SourceSpan>,

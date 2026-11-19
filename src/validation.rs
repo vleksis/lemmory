@@ -18,7 +18,7 @@ use crate::vocabulary::EntryId;
 use crate::vocabulary::Sense;
 use crate::vocabulary::SenseId;
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextField {
     Term,
     Definition,
@@ -35,7 +35,7 @@ impl fmt::Display for TextField {
     }
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextViolation {
     Empty,
     Untrimmed,

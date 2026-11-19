@@ -6,7 +6,7 @@ use uuid::Uuid;
 
 use crate::highlighted_text::HighlightedText;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Vocabulary {
     entries: Vec<Entry>,
 }
@@ -39,7 +39,7 @@ impl Vocabulary {
     }
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Clone)]
 pub struct Entry {
     schema: Schema,
     id: EntryId,
@@ -65,7 +65,7 @@ impl Entry {
         }
     }
 
-    pub(crate) fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
+    pub fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
         self.senses.iter().map(|s| SenseView {
             id: s.id,
             term: &self.term,
@@ -92,7 +92,7 @@ impl fmt::Display for EntryId {
 #[serde(transparent)]
 pub struct Schema(String);
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Clone)]
 pub struct Sense {
     id: SenseId,
     pos: Pos,
@@ -129,6 +129,7 @@ impl fmt::Display for SenseId {
     }
 }
 
+#[derive(Debug, Clone, Copy)]
 pub struct SenseView<'a> {
     pub id: SenseId,
     pub term: &'a str,

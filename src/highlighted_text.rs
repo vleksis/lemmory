@@ -2,12 +2,12 @@ use serde::Serialize;
 
 use crate::validation::ValidationError;
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone)]
 pub struct HighlightedText {
     parts: Vec<TextPart>,
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone)]
 pub enum TextPart {
     Text(String),
     Highlight(String),
