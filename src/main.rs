@@ -12,10 +12,12 @@ use lemmory::export_tsv;
 use lemmory::load_unvalidated;
 use lemmory::read_source;
 use lemmory::render_html;
+use lemmory::web::app;
 use miette::Context;
 use miette::IntoDiagnostic;
 use miette::Result;
 use miette::bail;
+use tokio::runtime::Runtime;
 use walkdir::WalkDir;
 
 #[derive(Debug, Parser)]
@@ -31,6 +33,7 @@ enum Command {
     Validate(InputArgs),
     Html(InputArgs),
     Export(InputArgs),
+    Serve(InputArgs),
 }
 
 #[derive(Debug, Args)]
@@ -46,7 +49,10 @@ struct InputArgs {
 impl Command {
     fn input(&self) -> &InputArgs {
         match self {
-            Self::Validate(input) | Self::Html(input) | Self::Export(input) => input,
+            Self::Validate(input)
+            | Self::Html(input)
+            | Self::Export(input)
+            | Self::Serve(input) => input,
         }
     }
 }
@@ -133,6 +139,22 @@ fn main() -> Result<()> {
         Command::Export(_) => export_tsv(&vocabulary)
             .into_diagnostic()
             .context("Failed to export vocabulary as TSV")?,
+        Command::Serve(_) => {
+            let rt = Runtime::new().into_diagnostic()?;
+            rt.block_on(async {
+                let app = app();
+                let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+                    .await
+                    .into_diagnostic()?;
+
+                write_stdout("http://127.0.0.1:3000/")?;
+
+                axum::serve(listener, app).await.into_diagnostic()?;
+                Ok::<(), miette::Error>(())
+            })
+            .unwrap();
+            "amogus".to_owned()
+        }
     };
 
     write_stdout(&output)

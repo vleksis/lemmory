@@ -9,6 +9,7 @@ mod preview;
 mod unvalidated;
 mod validation;
 mod vocabulary;
+pub mod web;
 
 pub use diagnostic::ErrCollection;
 pub use diagnostic::MyError;
