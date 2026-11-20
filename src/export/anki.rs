@@ -13,7 +13,7 @@ fn render_text(text: &str) -> String {
 }
 
 fn render_example(example: &HighlightedText) -> String {
-    let mut html = String::from("<p>");
+    let mut html = String::from("<div class=\"example\">");
 
     for part in example.parts() {
         match part {
@@ -28,7 +28,7 @@ fn render_example(example: &HighlightedText) -> String {
         }
     }
 
-    html.push_str("</p>");
+    html.push_str("</div>");
     html
 }
 
