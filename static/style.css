@@ -58,7 +58,8 @@ article.card-cloze {
     overflow-wrap: anywhere;
 }
 
-.metadata {
+.metadata,
+.entry-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -139,18 +140,19 @@ article.card-cloze {
     white-space: nowrap;
 }
 
-/* Entry has one heading and a numbered sequence of independent senses. */
-.card-entry {
-    counter-reset: entry-sense;
+.entry-meta {
+    justify-content: flex-start;
 }
 
-.card-entry .metadata {
-    justify-content: flex-start;
+.senses {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: entry-sense;
 }
 
 .card-entry .sense {
     counter-increment: entry-sense;
-    margin-top: 24px;
     padding: 24px;
     background: var(--sense-surface);
     border: 1px solid var(--rule);
@@ -161,7 +163,7 @@ article.card-cloze {
     margin-top: 18px;
 }
 
-.sense-heading {
+.sense-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -172,14 +174,16 @@ article.card-cloze {
     line-height: 1.3;
 }
 
-/* Numbering is automatic; no changes to entry.html or YAML required. */
-.card-entry .sense-heading::before {
-    content: counter(entry-sense, decimal-leading-zero);
+.sense-number {
     color: var(--accent-ink);
     font-size: 15px;
     font-weight: 800;
     letter-spacing: .06em;
     font-variant-numeric: tabular-nums;
+}
+
+.sense-number::before {
+    content: counter(entry-sense, decimal-leading-zero);
 }
 
 .card-entry .sense .definition {
@@ -212,7 +216,8 @@ article.card-cloze {
         font-size: 33px;
     }
 
-    .metadata {
+    .metadata,
+    .entry-meta {
         margin-top: 19px;
         padding-top: 14px;
     }
@@ -232,8 +237,11 @@ article.card-cloze {
         font-size: 15px;
     }
 
+    .senses {
+        margin-top: 20px;
+    }
+
     .card-entry .sense {
         padding: 17px;
-        margin-top: 20px;
     }
 }

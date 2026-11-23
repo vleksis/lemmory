@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "macro/example.html" import render_example -%}
+
+{% block content %}
+<article class="card-entry">
+    <h1 class="term">{{ card.term }}</h1>
+
+    <div class="entry-meta">
+        <span class="pronunciation">{{ card.pronunciation }}</span>
+    </div>
+
+    <ol class="senses" role="list">
+        {% for sense in card.senses %}
+        <li class="sense">
+            <div class="sense-meta">
+                <span class="sense-number" aria-hidden="true"></span>
+                <span class="pos">{{ sense.pos }}</span>
+            </div>
+
+            <p class="definition">{{ sense.definition }}</p>
+
+            <ul class="examples">
+                {% for example in sense.examples %}
+                <li>{{ render_example(example) }}</li>
+                {% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ol>
+</article>
+{% endblock %}

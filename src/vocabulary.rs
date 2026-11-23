@@ -76,6 +76,14 @@ impl Entry {
         }
     }
 
+    pub fn term(&self) -> &str {
+        &self.term
+    }
+
+    pub fn pronunciation(&self) -> &str {
+        &self.pronunciation
+    }
+
     pub fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
         self.senses.iter().map(|s| SenseView {
             id: s.id,

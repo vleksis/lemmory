@@ -5,6 +5,7 @@ use minijinja::value::Serde;
 use serde::Deserialize;
 use serde::Serialize;
 
+use crate::Entry;
 use crate::highlighted_text::TextPart;
 use crate::vocabulary::Pos;
 use crate::vocabulary::SenseView;
@@ -15,6 +16,9 @@ pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     env.set_undefined_behavior(UndefinedBehavior::Strict);
 
     env.add_template("base.html", include_str!("../templates/base.html"))?;
+
+    env.add_template(EntryCard::TEMPLATE, include_str!("../templates/entry.html"))?;
+
     env.add_template(
         "macro/example.html",
         include_str!("../templates/macro/example.html"),
@@ -54,7 +58,7 @@ pub trait HtmlCard: Serialize {
 
     fn render_html(&self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
         env.get_template(Self::TEMPLATE)?
-            .render(context!(sense => Serde(self)))
+            .render(context!(card => Serde(self)))
     }
 }
 
@@ -200,6 +204,48 @@ pub fn render_sense_html(
             SenseCardRecognitionWithExamples::from(sense).render_html(env)
         }
         SenseCardKind::Cloze => SenseCardCloze::from(sense).render_html(env),
+    }
+}
+
+#[derive(Debug, Serialize)]
+pub struct EntryCard<'a> {
+    pub term: &'a str,
+    pub pronunciation: &'a str,
+    pub senses: Vec<EntryCardSense<'a>>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct EntryCardSense<'a> {
+    pub pos: Pos,
+    pub definition: &'a str,
+    pub examples: Vec<Vec<RenderedText<'a>>>,
+}
+
+impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
+    fn from(sense: SenseView<'a>) -> Self {
+        Self {
+            pos: sense.pos,
+            definition: sense.definition,
+            examples: sense
+                .examples
+                .iter()
+                .map(|example| example.parts().iter().map(RenderedText::strong).collect())
+                .collect(),
+        }
+    }
+}
+
+impl HtmlCard for EntryCard<'_> {
+    const TEMPLATE: &'static str = "entry.html";
+}
+
+impl<'a> From<&'a Entry> for EntryCard<'a> {
+    fn from(value: &'a Entry) -> Self {
+        Self {
+            term: value.term(),
+            pronunciation: value.pronunciation(),
+            senses: value.sense_views().map(EntryCardSense::from).collect(),
+        }
     }
 }
 

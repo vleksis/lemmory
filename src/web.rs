@@ -11,6 +11,9 @@ use minijinja::Environment;
 use tower_http::services::ServeDir;
 use tower_http::services::ServeFile;
 
+use crate::EntryId;
+use crate::preview::EntryCard;
+use crate::preview::HtmlCard;
 use crate::preview::SenseCardKind;
 use crate::preview::create_env;
 use crate::preview::render_sense_html;
@@ -32,6 +35,7 @@ pub fn app(vocabulary: Vocabulary) -> Router {
     Router::new()
         .route_service("/", ServeFile::new("templates/demo/index.html"))
         .route("/senses/{id}", get(sense_card))
+        .route("/entries/{id}", get(entry_card))
         .nest_service("/experimental", ServeDir::new("templates/demo"))
         .nest_service("/static", ServeDir::new("static"))
         .with_state(state)
@@ -61,4 +65,22 @@ async fn sense_card(
                 format!("Failed to render sense {id}: {error}"),
             )
         })
+}
+
+async fn entry_card(
+    State(app): State<App>,
+    Path(id): Path<EntryId>,
+) -> Result<Html<String>, (StatusCode, String)> {
+    let entry = app
+        .vocabulary
+        .get_entry(id)
+        .ok_or_else(|| (StatusCode::NOT_FOUND, format!("Entry {id} not found")))?;
+
+    let card = EntryCard::from(entry);
+    card.render_html(&app.env).map(Html).map_err(|error| {
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            format!("Failed to render entry {id}: {error}"),
+        )
+    })
 }
