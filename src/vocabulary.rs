@@ -37,6 +37,17 @@ impl Vocabulary {
     pub fn entries(&self) -> &[Entry] {
         &self.entries
     }
+
+    pub fn get_entry(&self, id: EntryId) -> Option<&Entry> {
+        self.entries.iter().find(|entry| entry.id == id)
+    }
+
+    pub fn get_sense(&self, id: SenseId) -> Option<SenseView<'_>> {
+        self.entries
+            .iter()
+            .flat_map(Entry::sense_views)
+            .find(|sense| sense.id == id)
+    }
 }
 
 #[derive(Debug, Serialize, Clone)]
