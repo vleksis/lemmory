@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="card-recognition">
+    <h1 class="term">{{ sense.term }}</h1>
+
+    <div class="metadata">
+        <span class="pronunciation">{{ sense.pronunciation }}</span>
+        <span class="pos">{{ sense.pos }}</span>
+    </div>
+</article>
+{% endblock %}

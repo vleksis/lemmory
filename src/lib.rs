@@ -5,7 +5,7 @@ mod export;
 mod highlighted_text;
 mod input;
 mod loading;
-mod preview;
+pub mod preview;
 mod unvalidated;
 mod validation;
 mod vocabulary;

@@ -1,0 +1,11 @@
+{% macro render_example(parts) -%}
+    {%- for part in parts -%}
+        {%- if part.kind == "regular" -%}
+            {{ part.text }}
+        {%- elif part.kind == "strong" -%}
+            <strong>{{ part.text }}</strong>
+        {%- elif part.kind == "gap" -%}
+            <span class="gap">[…]</span>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endmacro %}

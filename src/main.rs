@@ -142,7 +142,7 @@ fn main() -> Result<()> {
         Command::Serve(_) => {
             let rt = Runtime::new().into_diagnostic()?;
             rt.block_on(async {
-                let app = app();
+                let app = app(vocabulary);
                 let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
                     .await
                     .into_diagnostic()?;
