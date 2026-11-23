@@ -1,12 +1,62 @@
 use minijinja::Environment;
+use minijinja::UndefinedBehavior;
 use minijinja::context;
 use minijinja::value::Serde;
+use serde::Deserialize;
 use serde::Serialize;
 
 use crate::highlighted_text::TextPart;
 use crate::vocabulary::Pos;
 use crate::vocabulary::SenseView;
 use crate::vocabulary::Vocabulary;
+
+pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
+    let mut env = Environment::new();
+    env.set_undefined_behavior(UndefinedBehavior::Strict);
+
+    env.add_template("base.html", include_str!("../templates/base.html"))?;
+    env.add_template(
+        "macro/example.html",
+        include_str!("../templates/macro/example.html"),
+    )?;
+    env.add_template(
+        SenseCardFull::TEMPLATE,
+        include_str!("../templates/sense-full.html"),
+    )?;
+    env.add_template(
+        SenseCardRecognition::TEMPLATE,
+        include_str!("../templates/sense-recognition.html"),
+    )?;
+    env.add_template(
+        SenseCardRecognitionWithExamples::TEMPLATE,
+        include_str!("../templates/sense-recognition-with-examples.html"),
+    )?;
+    env.add_template(
+        SenseCardCloze::TEMPLATE,
+        include_str!("../templates/sense-cloze.html"),
+    )?;
+
+    Ok(env)
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SenseCardKind {
+    #[default]
+    Full,
+    Recognition,
+    RecognitionWithExamples,
+    Cloze,
+}
+
+pub trait HtmlCard: Serialize {
+    const TEMPLATE: &'static str;
+
+    fn render_html(&self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
+        env.get_template(Self::TEMPLATE)?
+            .render(context!(sense => Serde(self)))
+    }
+}
 
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", content = "text", rename_all = "snake_case")]
@@ -41,6 +91,10 @@ pub struct SenseCardFull<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
+impl HtmlCard for SenseCardFull<'_> {
+    const TEMPLATE: &'static str = "sense-full.html";
+}
+
 impl<'a> From<SenseView<'a>> for SenseCardFull<'a> {
     fn from(sense: SenseView<'a>) -> Self {
         Self {
@@ -64,6 +118,10 @@ pub struct SenseCardRecognition<'a> {
     pub pos: Pos,
 }
 
+impl HtmlCard for SenseCardRecognition<'_> {
+    const TEMPLATE: &'static str = "sense-recognition.html";
+}
+
 impl<'a> From<SenseView<'a>> for SenseCardRecognition<'a> {
     fn from(sense: SenseView<'a>) -> Self {
         Self {
@@ -80,6 +138,10 @@ pub struct SenseCardRecognitionWithExamples<'a> {
     pub pronunciation: &'a str,
     pub pos: Pos,
     pub examples: Vec<Vec<RenderedText<'a>>>,
+}
+
+impl HtmlCard for SenseCardRecognitionWithExamples<'_> {
+    const TEMPLATE: &'static str = "sense-recognition-with-examples.html";
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardRecognitionWithExamples<'a> {
@@ -106,6 +168,10 @@ pub struct SenseCardCloze<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
+impl HtmlCard for SenseCardCloze<'_> {
+    const TEMPLATE: &'static str = "sense-cloze.html";
+}
+
 impl<'a> From<SenseView<'a>> for SenseCardCloze<'a> {
     fn from(sense: SenseView<'a>) -> Self {
         Self {
@@ -119,6 +185,21 @@ impl<'a> From<SenseView<'a>> for SenseCardCloze<'a> {
                 .map(|example| example.parts().iter().map(RenderedText::gap).collect())
                 .collect(),
         }
+    }
+}
+
+pub fn render_sense_html(
+    env: &Environment<'_>,
+    sense: SenseView<'_>,
+    kind: SenseCardKind,
+) -> Result<String, minijinja::Error> {
+    match kind {
+        SenseCardKind::Full => SenseCardFull::from(sense).render_html(env),
+        SenseCardKind::Recognition => SenseCardRecognition::from(sense).render_html(env),
+        SenseCardKind::RecognitionWithExamples => {
+            SenseCardRecognitionWithExamples::from(sense).render_html(env)
+        }
+        SenseCardKind::Cloze => SenseCardCloze::from(sense).render_html(env),
     }
 }
 
