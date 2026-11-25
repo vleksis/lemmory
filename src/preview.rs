@@ -8,6 +8,7 @@ use serde::Serialize;
 use crate::Entry;
 use crate::highlighted_text::TextPart;
 use crate::vocabulary::Pos;
+use crate::vocabulary::SenseId;
 use crate::vocabulary::SenseView;
 use crate::vocabulary::Vocabulary;
 
@@ -216,6 +217,7 @@ pub struct EntryCard<'a> {
 
 #[derive(Debug, Serialize)]
 pub struct EntryCardSense<'a> {
+    pub id: SenseId,
     pub pos: Pos,
     pub definition: &'a str,
     pub examples: Vec<Vec<RenderedText<'a>>>,
@@ -224,6 +226,7 @@ pub struct EntryCardSense<'a> {
 impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
     fn from(sense: SenseView<'a>) -> Self {
         Self {
+            id: sense.id,
             pos: sense.pos,
             definition: sense.definition,
             examples: sense

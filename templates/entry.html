@@ -11,19 +11,23 @@
 
     <ol class="senses" role="list">
         {% for sense in card.senses %}
-        <li class="sense">
-            <div class="sense-meta">
-                <span class="sense-number" aria-hidden="true"></span>
-                <span class="pos">{{ sense.pos }}</span>
-            </div>
+        <li>
+            <a class="sense sense-link"
+                href="/senses/{{ sense.id }}"
+                aria-labelledby="definition-{{ sense.id }}">
+                <div class="sense-meta">
+                    <span class="sense-number" aria-hidden="true"></span>
+                    <span class="pos">{{ sense.pos }}</span>
+                </div>
 
-            <p class="definition">{{ sense.definition }}</p>
+                <p class="definition" id="definition-{{ sense.id }}">{{ sense.definition }}</p>
 
-            <ul class="examples">
-                {% for example in sense.examples %}
-                <li>{{ render_example(example) }}</li>
-                {% endfor %}
-            </ul>
+                <ul class="examples">
+                    {% for example in sense.examples %}
+                    <li>{{ render_example(example) }}</li>
+                    {% endfor %}
+                </ul>
+            </a>
         </li>
         {% endfor %}
     </ol>
