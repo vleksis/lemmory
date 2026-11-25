@@ -10,6 +10,10 @@
     git
     just
     cargo-sort
+
+    # tools for top-level visualiztion
+    # cargo-modules
+    # graphviz
   ];
 
   # Prevent cargo fmt and cargo clippy from picking global rustup proxies

@@ -1,5 +1,7 @@
 use serde::Serialize;
 
+// TODO: crate HighlightedTextError to decrease coupling and
+// remove dependency from validation crate
 use crate::validation::ValidationError;
 
 #[derive(Debug, PartialEq, Eq, Clone)]
