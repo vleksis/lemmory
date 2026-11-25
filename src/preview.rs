@@ -7,16 +7,24 @@ use serde::Serialize;
 
 use crate::Entry;
 use crate::highlighted_text::TextPart;
+use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::SenseId;
 use crate::vocabulary::SenseView;
 use crate::vocabulary::Vocabulary;
+
+const VOCABULARY_INDEX_TEMPLATE: &str = "vocabulary-index.html";
 
 pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     let mut env = Environment::new();
     env.set_undefined_behavior(UndefinedBehavior::Strict);
 
     env.add_template("base.html", include_str!("../templates/base.html"))?;
+
+    env.add_template(
+        VOCABULARY_INDEX_TEMPLATE,
+        include_str!("../templates/vocabulary-index.html"),
+    )?;
 
     env.add_template(EntryCard::TEMPLATE, include_str!("../templates/entry.html"))?;
 
@@ -250,6 +258,30 @@ impl<'a> From<&'a Entry> for EntryCard<'a> {
             senses: value.sense_views().map(EntryCardSense::from).collect(),
         }
     }
+}
+
+#[derive(Serialize)]
+struct VocabularyIndexRow<'a> {
+    id: EntryId,
+    term: &'a str,
+}
+
+pub(crate) fn render_vocabulary_index_html(
+    env: &Environment<'_>,
+    vocabulary: &Vocabulary,
+) -> Result<String, minijinja::Error> {
+    let mut entries: Vec<_> = vocabulary
+        .entries()
+        .iter()
+        .map(|entry| VocabularyIndexRow {
+            id: entry.id(),
+            term: entry.term(),
+        })
+        .collect();
+    entries.sort_by_cached_key(|entry| entry.term.to_lowercase());
+
+    env.get_template(VOCABULARY_INDEX_TEMPLATE)?
+        .render(context!(entries => Serde(entries)))
 }
 
 pub fn render_html(vocabulary: &Vocabulary) -> Result<String, minijinja::Error> {

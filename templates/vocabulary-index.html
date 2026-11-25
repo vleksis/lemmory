@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Vocabulary{% endblock %}
+
+{% block content %}
+<main class="vocabulary-index">
+    <h1 class="term">Vocabulary</h1>
+
+    <ul class="vocabulary-list" role="list">
+        {% for entry in entries %}
+        <li><a href="/entries/{{ entry.id }}">{{ entry.term }}</a></li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

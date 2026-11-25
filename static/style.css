@@ -27,7 +27,8 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* All card types share the same frame, without any drop shadow. */
+/* Cards and the vocabulary index share the same frame. */
+main.vocabulary-index,
 article.card,
 article.card-sense,
 article.card-entry,
@@ -56,6 +57,46 @@ article.card-cloze {
     line-height: 1.12;
     letter-spacing: -0.048em;
     overflow-wrap: anywhere;
+}
+
+.vocabulary-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vocabulary-list a,
+.card-entry .sense {
+    background: var(--sense-surface);
+    border: 1px solid var(--rule);
+    border-radius: 11px;
+}
+
+.vocabulary-list a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 12px 14px;
+    color: var(--accent-ink);
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.vocabulary-list a:hover,
+.vocabulary-list a:focus-visible {
+    background: var(--accent-soft);
+    text-decoration: underline;
+}
+
+.vocabulary-list a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .metadata,
@@ -157,9 +198,6 @@ article.card-cloze {
 
 .card-entry .sense {
     padding: 24px;
-    background: var(--sense-surface);
-    border: 1px solid var(--rule);
-    border-radius: 11px;
 }
 
 .sense-link {
@@ -216,11 +254,18 @@ article.card-cloze {
     margin-top: 0;
 }
 
+@media (max-width: 720px) {
+    .vocabulary-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 540px) {
     body {
         padding: 16px 12px 32px;
     }
 
+    main.vocabulary-index,
     article.card,
     article.card-sense,
     article.card-entry,
@@ -232,6 +277,10 @@ article.card-cloze {
 
     .term {
         font-size: 33px;
+    }
+
+    .vocabulary-list {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .metadata,

@@ -76,6 +76,10 @@ impl Entry {
         }
     }
 
+    pub fn id(&self) -> EntryId {
+        self.id
+    }
+
     pub fn term(&self) -> &str {
         &self.term
     }

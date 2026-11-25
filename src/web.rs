@@ -9,7 +9,6 @@ use axum::response::Html;
 use axum::routing::get;
 use minijinja::Environment;
 use tower_http::services::ServeDir;
-use tower_http::services::ServeFile;
 
 use crate::EntryId;
 use crate::preview::EntryCard;
@@ -17,6 +16,7 @@ use crate::preview::HtmlCard;
 use crate::preview::SenseCardKind;
 use crate::preview::create_env;
 use crate::preview::render_sense_html;
+use crate::preview::render_vocabulary_index_html;
 use crate::vocabulary::SenseId;
 use crate::vocabulary::Vocabulary;
 
@@ -33,12 +33,23 @@ pub fn app(vocabulary: Vocabulary) -> Router {
     let state = App { vocabulary, env };
 
     Router::new()
-        .route_service("/", ServeFile::new("templates/demo/index.html"))
+        .route("/", get(vocabulary_index))
         .route("/senses/{id}", get(sense_card))
         .route("/entries/{id}", get(entry_card))
         .nest_service("/experimental", ServeDir::new("templates/demo"))
         .nest_service("/static", ServeDir::new("static"))
         .with_state(state)
+}
+
+async fn vocabulary_index(State(app): State<App>) -> Result<Html<String>, (StatusCode, String)> {
+    render_vocabulary_index_html(&app.env, &app.vocabulary)
+        .map(Html)
+        .map_err(|error| {
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                format!("Failed to render vocabulary index: {error}"),
+            )
+        })
 }
 
 #[derive(Debug, serde::Deserialize)]
