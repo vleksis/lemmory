@@ -8,6 +8,7 @@ use thiserror::Error;
 
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
+use crate::highlighted_text::HighlightedTextError;
 use crate::unvalidated::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
@@ -60,16 +61,8 @@ pub enum ValidationError {
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
 
-    #[error("Text must contain at least one highlighted fragment")]
-    MissingHighlight,
-    #[error("Highlighted fragment cannot be empty")]
-    EmptyHighlight,
-    #[error("Highlight is missing its closing delimiter")]
-    UnclosedHighlight,
-    #[error("Highlights cannot be nested")]
-    NestedHighlight,
-    #[error("Closing highlight delimiter has no matching opening delimiter")]
-    UnexpectedClose,
+    #[error(transparent)]
+    InvalidExample(#[from] HighlightedTextError),
 
     #[error("Duplicate entry ID: {id}")]
     DuplicateEntryId { id: EntryId },
@@ -122,7 +115,7 @@ fn validate_examples(
         match HighlightedText::parse(&example.value) {
             Ok(example) => result.push(example),
             Err(error) => errors.push(Located {
-                value: error,
+                value: error.into(),
                 span: example.span,
             }),
         }

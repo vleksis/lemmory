@@ -15,6 +15,7 @@ pub use diagnostic::ErrCollection;
 pub use diagnostic::MyError;
 pub use export::export_tsv;
 pub use highlighted_text::HighlightedText;
+pub use highlighted_text::HighlightedTextError;
 pub use highlighted_text::TextPart;
 pub use loading::load_unvalidated;
 pub use loading::read_source;

@@ -1,8 +1,5 @@
 use serde::Serialize;
-
-// TODO: crate HighlightedTextError to decrease coupling and
-// remove dependency from validation crate
-use crate::validation::ValidationError;
+use thiserror::Error;
 
 #[derive(Debug, PartialEq, Eq, Clone)]
 pub struct HighlightedText {
@@ -15,8 +12,22 @@ pub enum TextPart {
     Highlight(String),
 }
 
+#[derive(Debug, Error, PartialEq, Eq)]
+pub enum HighlightedTextError {
+    #[error("Text must contain at least one highlighted fragment")]
+    MissingHighlight,
+    #[error("Highlighted fragment cannot be empty")]
+    EmptyHighlight,
+    #[error("Highlight is missing its closing delimiter")]
+    UnclosedHighlight,
+    #[error("Highlights cannot be nested")]
+    NestedHighlight,
+    #[error("Closing highlight delimiter has no matching opening delimiter")]
+    UnexpectedClose,
+}
+
 impl HighlightedText {
-    pub fn parse(input: &str) -> Result<Self, ValidationError> {
+    pub fn parse(input: &str) -> Result<Self, HighlightedTextError> {
         let mut parts = Vec::new();
         let mut text_start = 0;
         let mut opening = None;
@@ -28,7 +39,7 @@ impl HighlightedText {
             match &bytes[i..i + 2] {
                 b"{{" => {
                     if opening.is_some() {
-                        return Err(ValidationError::NestedHighlight);
+                        return Err(HighlightedTextError::NestedHighlight);
                     }
 
                     if text_start < i {
@@ -40,12 +51,14 @@ impl HighlightedText {
                 }
 
                 b"}}" => {
-                    let start = opening.take().ok_or(ValidationError::UnexpectedClose)?;
+                    let start = opening
+                        .take()
+                        .ok_or(HighlightedTextError::UnexpectedClose)?;
 
                     let content = &input[start + 2..i];
 
                     if content.trim().is_empty() {
-                        return Err(ValidationError::EmptyHighlight);
+                        return Err(HighlightedTextError::EmptyHighlight);
                     }
 
                     parts.push(TextPart::Highlight(content.into()));
@@ -59,7 +72,7 @@ impl HighlightedText {
         }
 
         if opening.is_some() {
-            return Err(ValidationError::UnclosedHighlight);
+            return Err(HighlightedTextError::UnclosedHighlight);
         }
 
         if text_start < input.len() {
@@ -70,7 +83,7 @@ impl HighlightedText {
             .iter()
             .any(|part| matches!(part, TextPart::Highlight(_)))
         {
-            return Err(ValidationError::MissingHighlight);
+            return Err(HighlightedTextError::MissingHighlight);
         }
 
         Ok(Self { parts })
@@ -118,7 +131,7 @@ mod tests {
     fn highlighted_text_rejects_whitespace_only_highlight() {
         assert_eq!(
             HighlightedText::parse("before {{ \t   }} after"),
-            Err(ValidationError::EmptyHighlight),
+            Err(HighlightedTextError::EmptyHighlight),
         );
     }
 
