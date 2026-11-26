@@ -3,7 +3,7 @@ use miette::SourceSpan;
 use serde::Deserialize;
 use serde_saphyr::Spanned;
 
-use crate::diagnostic::MyError;
+use super::ParseError;
 use crate::unvalidated::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
@@ -13,14 +13,15 @@ use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 use crate::vocabulary::SenseId;
 
-pub(crate) fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, MyError> {
+pub fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
     let entry: YamlEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
         Ok(entry) => entry,
         Err(e) => {
-            return Err(MyError::Yaml {
+            return Err(ParseError {
+                format: "YAML",
                 span: yaml_error_span(&e, input.inner()),
-                source: e,
+                source: Box::new(e),
                 input,
             });
         }
@@ -131,61 +132,49 @@ impl From<YamlSense> for UnvalidatedSense {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use crate::test_support::parse_fixture;
-
-    fn assert_yaml_error(path: &str) {
-        let errors = parse_fixture(path).unwrap_err();
-
-        assert!(
-            matches!(errors.as_slice(), [MyError::Yaml { .. }]),
-            "Expected exactly one YAML error, got: {errors:?}"
-        );
-    }
 
     #[test]
     fn parse_entry_rejects_malformed_yaml() {
-        assert_yaml_error("malformed-yaml.yaml");
+        parse_fixture("malformed-yaml.yaml").unwrap_err();
     }
 
     #[test]
     fn parse_entry_rejects_invalid_entry_id() {
-        assert_yaml_error("malformed-entry-id.yaml");
+        parse_fixture("malformed-entry-id.yaml").unwrap_err();
     }
 
     #[test]
     fn parse_entry_rejects_invalid_sense_id() {
-        assert_yaml_error("malformed-sense-id.yaml");
+        parse_fixture("malformed-sense-id.yaml").unwrap_err();
     }
 
     #[test]
     fn parse_entry_rejects_missing_pronunciation() {
-        assert_yaml_error("malformed-missing-pronunciation.yaml");
+        parse_fixture("malformed-missing-pronunciation.yaml").unwrap_err();
     }
 
     #[test]
     fn parse_entry_rejects_unknown_field() {
-        assert_yaml_error("malformed-unknown-field.yaml");
+        parse_fixture("malformed-unknown-field.yaml").unwrap_err();
     }
 
     #[test]
     fn parse_entry_preserves_cue() {
-        let entry = parse_fixture("valid-cue.yaml").unwrap();
-
-        assert_eq!(entry.sense_views().next().unwrap().cue, Some("electricity"));
+        let document = parse_fixture("valid-cue.yaml").unwrap();
+        let cue = document.data.senses.value[0].cue.as_ref().unwrap();
+        assert_eq!(cue.value, "electricity");
     }
 
     #[test]
     fn parse_entry_accepts_missing_cue() {
-        let entry = parse_fixture("valid-missing-cue.yaml").unwrap();
-
-        assert_eq!(entry.sense_views().next().unwrap().cue, None);
+        let document = parse_fixture("valid-missing-cue.yaml").unwrap();
+        assert!(document.data.senses.value[0].cue.is_none());
     }
 
     #[test]
     fn parse_entry_accepts_null_cue() {
-        let entry = parse_fixture("valid-null-cue.yaml").unwrap();
-
-        assert_eq!(entry.sense_views().next().unwrap().cue, None);
+        let document = parse_fixture("valid-null-cue.yaml").unwrap();
+        assert!(document.data.senses.value[0].cue.is_none());
     }
 }

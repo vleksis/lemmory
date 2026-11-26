@@ -192,7 +192,7 @@ mod tests {
 
     #[test]
     fn read_entry_parses_valid_yaml() {
-        let entry = parse_fixture("entry.yaml").unwrap();
+        let entry = parse_fixture("entry.yaml").unwrap().into_entry().unwrap();
 
         assert_eq!(entry.term, "light");
         assert_eq!(entry.senses.len(), 2);
@@ -200,7 +200,7 @@ mod tests {
 
     #[test]
     fn parse_entry_preserves_yaml_fields() {
-        let entry = parse_fixture("entry.yaml").unwrap();
+        let entry = parse_fixture("entry.yaml").unwrap().into_entry().unwrap();
 
         assert_eq!(entry.schema.0, "vocabulary/v1");
         assert_eq!(

@@ -1,3 +1,5 @@
+mod error;
 mod yaml;
 
-pub(crate) use yaml::parse_yaml;
+pub use error::ParseError;
+pub use yaml::parse_yaml;

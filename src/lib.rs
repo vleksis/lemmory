@@ -17,6 +17,7 @@ pub use export::export_tsv;
 pub use highlighted_text::HighlightedText;
 pub use highlighted_text::HighlightedTextError;
 pub use highlighted_text::TextPart;
+pub use input::ParseError;
 pub use loading::load_unvalidated;
 pub use loading::read_source;
 pub use preview::render_html;

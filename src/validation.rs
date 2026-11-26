@@ -259,14 +259,14 @@ impl ParsedDocument {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::diagnostic::MyError;
     use crate::test_support::parse_documents;
     use crate::test_support::parse_fixture;
 
     fn assert_validation_error(path: &str, expected: ValidationError) {
-        let errors = parse_fixture(path).unwrap_err();
+        let document = parse_fixture(path).expect("Fixture must be valid YAML");
+        let errors = document.into_entry().unwrap_err();
 
-        let [MyError::Validation(diagnostic)] = errors.as_slice() else {
+        let [diagnostic] = errors.as_slice() else {
             panic!("Expected exactly one validation error, got: {errors:?}");
         };
 

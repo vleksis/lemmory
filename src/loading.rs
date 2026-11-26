@@ -31,7 +31,7 @@ pub fn load_unvalidated(
     for source in sources {
         match parse_yaml(source) {
             Ok(document) => documents.push(document),
-            Err(err) => errors.push(err),
+            Err(err) => errors.push(err.into()),
         }
     }
 

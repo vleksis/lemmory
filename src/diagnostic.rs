@@ -2,10 +2,9 @@ use std::io;
 use std::path::PathBuf;
 
 use miette::Diagnostic;
-use miette::NamedSource;
-use miette::SourceSpan;
 use thiserror::Error;
 
+use crate::input::ParseError;
 use crate::validation::ValidationDiagnostic;
 
 #[derive(Debug, Error, Diagnostic)]
@@ -36,15 +35,9 @@ pub enum MyError {
         path: PathBuf,
     },
 
-    #[error("Invalid YAML in {}", input.name())]
-    Yaml {
-        #[source]
-        source: serde_saphyr::Error,
-        #[label]
-        span: Option<SourceSpan>,
-        #[source_code]
-        input: NamedSource<String>,
-    },
+    #[error(transparent)]
+    #[diagnostic(transparent)]
+    Parse(#[from] ParseError),
 
     #[error(transparent)]
     #[diagnostic(transparent)]
