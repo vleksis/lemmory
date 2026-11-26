@@ -128,7 +128,7 @@ fn main() -> Result<()> {
         .map(PathBuf::as_path)
         .map(read_source)
         .collect::<Result<Vec<_>, _>>()?;
-    let unvalidated = load_unvalidated(sources)?;
+    let unvalidated = load_unvalidated(sources).map_err(ErrCollection::from)?;
     let vocabulary = unvalidated.validate().map_err(ErrCollection::from)?;
 
     let output = match cli.command {

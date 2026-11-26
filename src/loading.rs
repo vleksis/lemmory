@@ -3,7 +3,7 @@ use std::path::Path;
 
 use miette::NamedSource;
 
-use crate::diagnostic::ErrCollection;
+use crate::ParseError;
 use crate::diagnostic::MyError;
 use crate::input::parse_yaml;
 use crate::unvalidated::UnvalidatedVocabulary;
@@ -24,20 +24,20 @@ pub fn read_source(path: &Path) -> Result<NamedSource<String>, MyError> {
 
 pub fn load_unvalidated(
     sources: Vec<NamedSource<String>>,
-) -> Result<UnvalidatedVocabulary, ErrCollection> {
+) -> Result<UnvalidatedVocabulary, Vec<ParseError>> {
     let mut errors = Vec::new();
     let mut documents = Vec::new();
 
     for source in sources {
         match parse_yaml(source) {
             Ok(document) => documents.push(document),
-            Err(err) => errors.push(err.into()),
+            Err(err) => errors.push(err),
         }
     }
 
     if errors.is_empty() {
         Ok(UnvalidatedVocabulary { documents })
     } else {
-        Err(ErrCollection::new(errors))
+        Err(errors)
     }
 }

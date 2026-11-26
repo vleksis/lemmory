@@ -14,18 +14,6 @@ pub struct ErrCollection {
     errors: Vec<MyError>,
 }
 
-impl ErrCollection {
-    pub(crate) fn new(errors: Vec<MyError>) -> Self {
-        Self { errors }
-    }
-}
-
-impl From<Vec<ValidationDiagnostic>> for ErrCollection {
-    fn from(errors: Vec<ValidationDiagnostic>) -> Self {
-        Self::new(errors.into_iter().map(MyError::from).collect())
-    }
-}
-
 #[derive(Debug, Error, Diagnostic)]
 pub enum MyError {
     #[error("Failed to read {}", path.display())]
@@ -42,4 +30,15 @@ pub enum MyError {
     #[error(transparent)]
     #[diagnostic(transparent)]
     Validation(#[from] ValidationDiagnostic),
+}
+
+impl<E> From<Vec<E>> for ErrCollection
+where
+    MyError: From<E>,
+{
+    fn from(errors: Vec<E>) -> Self {
+        Self {
+            errors: errors.into_iter().map(MyError::from).collect(),
+        }
+    }
 }
