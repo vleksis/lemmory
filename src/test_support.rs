@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use include_dir::Dir;
 use include_dir::DirEntry;
 use include_dir::File;
@@ -17,24 +19,26 @@ fn get_source(file: &'static File<'static>) -> NamedSource<String> {
     )
 }
 
-pub(crate) fn fixtures(paths: &[&str]) -> Vec<NamedSource<String>> {
+pub(crate) fn fixtures(paths: &[impl AsRef<Path>]) -> Vec<NamedSource<String>> {
     collect_files(paths).into_iter().map(get_source).collect()
 }
 
-pub(crate) fn fixture(path: &str) -> NamedSource<String> {
+pub(crate) fn fixture(path: impl AsRef<Path>) -> NamedSource<String> {
+    let path = path.as_ref();
     let file = FIXTURES
         .get_file(path)
-        .unwrap_or_else(|| panic!("Expected fixture file: {}", path));
+        .unwrap_or_else(|| panic!("Expected fixture file: {}", path.display()));
 
     get_source(file)
 }
 
-fn collect_files(paths: &[&str]) -> Vec<&'static File<'static>> {
+fn collect_files(paths: &[impl AsRef<Path>]) -> Vec<&'static File<'static>> {
     let mut files = Vec::new();
     for path in paths {
+        let path = path.as_ref();
         let entry = FIXTURES
             .get_entry(path)
-            .unwrap_or_else(|| panic!("Fixture not found: {}", path));
+            .unwrap_or_else(|| panic!("Fixture not found: {}", path.display()));
         collect_files_inner(entry, &mut files);
     }
 
@@ -55,11 +59,11 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
     }
 }
 
-pub(crate) fn parse_fixture(path: &str) -> Result<ParsedDocument, ParseError> {
+pub(crate) fn parse_fixture(path: impl AsRef<Path>) -> Result<ParsedDocument, ParseError> {
     parse_yaml(fixture(path))
 }
 
-pub(crate) fn parse_documents(paths: &[&str]) -> Vec<ParsedDocument> {
+pub(crate) fn parse_documents(paths: &[impl AsRef<Path>]) -> Vec<ParsedDocument> {
     fixtures(paths)
         .into_iter()
         .map(|source| parse_yaml(source).expect("Expected a valid YAML fixture"))

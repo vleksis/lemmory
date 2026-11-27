@@ -57,22 +57,24 @@ impl Command {
     }
 }
 
-fn is_yaml(path: &Path) -> bool {
+fn is_yaml(path: impl AsRef<Path>) -> bool {
+    let path = path.as_ref();
     matches!(
         path.extension().and_then(|extension| extension.to_str()),
         Some("yaml" | "yml")
     )
 }
 
-fn collect_files(paths: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
+fn collect_files(paths: &[impl AsRef<Path>], recursive: bool) -> Result<Vec<PathBuf>> {
     let mut files = Vec::new();
     for path in paths {
+        let path = path.as_ref();
         let metadata = fs::metadata(path)
             .into_diagnostic()
             .with_context(|| format!("Failed to inspect {}", path.display()))?;
 
         if metadata.is_file() {
-            files.push(path.clone());
+            files.push(path.to_path_buf());
             continue;
         }
 
@@ -125,7 +127,6 @@ fn main() -> Result<()> {
     let files = collect_files(&input.paths, input.recursive)?;
     let sources = files
         .iter()
-        .map(PathBuf::as_path)
         .map(read_source)
         .collect::<Result<Vec<_>, _>>()?;
     let unvalidated = load_unvalidated(sources).map_err(ErrCollection::from)?;

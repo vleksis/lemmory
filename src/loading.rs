@@ -8,7 +8,9 @@ use crate::diagnostic::MyError;
 use crate::input::parse_yaml;
 use crate::unvalidated::UnvalidatedVocabulary;
 
-pub fn read_source(path: &Path) -> Result<NamedSource<String>, MyError> {
+pub fn read_source(path: impl AsRef<Path>) -> Result<NamedSource<String>, MyError> {
+    let path = path.as_ref();
+
     let source = match fs::read_to_string(path) {
         Ok(source) => source,
         Err(e) => {
