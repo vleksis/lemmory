@@ -112,7 +112,7 @@ fn validate_examples(
 ) -> Vec<HighlightedText> {
     let mut result = Vec::new();
     for example in examples {
-        match HighlightedText::parse(&example.value) {
+        match HighlightedText::parse(example.as_inner()) {
             Ok(example) => result.push(example),
             Err(error) => errors.push(Located {
                 value: error.into(),
@@ -146,10 +146,10 @@ fn validate_sense(
     }
 
     Some(Sense::from_validated(
-        sense.id.value,
-        sense.pos.value,
-        sense.definition.value,
-        sense.cue.map(|cue| cue.value),
+        sense.id.into_inner(),
+        sense.pos.into_inner(),
+        sense.definition.into_inner(),
+        sense.cue.map(|cue| cue.into_inner()),
         examples,
     ))
 }
@@ -166,7 +166,7 @@ fn validate_senses(
     }
 
     let mut result = Vec::new();
-    for sense in senses.value {
+    for sense in senses.into_inner() {
         result.extend(validate_sense(sense, errors));
     }
 
@@ -185,10 +185,10 @@ impl UnvalidatedEntry {
         }
 
         Ok(Entry::from_validated(
-            self.schema.value,
-            self.id.value,
-            self.term.value,
-            self.pronunciation.value,
+            self.schema.into_inner(),
+            self.id.into_inner(),
+            self.term.into_inner(),
+            self.pronunciation.into_inner(),
             senses,
         ))
     }
@@ -262,6 +262,7 @@ mod tests {
     use crate::test_support::parse_documents;
     use crate::test_support::parse_fixture;
 
+    // TODO: remove depending on parsing
     fn assert_validation_error(path: &str, expected: ValidationError) {
         let document = parse_fixture(path).expect("Fixture must be valid YAML");
         let errors = document.into_entry().unwrap_err();
@@ -273,10 +274,24 @@ mod tests {
         assert_eq!(diagnostic.error, expected);
     }
 
+    #[track_caller]
+    fn assert_error(
+        errors: impl IntoIterator<Item = Located<ValidationError>>,
+        expected: ValidationError,
+    ) {
+        let errors: Vec<_> = errors.into_iter().map(Located::into_inner).collect();
+        assert_eq!(errors, [expected]);
+    }
+
     #[test]
-    fn parse_entry_rejects_empty_term() {
-        assert_validation_error(
-            "malformed-empty-term.yaml",
+    fn validate_entry_rejects_empty_term() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_term("")
+            .validate()
+            .expect_err("Empty term must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Term,
                 violation: TextViolation::Empty,
@@ -285,9 +300,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_leading_term_whitespace() {
-        assert_validation_error(
-            "malformed-leading-term-whitespace.yaml",
+    fn validate_entry_rejects_leading_term_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_term(" light")
+            .validate()
+            .expect_err("Leading term whitespace must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Term,
                 violation: TextViolation::Untrimmed,
@@ -296,9 +316,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_trailing_term_whitespace() {
-        assert_validation_error(
-            "malformed-trailing-term-whitespace.yaml",
+    fn validate_entry_rejects_trailing_term_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_term(" light")
+            .validate()
+            .expect_err("Trailing term whitespace must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Term,
                 violation: TextViolation::Untrimmed,

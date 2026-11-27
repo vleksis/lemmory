@@ -12,6 +12,16 @@ pub(crate) struct Located<T> {
     pub span: Option<SourceSpan>,
 }
 
+impl<T> Located<T> {
+    pub fn as_inner(&self) -> &T {
+        &self.value
+    }
+
+    pub fn into_inner(self) -> T {
+        self.value
+    }
+}
+
 #[derive(Debug)]
 pub(crate) struct UnvalidatedEntry {
     pub schema: Located<Schema>,
