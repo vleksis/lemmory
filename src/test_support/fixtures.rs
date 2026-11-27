@@ -19,11 +19,11 @@ fn get_source(file: &'static File<'static>) -> NamedSource<String> {
     )
 }
 
-pub(crate) fn fixtures(paths: &[impl AsRef<Path>]) -> Vec<NamedSource<String>> {
+fn fixtures(paths: &[impl AsRef<Path>]) -> Vec<NamedSource<String>> {
     collect_files(paths).into_iter().map(get_source).collect()
 }
 
-pub(crate) fn fixture(path: impl AsRef<Path>) -> NamedSource<String> {
+fn fixture(path: impl AsRef<Path>) -> NamedSource<String> {
     let path = path.as_ref();
     let file = FIXTURES
         .get_file(path)
