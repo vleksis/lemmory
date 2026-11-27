@@ -105,6 +105,12 @@ impl Entry {
 #[serde(transparent)]
 pub struct EntryId(Uuid);
 
+impl From<Uuid> for EntryId {
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
+}
+
 impl fmt::Display for EntryId {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.0.fmt(f)
@@ -114,6 +120,12 @@ impl fmt::Display for EntryId {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct Schema(String);
+
+impl Schema {
+    pub fn v1() -> Self {
+        Self("vocabulary/v1".to_owned())
+    }
+}
 
 #[derive(Debug, Serialize, Clone)]
 pub struct Sense {
@@ -127,6 +139,12 @@ pub struct Sense {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct SenseId(Uuid);
+
+impl From<Uuid> for SenseId {
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
+}
 
 impl Sense {
     pub(crate) fn from_validated(
