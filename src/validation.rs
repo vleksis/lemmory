@@ -260,19 +260,6 @@ impl ParsedDocument {
 mod tests {
     use super::*;
     use crate::test_support::parse_documents;
-    use crate::test_support::parse_fixture;
-
-    // TODO: remove depending on parsing
-    fn assert_validation_error(path: &str, expected: ValidationError) {
-        let document = parse_fixture(path).expect("Fixture must be valid YAML");
-        let errors = document.into_entry().unwrap_err();
-
-        let [diagnostic] = errors.as_slice() else {
-            panic!("Expected exactly one validation error, got: {errors:?}");
-        };
-
-        assert_eq!(diagnostic.error, expected);
-    }
 
     #[track_caller]
     fn assert_error(
@@ -332,14 +319,24 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_empty_senses() {
-        assert_validation_error("malformed-empty-senses.yaml", ValidationError::EmptySenses);
+    fn validate_entry_rejects_empty_senses() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([])
+            .validate()
+            .expect_err("Empty senses must be rejected");
+
+        assert_error(errors, ValidationError::EmptySenses);
     }
 
     #[test]
-    fn parse_entry_rejects_empty_definition() {
-        assert_validation_error(
-            "malformed-empty-definition.yaml",
+    fn validate_entry_rejects_empty_definition() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_definition("")])
+            .validate()
+            .expect_err("Empty definition must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Definition,
                 violation: TextViolation::Empty,
@@ -348,9 +345,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_leading_definition_whitespace() {
-        assert_validation_error(
-            "malformed-leading-definition-whitespace.yaml",
+    fn validate_entry_rejects_leading_definition_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_definition(" definition")])
+            .validate()
+            .expect_err("Leading whitespace definition must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Definition,
                 violation: TextViolation::Untrimmed,
@@ -359,9 +361,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_trailing_definition_whitespace() {
-        assert_validation_error(
-            "malformed-trailing-definition-whitespace.yaml",
+    fn validate_entry_rejects_trailing_definition_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_definition("definition ")])
+            .validate()
+            .expect_err("Trailing whitespace definition must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Definition,
                 violation: TextViolation::Untrimmed,
@@ -370,9 +377,17 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_empty_second_definition() {
-        assert_validation_error(
-            "malformed-empty-second-definition.yaml",
+    fn validate_entry_rejects_empty_second_definition() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([
+                UnvalidatedSense::valid_default(),
+                UnvalidatedSense::valid_default().with_definition(""),
+            ])
+            .validate()
+            .expect_err("Empty definition must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Definition,
                 violation: TextViolation::Empty,
@@ -381,9 +396,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_empty_cue() {
-        assert_validation_error(
-            "malformed-empty-cue.yaml",
+    fn validate_entry_rejects_empty_cue() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_cue(Some(""))])
+            .validate()
+            .expect_err("Empty present cue must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Cue,
                 violation: TextViolation::Empty,
@@ -392,9 +412,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_whitespace_only_cue() {
-        assert_validation_error(
-            "malformed-whitespace-only-cue.yaml",
+    fn validate_entry_rejects_whitespace_only_cue() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_cue(Some(" "))])
+            .validate()
+            .expect_err("Whitespace only cue must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Cue,
                 violation: TextViolation::Empty,
@@ -403,9 +428,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_leading_cue_whitespace() {
-        assert_validation_error(
-            "malformed-leading-cue-whitespace.yaml",
+    fn validate_entry_rejects_leading_cue_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_cue(Some(" cue"))])
+            .validate()
+            .expect_err("Leading whitespace cue must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Cue,
                 violation: TextViolation::Untrimmed,
@@ -414,9 +444,14 @@ mod tests {
     }
 
     #[test]
-    fn parse_entry_rejects_trailing_cue_whitespace() {
-        assert_validation_error(
-            "malformed-trailing-cue-whitespace.yaml",
+    fn validate_entry_rejects_trailing_cue_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_cue(Some("cue "))])
+            .validate()
+            .expect_err("Trailing whitespace cue must be rejected");
+
+        assert_error(
+            errors,
             ValidationError::InvalidText {
                 field: TextField::Cue,
                 violation: TextViolation::Untrimmed,
