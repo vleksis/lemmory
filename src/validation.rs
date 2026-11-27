@@ -80,6 +80,52 @@ pub struct ValidationDiagnostic {
     input: NamedSource<String>,
 }
 
+#[derive(Debug)]
+struct Errors(Vec<Located<ValidationError>>);
+
+impl Errors {
+    fn one(error: Located<ValidationError>) -> Self {
+        Self(vec![error])
+    }
+
+    fn merge(&mut self, other: Self) {
+        self.0.extend(other.0);
+    }
+}
+
+fn zip_results<A, B>(a: Result<A, Errors>, b: Result<B, Errors>) -> Result<(A, B), Errors> {
+    match (a, b) {
+        (Ok(a), Ok(b)) => Ok((a, b)),
+        (Err(mut a), Err(b)) => {
+            a.merge(b);
+            Err(a)
+        }
+        (Err(errors), _) | (_, Err(errors)) => Err(errors),
+    }
+}
+
+fn collect_all<T>(results: impl IntoIterator<Item = Result<T, Errors>>) -> Result<Vec<T>, Errors> {
+    let mut collected = Ok(Vec::new());
+    for result in results {
+        collected = zip_results(collected, result).map(|(mut items, item)| {
+            items.push(item);
+            items
+        });
+    }
+
+    collected
+}
+
+macro_rules! collect {
+    ($one:ident $(,)?) => {
+        $one.map(|value| (value,))
+    };
+    ($first:ident, $($rest:ident),+ $(,)?) => {
+        zip_results($first, collect!($($rest),+))
+            .map(|($first, ($($rest,)+))| ($first, $($rest,)+))
+    };
+}
+
 fn validate_text(value: &str) -> Option<TextViolation> {
     let trimmed = value.trim();
 
@@ -94,103 +140,90 @@ fn validate_text(value: &str) -> Option<TextViolation> {
     None
 }
 
-fn validate_text_field(
-    field: TextField,
-    value: &Located<String>,
-) -> Option<Located<ValidationError>> {
-    let violation = validate_text(&value.value)?;
+fn validate_text_field(field: TextField, value: Located<String>) -> Result<String, Errors> {
+    let violation = validate_text(&value.value);
 
-    Some(Located {
-        value: ValidationError::InvalidText { field, violation },
-        span: value.span,
-    })
+    match violation {
+        Some(violation) => Err(Errors::one(Located {
+            value: ValidationError::InvalidText { field, violation },
+            span: value.span,
+        })),
+        None => Ok(value.into_inner()),
+    }
 }
 
-fn validate_examples(
-    examples: Vec<Located<String>>,
-    errors: &mut Vec<Located<ValidationError>>,
-) -> Vec<HighlightedText> {
-    let mut result = Vec::new();
-    for example in examples {
-        match HighlightedText::parse(example.as_inner()) {
-            Ok(example) => result.push(example),
-            Err(error) => errors.push(Located {
-                value: error.into(),
-                span: example.span,
-            }),
-        }
-    }
-
-    result
+fn validate_term(raw: Located<String>) -> Result<String, Errors> {
+    validate_text_field(TextField::Term, raw)
 }
 
-fn validate_sense(
-    sense: UnvalidatedSense,
-    errors: &mut Vec<Located<ValidationError>>,
-) -> Option<Sense> {
-    let error_count = errors.len();
+fn validate_pronunciation(raw: Located<String>) -> Result<String, Errors> {
+    // TODO: check pronunciation as a text field
+    Ok(raw.value)
+}
 
-    errors.extend(validate_text_field(
-        TextField::Definition,
-        &sense.definition,
-    ));
+fn validate_definition(raw: Located<String>) -> Result<String, Errors> {
+    validate_text_field(TextField::Definition, raw)
+}
 
-    if let Some(cue) = &sense.cue {
-        errors.extend(validate_text_field(TextField::Cue, cue));
-    }
+fn validate_cue(raw: Located<String>) -> Result<String, Errors> {
+    validate_text_field(TextField::Cue, raw)
+}
 
-    let examples = validate_examples(sense.examples, errors);
+fn validate_example(raw: Located<String>) -> Result<HighlightedText, Errors> {
+    HighlightedText::parse(raw.as_inner())
+        .map_err(Into::into)
+        .map_err(|error| Errors::one(raw.with_value(error)))
+}
 
-    if errors.len() != error_count {
-        return None;
-    }
+fn validate_examples(raw: Located<Vec<Located<String>>>) -> Result<Vec<HighlightedText>, Errors> {
+    // TODO: add empty examples error
 
-    Some(Sense::from_validated(
-        sense.id.into_inner(),
-        sense.pos.into_inner(),
-        sense.definition.into_inner(),
-        sense.cue.map(|cue| cue.into_inner()),
+    collect_all(raw.into_inner().into_iter().map(validate_example))
+}
+
+fn validate_sense(raw: UnvalidatedSense) -> Result<Sense, Errors> {
+    let definition = validate_definition(raw.definition);
+    let cue = raw.cue.map(validate_cue).transpose();
+    let examples = validate_examples(raw.examples);
+
+    let (definition, cue, examples) = collect!(definition, cue, examples)?;
+
+    Ok(Sense::from_validated(
+        raw.id.into_inner(),
+        raw.pos.into_inner(),
+        definition,
+        cue,
         examples,
     ))
 }
 
-fn validate_senses(
-    senses: Located<Vec<UnvalidatedSense>>,
-    errors: &mut Vec<Located<ValidationError>>,
-) -> Vec<Sense> {
-    if senses.value.is_empty() {
-        errors.push(Located {
-            value: ValidationError::EmptySenses,
-            span: senses.span,
-        });
+fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Errors> {
+    if raw.as_inner().is_empty() {
+        return Err(Errors::one(raw.with_value(ValidationError::EmptySenses)));
     }
 
-    let mut result = Vec::new();
-    for sense in senses.into_inner() {
-        result.extend(validate_sense(sense, errors));
-    }
+    collect_all(raw.into_inner().into_iter().map(validate_sense))
+}
 
-    result
+fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
+    let term = validate_term(raw.term);
+    let pronunciation = validate_pronunciation(raw.pronunciation);
+    let senses = validate_senses(raw.senses);
+
+    let (term, pronunciation, senses) = collect!(term, pronunciation, senses)?;
+
+    Ok(Entry::from_validated(
+        raw.schema.into_inner(),
+        raw.id.into_inner(),
+        term,
+        pronunciation,
+        senses,
+    ))
 }
 
 impl UnvalidatedEntry {
-    pub(crate) fn validate(self) -> Result<Entry, Vec<Located<ValidationError>>> {
-        let mut errors = Vec::new();
-        errors.extend(validate_text_field(TextField::Term, &self.term));
-
-        let senses = validate_senses(self.senses, &mut errors);
-
-        if !errors.is_empty() {
-            return Err(errors);
-        }
-
-        Ok(Entry::from_validated(
-            self.schema.into_inner(),
-            self.id.into_inner(),
-            self.term.into_inner(),
-            self.pronunciation.into_inner(),
-            senses,
-        ))
+    fn validate(self) -> Result<Entry, Vec<Located<ValidationError>>> {
+        validate_entry(self).map_err(|e| e.0)
     }
 }
 

@@ -75,7 +75,7 @@ struct YamlSense {
     pos: Spanned<Pos>,
     definition: Spanned<String>,
     cue: Option<Spanned<String>>,
-    examples: Vec<Spanned<String>>,
+    examples: Spanned<Vec<Spanned<String>>>,
 }
 
 impl<T> From<Spanned<T>> for Located<T> {
@@ -125,7 +125,8 @@ impl From<YamlSense> for UnvalidatedSense {
             pos: sense.pos.into(),
             definition: sense.definition.into(),
             cue: sense.cue.map(Located::from),
-            examples: sense.examples.into_iter().map(Located::from).collect(),
+            examples: Located::from(sense.examples)
+                .map(|items| items.into_iter().map(Located::from).collect()),
         }
     }
 }

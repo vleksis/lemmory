@@ -61,7 +61,7 @@ impl UnvalidatedSense {
             pos: located(Pos::Noun),
             definition: located("Something that makes things visible.".to_owned()),
             cue: None,
-            examples: vec![located("Turn on the {{light}}.".to_owned())],
+            examples: located(vec![located("Turn on the {{light}}.".to_owned())]),
         }
     }
 
@@ -86,7 +86,7 @@ impl UnvalidatedSense {
     }
 
     pub fn with_examples(mut self, examples: impl IntoIterator<Item = impl Into<String>>) -> Self {
-        self.examples = examples.into_iter().map(Into::into).map(located).collect();
+        self.examples.value = examples.into_iter().map(Into::into).map(located).collect();
         self
     }
 }
