@@ -8,7 +8,6 @@ use crate::unvalidated::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
-use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 use crate::vocabulary::SenseId;
@@ -62,7 +61,7 @@ fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpa
 #[serde(deny_unknown_fields)]
 struct YamlEntry {
     schema: Spanned<Schema>,
-    id: Spanned<EntryId>,
+    id: Spanned<String>,
     term: Spanned<String>,
     pronunciation: Spanned<String>,
     senses: Spanned<Vec<YamlSense>>,
@@ -138,11 +137,6 @@ mod tests {
     #[test]
     fn parse_entry_rejects_malformed_yaml() {
         parse_fixture("malformed-yaml.yaml").unwrap_err();
-    }
-
-    #[test]
-    fn parse_entry_rejects_invalid_entry_id() {
-        parse_fixture("malformed-entry-id.yaml").unwrap_err();
     }
 
     #[test]

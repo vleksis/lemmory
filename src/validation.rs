@@ -5,6 +5,9 @@ use miette::Diagnostic;
 use miette::NamedSource;
 use miette::SourceSpan;
 use thiserror::Error;
+use uuid::Uuid;
+use uuid::Variant;
+use uuid::Version;
 
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
@@ -66,8 +69,13 @@ pub enum ValidationError {
     #[error(transparent)]
     InvalidExample(#[from] HighlightedTextError),
 
+    #[error("Not valid UUIDv4")]
+    NotValidUuid,
+    #[error("Use the lowercase, hyphenated UUID {expected}")]
+    NonCanonicalUuid { expected: Uuid },
+
     #[error("Duplicate entry ID: {id}")]
-    DuplicateEntryId { id: EntryId },
+    DuplicateEntryId { id: String },
     #[error("Duplicate sense ID: {id}")]
     DuplicateSenseId { id: SenseId },
 }
@@ -158,6 +166,32 @@ fn validate_term(raw: Located<String>) -> Result<String, Errors> {
     validate_text_field(TextField::Term, raw)
 }
 
+fn validate_id(raw: Located<String>) -> Result<EntryId, Errors> {
+    let Located { value, span } = raw;
+    let Ok(id) = Uuid::try_parse(&value) else {
+        return Err(Errors::one(Located {
+            value: ValidationError::NotValidUuid,
+            span,
+        }));
+    };
+
+    if !(id.get_version() == Some(Version::Random) && id.get_variant() == Variant::RFC4122) {
+        return Err(Errors::one(Located {
+            value: ValidationError::NotValidUuid,
+            span,
+        }));
+    }
+
+    if value != id.to_string() {
+        return Err(Errors::one(Located {
+            value: ValidationError::NonCanonicalUuid { expected: id },
+            span,
+        }));
+    }
+
+    Ok(EntryId::from(id))
+}
+
 fn validate_pronunciation(raw: Located<String>) -> Result<String, Errors> {
     validate_text_field(TextField::Pronunciation, raw)
 }
@@ -207,15 +241,16 @@ fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Er
 }
 
 fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
+    let id = validate_id(raw.id);
     let term = validate_term(raw.term);
     let pronunciation = validate_pronunciation(raw.pronunciation);
     let senses = validate_senses(raw.senses);
 
-    let (term, pronunciation, senses) = collect!(term, pronunciation, senses)?;
+    let (id, term, pronunciation, senses) = collect!(id, term, pronunciation, senses)?;
 
     Ok(Entry::from_validated(
         raw.schema.into_inner(),
-        raw.id.into_inner(),
+        id,
         term,
         pronunciation,
         senses,
@@ -234,8 +269,10 @@ pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), Validatio
 
     for doc in documents {
         let entry = &doc.data;
-        if !entry_ids.insert(entry.id.value) {
-            return Err(ValidationError::DuplicateEntryId { id: entry.id.value });
+        if !entry_ids.insert(entry.id.value.as_str()) {
+            return Err(ValidationError::DuplicateEntryId {
+                id: entry.id.as_inner().to_owned(),
+            });
         }
 
         for sense in entry.senses.value.iter() {
@@ -302,6 +339,61 @@ mod tests {
     ) {
         let errors: Vec<_> = errors.into_iter().map(Located::into_inner).collect();
         assert_eq!(errors, [expected]);
+    }
+
+    #[test]
+    fn validate_entry_rejects_entry_non_a_uuid() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_id("not-a-uuid")
+            .validate()
+            .expect_err("Non UUID entry id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_entry_wrong_version_uuid() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_id("00000000-0000-7000-8000-000000000000")
+            .validate()
+            .expect_err("Wrong version UUID entry id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_uppercase_uuid() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
+            .validate()
+            .expect_err("Uppercase UUID entry id must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::NonCanonicalUuid {
+                expected: uuid::uuid!("01234567-89ab-4cde-8fab-0123456789ab"),
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_entry_wrong_variant_uuid() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_id("00000000-0000-4000-0000-000000000000")
+            .validate()
+            .expect_err("Wrong variant UUID entry id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_entry_nil_uuid() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_id("00000000-0000-0000-0000-000000000000")
+            .validate()
+            .expect_err("Nil UUID entry id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
     }
 
     #[test]
@@ -570,7 +662,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_entry_ids() {
         let documents = parse_documents(&["malformed-duplicate-entry-ids"]);
-        let duplicate_id = documents[0].data.id.value;
+        let duplicate_id = documents[0].data.id.value.clone();
 
         assert_eq!(
             validate_ids(&documents),

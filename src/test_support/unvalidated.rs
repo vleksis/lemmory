@@ -8,7 +8,6 @@ use uuid::uuid;
 use crate::unvalidated::Located;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
-use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 use crate::vocabulary::SenseId;
@@ -33,8 +32,8 @@ impl UnvalidatedEntry {
         self
     }
 
-    pub fn with_id(mut self, id: EntryId) -> Self {
-        self.id.value = id;
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id.value = id.into();
         self
     }
 
