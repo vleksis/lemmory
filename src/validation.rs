@@ -22,6 +22,7 @@ use crate::vocabulary::SenseId;
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextField {
     Term,
+    Pronunciation,
     Definition,
     Cue,
 }
@@ -30,6 +31,7 @@ impl fmt::Display for TextField {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
             Self::Term => "Term",
+            Self::Pronunciation => "pronunciation",
             Self::Definition => "Definition",
             Self::Cue => "Cue",
         })
@@ -157,8 +159,7 @@ fn validate_term(raw: Located<String>) -> Result<String, Errors> {
 }
 
 fn validate_pronunciation(raw: Located<String>) -> Result<String, Errors> {
-    // TODO: check pronunciation as a text field
-    Ok(raw.value)
+    validate_text_field(TextField::Pronunciation, raw)
 }
 
 fn validate_definition(raw: Located<String>) -> Result<String, Errors> {
@@ -346,6 +347,70 @@ mod tests {
             errors,
             ValidationError::InvalidText {
                 field: TextField::Term,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_empty_pronunciation() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_pronunciation("")
+            .validate()
+            .expect_err("Empty pronunciation must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Pronunciation,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_whitespace_only_pronunciation() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_pronunciation(" \t")
+            .validate()
+            .expect_err("Whitespace only pronunciation must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Pronunciation,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_leading_pronunciation_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_pronunciation(" /laɪt/")
+            .validate()
+            .expect_err("Leading pronunciation whitespace must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Pronunciation,
+                violation: TextViolation::Untrimmed,
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_trailing_pronunciation_whitespace() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_pronunciation("/laɪt/ ")
+            .validate()
+            .expect_err("Trailing pronunciation whitespace must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Pronunciation,
                 violation: TextViolation::Untrimmed,
             },
         );
