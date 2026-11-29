@@ -4,7 +4,7 @@ use serde::Deserialize;
 use serde_saphyr::Spanned;
 
 use super::ParseError;
-use crate::unvalidated::Located;
+use crate::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;

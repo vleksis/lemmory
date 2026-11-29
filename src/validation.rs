@@ -9,10 +9,10 @@ use uuid::Uuid;
 use uuid::Variant;
 use uuid::Version;
 
+use crate::Located;
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
-use crate::unvalidated::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;

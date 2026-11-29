@@ -3,24 +3,20 @@
     reason = "The builder setters are being added before their test callers."
 )]
 
-use crate::unvalidated::Located;
+use crate::Located;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 
-fn located<T>(value: T) -> Located<T> {
-    Located { value, span: None }
-}
-
 impl UnvalidatedEntry {
     pub fn valid_default() -> Self {
         Self {
-            schema: located(Schema::v1()),
-            id: located("00000000-0000-4000-8000-000000000001".to_owned()),
-            term: located("light".to_owned()),
-            pronunciation: located("/laɪt/".to_owned()),
-            senses: located(vec![UnvalidatedSense::valid_default()]),
+            schema: Located::no_span(Schema::v1()),
+            id: Located::no_span("00000000-0000-4000-8000-000000000001".to_owned()),
+            term: Located::no_span("light".to_owned()),
+            pronunciation: Located::no_span("/laɪt/".to_owned()),
+            senses: Located::no_span(vec![UnvalidatedSense::valid_default()]),
         }
     }
 
@@ -53,11 +49,11 @@ impl UnvalidatedEntry {
 impl UnvalidatedSense {
     pub fn valid_default() -> Self {
         Self {
-            id: located("00000000-0000-4000-8000-000000000002".to_owned()),
-            pos: located(Pos::Noun),
-            definition: located("Something that makes things visible.".to_owned()),
+            id: Located::no_span("00000000-0000-4000-8000-000000000002".to_owned()),
+            pos: Located::no_span(Pos::Noun),
+            definition: Located::no_span("Something that makes things visible.".to_owned()),
             cue: None,
-            examples: located(vec![located("Turn on the {{light}}.".to_owned())]),
+            examples: Located::no_span(vec![Located::no_span("Turn on the {{light}}.".to_owned())]),
         }
     }
 
@@ -77,12 +73,16 @@ impl UnvalidatedSense {
     }
 
     pub fn with_cue(mut self, cue: Option<&str>) -> Self {
-        self.cue = cue.map(str::to_string).map(located);
+        self.cue = cue.map(str::to_string).map(Located::no_span);
         self
     }
 
     pub fn with_examples(mut self, examples: impl IntoIterator<Item = impl Into<String>>) -> Self {
-        self.examples.value = examples.into_iter().map(Into::into).map(located).collect();
+        self.examples.value = examples
+            .into_iter()
+            .map(Into::into)
+            .map(Located::no_span)
+            .collect();
         self
     }
 }
