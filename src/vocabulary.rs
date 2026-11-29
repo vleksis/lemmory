@@ -117,14 +117,23 @@ impl fmt::Display for EntryId {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct Schema(String);
-
-impl Schema {
-    pub fn v1() -> Self {
-        Self("vocabulary/v1".to_owned())
-    }
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    Hash,
+    Serialize,
+    Deserialize,
+    strum::EnumString,
+    strum::Display,
+    strum::VariantNames,
+)]
+pub enum Schema {
+    #[serde(rename = "vocabulary/v1")]
+    #[strum(serialize = "vocabulary/v1")]
+    V1,
 }
 
 #[derive(Debug, Serialize, Clone)]
@@ -220,7 +229,7 @@ mod tests {
     fn parse_entry_preserves_yaml_fields() {
         let entry = parse_fixture("entry.yaml").unwrap().into_entry().unwrap();
 
-        assert_eq!(entry.schema.0, "vocabulary/v1");
+        assert_eq!(entry.schema, Schema::V1);
         assert_eq!(
             entry.id.0.to_string(),
             "00000000-0000-4000-8000-000000000001"

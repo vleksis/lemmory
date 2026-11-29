@@ -12,6 +12,7 @@ use uuid::Version;
 
 use crate::Located;
 use crate::Pos;
+use crate::Schema;
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
@@ -24,6 +25,7 @@ use crate::vocabulary::Sense;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextField {
+    Schema,
     Term,
     Pronunciation,
     Pos,
@@ -34,6 +36,7 @@ pub enum TextField {
 impl fmt::Display for TextField {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
+            Self::Schema => "Schema",
             Self::Term => "Term",
             Self::Pronunciation => "pronunciation",
             Self::Pos => "Part of speech",
@@ -65,6 +68,8 @@ pub enum ValidationError {
         field: TextField,
         violation: TextViolation,
     },
+    #[error("Unsupported schema. Expected {}", Schema::VARIANTS.join(" or "))]
+    UnsupportedSchema,
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
     #[error("Part of speech must be one of [{}]", Pos::VARIANTS.join(", "))]
@@ -170,6 +175,17 @@ fn validate_term(raw: Located<String>) -> Result<String, Errors> {
     validate_text_field(TextField::Term, raw)
 }
 
+fn validate_schema(raw: Located<String>) -> Result<Schema, Errors> {
+    let span = raw.span;
+    let value = validate_text_field(TextField::Schema, raw)?;
+    value.parse().map_err(|_| {
+        Errors::one(Located {
+            value: ValidationError::UnsupportedSchema,
+            span,
+        })
+    })
+}
+
 fn validate_id<T: From<Uuid>>(raw: Located<String>) -> Result<T, Errors> {
     let Located { value, span } = raw;
     let Ok(id) = Uuid::try_parse(&value) else {
@@ -252,15 +268,17 @@ fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Er
 }
 
 fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
+    let schema = validate_schema(raw.schema);
     let id = validate_id(raw.id);
     let term = validate_term(raw.term);
     let pronunciation = validate_pronunciation(raw.pronunciation);
     let senses = validate_senses(raw.senses);
 
-    let (id, term, pronunciation, senses) = collect!(id, term, pronunciation, senses)?;
+    let (schema, id, term, pronunciation, senses) =
+        collect!(schema, id, term, pronunciation, senses)?;
 
     Ok(Entry::from_validated(
-        raw.schema.into_inner(),
+        schema,
         id,
         term,
         pronunciation,
@@ -352,6 +370,48 @@ mod tests {
     ) {
         let errors: Vec<_> = errors.into_iter().map(Located::into_inner).collect();
         assert_eq!(errors, [expected]);
+    }
+
+    #[test]
+    fn validate_entry_rejects_unsupported_schema() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_schema("vocabulary/unsupported")
+            .validate()
+            .expect_err("Unsupported schema version must be rejected");
+
+        assert_error(errors, ValidationError::UnsupportedSchema);
+    }
+
+    #[test]
+    fn validate_entry_rejects_empty_schema() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_schema("")
+            .validate()
+            .expect_err("Empty schema must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Schema,
+                violation: TextViolation::Empty,
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_untrimmed_schema() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_schema("vocabulary/v1 ")
+            .validate()
+            .expect_err("Schema with trailing whitespace must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Schema,
+                violation: TextViolation::Untrimmed,
+            },
+        );
     }
 
     #[test]

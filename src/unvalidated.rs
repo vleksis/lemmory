@@ -1,11 +1,10 @@
 use miette::NamedSource;
 
 use crate::Located;
-use crate::vocabulary::Schema;
 
 #[derive(Debug)]
 pub(crate) struct UnvalidatedEntry {
-    pub schema: Located<Schema>,
+    pub schema: Located<String>,
     pub id: Located<String>,
     pub term: Located<String>,
     pub pronunciation: Located<String>,

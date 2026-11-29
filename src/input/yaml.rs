@@ -8,7 +8,6 @@ use crate::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
-use crate::vocabulary::Schema;
 
 pub fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
@@ -58,7 +57,7 @@ fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpa
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct YamlEntry {
-    schema: Spanned<Schema>,
+    schema: Spanned<String>,
     id: Spanned<String>,
     term: Spanned<String>,
     pronunciation: Spanned<String>,

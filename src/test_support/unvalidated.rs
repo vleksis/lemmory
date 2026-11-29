@@ -12,7 +12,7 @@ use crate::vocabulary::Schema;
 impl UnvalidatedEntry {
     pub fn valid_default() -> Self {
         Self {
-            schema: Located::no_span(Schema::v1()),
+            schema: Located::no_span(Schema::V1.to_string()),
             id: Located::no_span("00000000-0000-4000-8000-000000000001".to_owned()),
             term: Located::no_span("light".to_owned()),
             pronunciation: Located::no_span("/laɪt/".to_owned()),
@@ -20,8 +20,8 @@ impl UnvalidatedEntry {
         }
     }
 
-    pub fn with_schema(mut self, schema: Schema) -> Self {
-        self.schema.value = schema;
+    pub fn with_schema(mut self, schema: impl Into<String>) -> Self {
+        self.schema.value = schema.into();
         self
     }
 
