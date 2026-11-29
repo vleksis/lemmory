@@ -23,7 +23,7 @@ fn fixtures(paths: &[impl AsRef<Path>]) -> Vec<NamedSource<String>> {
     collect_files(paths).into_iter().map(get_source).collect()
 }
 
-fn fixture(path: impl AsRef<Path>) -> NamedSource<String> {
+pub fn fixture(path: impl AsRef<Path>) -> NamedSource<String> {
     let path = path.as_ref();
     let file = FIXTURES
         .get_file(path)
@@ -59,11 +59,11 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
     }
 }
 
-pub(crate) fn parse_fixture(path: impl AsRef<Path>) -> Result<ParsedDocument, ParseError> {
+pub fn parse_fixture(path: impl AsRef<Path>) -> Result<ParsedDocument, ParseError> {
     parse_yaml(fixture(path))
 }
 
-pub(crate) fn parse_documents(paths: &[impl AsRef<Path>]) -> Vec<ParsedDocument> {
+pub fn parse_documents(paths: &[impl AsRef<Path>]) -> Vec<ParsedDocument> {
     fixtures(paths)
         .into_iter()
         .map(|source| parse_yaml(source).expect("Expected a valid YAML fixture"))

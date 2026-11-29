@@ -129,39 +129,40 @@ impl From<YamlSense> for UnvalidatedSense {
 
 #[cfg(test)]
 mod tests {
-    use crate::test_support::parse_fixture;
+    use super::parse_yaml;
+    use crate::test_support::fixture;
 
     #[test]
     fn parse_entry_rejects_malformed_yaml() {
-        parse_fixture("malformed-yaml.yaml").unwrap_err();
+        parse_yaml(fixture("malformed-yaml.yaml")).unwrap_err();
     }
 
     #[test]
     fn parse_entry_rejects_missing_pronunciation() {
-        parse_fixture("malformed-missing-pronunciation.yaml").unwrap_err();
+        parse_yaml(fixture("malformed-missing-pronunciation.yaml")).unwrap_err();
     }
 
     #[test]
     fn parse_entry_rejects_unknown_field() {
-        parse_fixture("malformed-unknown-field.yaml").unwrap_err();
+        parse_yaml(fixture("malformed-unknown-field.yaml")).unwrap_err();
     }
 
     #[test]
     fn parse_entry_preserves_cue() {
-        let document = parse_fixture("valid-cue.yaml").unwrap();
+        let document = parse_yaml(fixture("valid-cue.yaml")).unwrap();
         let cue = document.data.senses.value[0].cue.as_ref().unwrap();
         assert_eq!(cue.value, "electricity");
     }
 
     #[test]
     fn parse_entry_accepts_missing_cue() {
-        let document = parse_fixture("valid-missing-cue.yaml").unwrap();
+        let document = parse_yaml(fixture("valid-missing-cue.yaml")).unwrap();
         assert!(document.data.senses.value[0].cue.is_none());
     }
 
     #[test]
     fn parse_entry_accepts_null_cue() {
-        let document = parse_fixture("valid-null-cue.yaml").unwrap();
+        let document = parse_yaml(fixture("valid-null-cue.yaml")).unwrap();
         assert!(document.data.senses.value[0].cue.is_none());
     }
 }
