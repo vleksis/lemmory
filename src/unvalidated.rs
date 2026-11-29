@@ -3,7 +3,6 @@ use miette::SourceSpan;
 
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
-use crate::vocabulary::SenseId;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Located<T> {
@@ -46,7 +45,7 @@ pub(crate) struct UnvalidatedEntry {
 
 #[derive(Debug)]
 pub(crate) struct UnvalidatedSense {
-    pub id: Located<SenseId>,
+    pub id: Located<String>,
     pub pos: Located<Pos>,
     pub definition: Located<String>,
     pub cue: Option<Located<String>>,

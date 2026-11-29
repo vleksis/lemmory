@@ -10,7 +10,6 @@ use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
-use crate::vocabulary::SenseId;
 
 pub fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
@@ -70,7 +69,7 @@ struct YamlEntry {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct YamlSense {
-    id: Spanned<SenseId>,
+    id: Spanned<String>,
     pos: Spanned<Pos>,
     definition: Spanned<String>,
     cue: Option<Spanned<String>>,
@@ -137,11 +136,6 @@ mod tests {
     #[test]
     fn parse_entry_rejects_malformed_yaml() {
         parse_fixture("malformed-yaml.yaml").unwrap_err();
-    }
-
-    #[test]
-    fn parse_entry_rejects_invalid_sense_id() {
-        parse_fixture("malformed-sense-id.yaml").unwrap_err();
     }
 
     #[test]

@@ -3,14 +3,11 @@
     reason = "The builder setters are being added before their test callers."
 )]
 
-use uuid::uuid;
-
 use crate::unvalidated::Located;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
-use crate::vocabulary::SenseId;
 
 fn located<T>(value: T) -> Located<T> {
     Located { value, span: None }
@@ -20,7 +17,7 @@ impl UnvalidatedEntry {
     pub fn valid_default() -> Self {
         Self {
             schema: located(Schema::v1()),
-            id: located(uuid!("00000000-0000-4000-8000-000000000001").into()),
+            id: located("00000000-0000-4000-8000-000000000001".to_owned()),
             term: located("light".to_owned()),
             pronunciation: located("/laɪt/".to_owned()),
             senses: located(vec![UnvalidatedSense::valid_default()]),
@@ -56,7 +53,7 @@ impl UnvalidatedEntry {
 impl UnvalidatedSense {
     pub fn valid_default() -> Self {
         Self {
-            id: located(uuid!("00000000-0000-4000-8000-000000000002").into()),
+            id: located("00000000-0000-4000-8000-000000000002".to_owned()),
             pos: located(Pos::Noun),
             definition: located("Something that makes things visible.".to_owned()),
             cue: None,
@@ -64,8 +61,8 @@ impl UnvalidatedSense {
         }
     }
 
-    pub fn with_id(mut self, id: SenseId) -> Self {
-        self.id.value = id;
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id.value = id.into();
         self
     }
 

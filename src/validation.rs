@@ -18,9 +18,7 @@ use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
 use crate::vocabulary::Entry;
-use crate::vocabulary::EntryId;
 use crate::vocabulary::Sense;
-use crate::vocabulary::SenseId;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextField {
@@ -77,7 +75,7 @@ pub enum ValidationError {
     #[error("Duplicate entry ID: {id}")]
     DuplicateEntryId { id: String },
     #[error("Duplicate sense ID: {id}")]
-    DuplicateSenseId { id: SenseId },
+    DuplicateSenseId { id: String },
 }
 
 #[derive(Debug, Error, Diagnostic)]
@@ -166,7 +164,7 @@ fn validate_term(raw: Located<String>) -> Result<String, Errors> {
     validate_text_field(TextField::Term, raw)
 }
 
-fn validate_id(raw: Located<String>) -> Result<EntryId, Errors> {
+fn validate_id<T: From<Uuid>>(raw: Located<String>) -> Result<T, Errors> {
     let Located { value, span } = raw;
     let Ok(id) = Uuid::try_parse(&value) else {
         return Err(Errors::one(Located {
@@ -189,7 +187,7 @@ fn validate_id(raw: Located<String>) -> Result<EntryId, Errors> {
         }));
     }
 
-    Ok(EntryId::from(id))
+    Ok(id.into())
 }
 
 fn validate_pronunciation(raw: Located<String>) -> Result<String, Errors> {
@@ -217,14 +215,15 @@ fn validate_examples(raw: Located<Vec<Located<String>>>) -> Result<Vec<Highlight
 }
 
 fn validate_sense(raw: UnvalidatedSense) -> Result<Sense, Errors> {
+    let id = validate_id(raw.id);
     let definition = validate_definition(raw.definition);
     let cue = raw.cue.map(validate_cue).transpose();
     let examples = validate_examples(raw.examples);
 
-    let (definition, cue, examples) = collect!(definition, cue, examples)?;
+    let (id, definition, cue, examples) = collect!(id, definition, cue, examples)?;
 
     Ok(Sense::from_validated(
-        raw.id.into_inner(),
+        id,
         raw.pos.into_inner(),
         definition,
         cue,
@@ -276,8 +275,10 @@ pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), Validatio
         }
 
         for sense in entry.senses.value.iter() {
-            if !sense_ids.insert(sense.id.value) {
-                return Err(ValidationError::DuplicateSenseId { id: sense.id.value });
+            if !sense_ids.insert(sense.id.value.as_str()) {
+                return Err(ValidationError::DuplicateSenseId {
+                    id: sense.id.as_inner().to_owned(),
+                });
             }
         }
     }
@@ -392,6 +393,69 @@ mod tests {
             .with_id("00000000-0000-0000-0000-000000000000")
             .validate()
             .expect_err("Nil UUID entry id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_malformed_sense_id() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_id("not-a-uuid")])
+            .validate()
+            .expect_err("Non UUID sense id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_wrong_sense_id_version() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([
+                UnvalidatedSense::valid_default().with_id("00000000-0000-7000-8000-000000000000")
+            ])
+            .validate()
+            .expect_err("Wrong version UUID sense id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_uppercase_sense_id() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([
+                UnvalidatedSense::valid_default().with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
+            ])
+            .validate()
+            .expect_err("Uppercase UUID sense id must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::NonCanonicalUuid {
+                expected: uuid::uuid!("01234567-89ab-4cde-8fab-0123456789ab"),
+            },
+        );
+    }
+
+    #[test]
+    fn validate_entry_rejects_wrong_sense_id_variant() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([
+                UnvalidatedSense::valid_default().with_id("00000000-0000-4000-0000-000000000000")
+            ])
+            .validate()
+            .expect_err("Wrong variant UUID sense id must be rejected");
+
+        assert_error(errors, ValidationError::NotValidUuid);
+    }
+
+    #[test]
+    fn validate_entry_rejects_nil_sense_id() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([
+                UnvalidatedSense::valid_default().with_id("00000000-0000-0000-0000-000000000000")
+            ])
+            .validate()
+            .expect_err("Nil UUID sense id must be rejected");
 
         assert_error(errors, ValidationError::NotValidUuid);
     }
@@ -673,7 +737,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
         let documents = parse_documents(&["malformed-duplicate-sense-ids-within-entry.yaml"]);
-        let duplicate_id = documents[0].data.senses.value[0].id.value;
+        let duplicate_id = documents[0].data.senses.value[0].id.as_inner().clone();
 
         assert_eq!(
             validate_ids(&documents),
@@ -684,7 +748,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
         let documents = parse_documents(&["malformed-duplicate-sense-ids-across-entries"]);
-        let duplicate_id = documents[0].data.senses.value[0].id.value;
+        let duplicate_id = documents[0].data.senses.value[0].id.as_inner().clone();
 
         assert_eq!(
             validate_ids(&documents),

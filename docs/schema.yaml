@@ -1,7 +1,7 @@
 # Vocabulary entry schema version
 schema: vocabulary/v1
 
-# Globally unique, immutable UUIDv4
+# Globally unique, immutable UUIDv4 in lowercase, hyphenated form
 id: "<entry-uuid>"
 
 # English word or expression
@@ -12,7 +12,7 @@ pronunciation: "/.../"
 
 # List of meanings
 senses:
-  # Each meaning has its own globally unique UUIDv4
+  # Each meaning has its own globally unique UUIDv4 in the same lowercase, hyphenated form
   - id: "<sense-uuid>"
 
     # Part of speech: noun, verb, adjective, adverb, etc.
