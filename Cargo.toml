@@ -12,6 +12,7 @@ miette = { version = "7.6.0", features = ["fancy"] }
 minijinja = { version = "3.0.4", features = ["serde"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde-saphyr = { version = "2", default-features = false, features = ["deserialize", "miette"] }
+strum = { version = "0.28.0", features = ["derive"] }
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["full"] }
 tower-http = { version = "0.7.1", features = ["fs"] }

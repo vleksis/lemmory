@@ -4,6 +4,7 @@ use std::fmt;
 use miette::Diagnostic;
 use miette::NamedSource;
 use miette::SourceSpan;
+use strum::VariantNames;
 use thiserror::Error;
 use uuid::Uuid;
 use uuid::Variant;
@@ -66,7 +67,7 @@ pub enum ValidationError {
     },
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
-    #[error("Part of speech must be `noun`, `verb`, `adjective`, or `adverb`")]
+    #[error("Part of speech must be one of [{}]", Pos::VARIANTS.join(", "))]
     InvalidPos,
 
     #[error(transparent)]
@@ -198,7 +199,7 @@ fn validate_id<T: From<Uuid>>(raw: Located<String>) -> Result<T, Errors> {
 fn validate_pos(raw: Located<String>) -> Result<Pos, Errors> {
     let span = raw.span;
     let value = validate_text_field(TextField::Pos, raw)?;
-    Pos::parse(&value).ok_or_else(|| {
+    value.parse().map_err(|_| {
         Errors::one(Located {
             value: ValidationError::InvalidPos,
             span,

@@ -181,38 +181,26 @@ pub struct SenseView<'a> {
     pub examples: &'a [HighlightedText],
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    Hash,
+    Serialize,
+    Deserialize,
+    strum::EnumString,
+    strum::Display,
+    strum::VariantNames,
+)]
 #[serde(rename_all = "lowercase")]
+#[strum(serialize_all = "lowercase")]
 pub enum Pos {
     Noun,
     Verb,
     Adverb,
     Adjective,
-}
-
-impl Pos {
-    pub(crate) fn parse(value: &str) -> Option<Self> {
-        match value {
-            "noun" => Some(Self::Noun),
-            "verb" => Some(Self::Verb),
-            "adjective" => Some(Self::Adjective),
-            "adverb" => Some(Self::Adverb),
-            _ => None,
-        }
-    }
-}
-
-impl fmt::Display for Pos {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let s = match self {
-            Pos::Noun => "noun",
-            Pos::Verb => "verb",
-            Pos::Adverb => "adverb",
-            Pos::Adjective => "adjective",
-        };
-
-        s.fmt(f)
-    }
 }
 
 #[cfg(test)]
