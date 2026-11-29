@@ -1,7 +1,6 @@
 use miette::NamedSource;
 
 use crate::Located;
-use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 
 #[derive(Debug)]
@@ -16,7 +15,7 @@ pub(crate) struct UnvalidatedEntry {
 #[derive(Debug)]
 pub(crate) struct UnvalidatedSense {
     pub id: Located<String>,
-    pub pos: Located<Pos>,
+    pub pos: Located<String>,
     pub definition: Located<String>,
     pub cue: Option<Located<String>>,
     pub examples: Located<Vec<Located<String>>>,

@@ -10,6 +10,7 @@ use uuid::Variant;
 use uuid::Version;
 
 use crate::Located;
+use crate::Pos;
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
@@ -24,6 +25,7 @@ use crate::vocabulary::Sense;
 pub enum TextField {
     Term,
     Pronunciation,
+    Pos,
     Definition,
     Cue,
 }
@@ -33,6 +35,7 @@ impl fmt::Display for TextField {
         f.write_str(match self {
             Self::Term => "Term",
             Self::Pronunciation => "pronunciation",
+            Self::Pos => "Part of speech",
             Self::Definition => "Definition",
             Self::Cue => "Cue",
         })
@@ -63,6 +66,8 @@ pub enum ValidationError {
     },
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
+    #[error("Part of speech must be `noun`, `verb`, `adjective`, or `adverb`")]
+    InvalidPos,
 
     #[error(transparent)]
     InvalidExample(#[from] HighlightedTextError),
@@ -190,6 +195,17 @@ fn validate_id<T: From<Uuid>>(raw: Located<String>) -> Result<T, Errors> {
     Ok(id.into())
 }
 
+fn validate_pos(raw: Located<String>) -> Result<Pos, Errors> {
+    let span = raw.span;
+    let value = validate_text_field(TextField::Pos, raw)?;
+    Pos::parse(&value).ok_or_else(|| {
+        Errors::one(Located {
+            value: ValidationError::InvalidPos,
+            span,
+        })
+    })
+}
+
 fn validate_pronunciation(raw: Located<String>) -> Result<String, Errors> {
     validate_text_field(TextField::Pronunciation, raw)
 }
@@ -216,19 +232,14 @@ fn validate_examples(raw: Located<Vec<Located<String>>>) -> Result<Vec<Highlight
 
 fn validate_sense(raw: UnvalidatedSense) -> Result<Sense, Errors> {
     let id = validate_id(raw.id);
+    let pos = validate_pos(raw.pos);
     let definition = validate_definition(raw.definition);
     let cue = raw.cue.map(validate_cue).transpose();
     let examples = validate_examples(raw.examples);
 
-    let (id, definition, cue, examples) = collect!(id, definition, cue, examples)?;
+    let (id, pos, definition, cue, examples) = collect!(id, pos, definition, cue, examples)?;
 
-    Ok(Sense::from_validated(
-        id,
-        raw.pos.into_inner(),
-        definition,
-        cue,
-        examples,
-    ))
+    Ok(Sense::from_validated(id, pos, definition, cue, examples))
 }
 
 fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Errors> {
@@ -580,6 +591,52 @@ mod tests {
             .expect_err("Empty senses must be rejected");
 
         assert_error(errors, ValidationError::EmptySenses);
+    }
+
+    #[test]
+    fn validate_sense_accepts_verb() {
+        let entry = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_pos("verb")])
+            .validate()
+            .unwrap();
+
+        assert_eq!(entry.sense_views().next().unwrap().pos, Pos::Verb);
+    }
+
+    #[test]
+    fn validate_sense_accepts_adverb() {
+        let entry = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_pos("adverb")])
+            .validate()
+            .unwrap();
+
+        assert_eq!(entry.sense_views().next().unwrap().pos, Pos::Adverb);
+    }
+
+    #[test]
+    fn validate_entry_rejects_unknown_pos() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_pos("nonn")])
+            .validate()
+            .expect_err("Unknown part of speech must be rejected");
+
+        assert_error(errors, ValidationError::InvalidPos);
+    }
+
+    #[test]
+    fn validate_entry_rejects_untrimmed_pos() {
+        let errors = UnvalidatedEntry::valid_default()
+            .with_senses([UnvalidatedSense::valid_default().with_pos("noun ")])
+            .validate()
+            .expect_err("Part of speech with trailing whitespace must be rejected");
+
+        assert_error(
+            errors,
+            ValidationError::InvalidText {
+                field: TextField::Pos,
+                violation: TextViolation::Untrimmed,
+            },
+        );
     }
 
     #[test]

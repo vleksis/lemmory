@@ -190,6 +190,18 @@ pub enum Pos {
     Adjective,
 }
 
+impl Pos {
+    pub(crate) fn parse(value: &str) -> Option<Self> {
+        match value {
+            "noun" => Some(Self::Noun),
+            "verb" => Some(Self::Verb),
+            "adjective" => Some(Self::Adjective),
+            "adverb" => Some(Self::Adverb),
+            _ => None,
+        }
+    }
+}
+
 impl fmt::Display for Pos {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {

@@ -8,7 +8,6 @@ use crate::Located;
 use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
-use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 
 pub fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, ParseError> {
@@ -70,7 +69,7 @@ struct YamlEntry {
 #[serde(deny_unknown_fields)]
 struct YamlSense {
     id: Spanned<String>,
-    pos: Spanned<Pos>,
+    pos: Spanned<String>,
     definition: Spanned<String>,
     cue: Option<Spanned<String>>,
     examples: Spanned<Vec<Spanned<String>>>,
