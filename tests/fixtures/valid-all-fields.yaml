@@ -7,6 +7,7 @@ senses:
   - id: 00000000-0000-4000-8000-000000000002
     pos: noun
     definition: Something that makes things visible.
+    cue: Illumination
     examples:
       - "Turn on the {{light}}."
       - "The {{light}} is bright."

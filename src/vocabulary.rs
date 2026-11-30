@@ -127,6 +127,7 @@ impl fmt::Display for EntryId {
     Serialize,
     Deserialize,
     strum::EnumString,
+    strum::IntoStaticStr,
     strum::Display,
     strum::VariantNames,
 )]
@@ -201,6 +202,7 @@ pub struct SenseView<'a> {
     Deserialize,
     strum::EnumString,
     strum::Display,
+    strum::IntoStaticStr,
     strum::VariantNames,
 )]
 #[serde(rename_all = "lowercase")]
@@ -210,61 +212,4 @@ pub enum Pos {
     Verb,
     Adverb,
     Adjective,
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::test_support::parse_fixture;
-
-    #[test]
-    fn read_entry_parses_valid_yaml() {
-        let entry = parse_fixture("entry.yaml").unwrap().into_entry().unwrap();
-
-        assert_eq!(entry.term, "light");
-        assert_eq!(entry.senses.len(), 2);
-    }
-
-    #[test]
-    fn parse_entry_preserves_yaml_fields() {
-        let entry = parse_fixture("entry.yaml").unwrap().into_entry().unwrap();
-
-        assert_eq!(entry.schema, Schema::V1);
-        assert_eq!(
-            entry.id.0.to_string(),
-            "00000000-0000-4000-8000-000000000001"
-        );
-        assert_eq!(entry.term, "light");
-        assert_eq!(entry.pronunciation, "/laɪt/");
-        assert_eq!(entry.senses.len(), 2);
-
-        let expected_senses = [
-            (
-                "00000000-0000-4000-8000-000000000002",
-                "noun",
-                "Something that makes things visible.",
-                ["Turn on the {{light}}.", "The {{light}} is bright."],
-            ),
-            (
-                "00000000-0000-4000-8000-000000000003",
-                "adjective",
-                "Not heavy.",
-                ["This bag is {{light}}.", "Pack {{light}} clothes."],
-            ),
-        ];
-
-        for (sense, (id, pos, definition, examples)) in entry.senses.iter().zip(expected_senses) {
-            assert_eq!(sense.id.0.to_string(), id);
-            assert_eq!(sense.pos.to_string(), pos);
-            assert_eq!(sense.definition, definition);
-            assert_eq!(
-                sense
-                    .examples
-                    .iter()
-                    .map(HighlightedText::to_markup)
-                    .collect::<Vec<_>>(),
-                examples,
-            );
-        }
-    }
 }

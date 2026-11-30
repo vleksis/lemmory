@@ -9,15 +9,96 @@ use crate::unvalidated::UnvalidatedSense;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 
-impl UnvalidatedEntry {
-    pub fn valid_default() -> Self {
-        Self {
-            schema: Located::no_span(Schema::V1.to_string()),
-            id: Located::no_span("00000000-0000-4000-8000-000000000001".to_owned()),
-            term: Located::no_span("light".to_owned()),
-            pronunciation: Located::no_span("/laɪt/".to_owned()),
-            senses: Located::no_span(vec![UnvalidatedSense::valid_default()]),
+#[derive(Debug, PartialEq, Eq)]
+pub struct UnvalidatedEntryValues<'a> {
+    pub schema: &'a str,
+    pub id: &'a str,
+    pub term: &'a str,
+    pub pronunciation: &'a str,
+    pub senses: Vec<UnvalidatedSenseValues<'a>>,
+}
+
+impl<'a> UnvalidatedEntryValues<'a> {
+    pub fn build_no_span(self) -> UnvalidatedEntry {
+        UnvalidatedEntry {
+            schema: Located::no_span(self.schema),
+            id: Located::no_span(self.id),
+            term: Located::no_span(self.term),
+            pronunciation: Located::no_span(self.pronunciation),
+            senses: Located::no_span(
+                self.senses
+                    .into_iter()
+                    .map(UnvalidatedSenseValues::build_no_span)
+                    .collect::<Vec<_>>(),
+            ),
         }
+    }
+
+    pub fn valid_default() -> UnvalidatedEntryValues<'static> {
+        UnvalidatedEntryValues::<'static> {
+            schema: Schema::V1.into(),
+            id: "00000000-0000-4000-8000-000000000001",
+            term: "light",
+            pronunciation: "/laɪt/",
+            senses: vec![UnvalidatedSenseValues::valid_default()],
+        }
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct UnvalidatedSenseValues<'a> {
+    pub id: &'a str,
+    pub pos: &'a str,
+    pub definition: &'a str,
+    pub cue: Option<&'a str>,
+    pub examples: Vec<&'a str>,
+}
+
+impl<'a> UnvalidatedSenseValues<'a> {
+    pub fn build_no_span(self) -> UnvalidatedSense {
+        UnvalidatedSense {
+            id: Located::no_span(self.id),
+            pos: Located::no_span(self.pos),
+            definition: Located::no_span(self.definition),
+            cue: self.cue.map(Located::no_span),
+            examples: Located::no_span(
+                self.examples
+                    .into_iter()
+                    .map(Located::no_span)
+                    .collect::<Vec<_>>(),
+            ),
+        }
+    }
+
+    pub fn valid_default() -> UnvalidatedSenseValues<'static> {
+        UnvalidatedSenseValues::<'static> {
+            id: "00000000-0000-4000-8000-000000000002",
+            pos: Pos::Noun.into(),
+            definition: "Something that makes things visible.",
+            cue: None,
+            examples: vec!["Turn on the {{light}}."],
+        }
+    }
+}
+
+impl UnvalidatedEntry {
+    pub fn values<'a>(&'a self) -> UnvalidatedEntryValues<'a> {
+        UnvalidatedEntryValues {
+            schema: self.schema.as_inner(),
+            id: self.id.as_inner(),
+            term: self.term.as_inner(),
+            pronunciation: self.pronunciation.as_inner(),
+            senses: self
+                .senses
+                .as_inner()
+                .iter()
+                .map(UnvalidatedSense::values)
+                .collect(),
+        }
+    }
+
+    pub fn valid_default() -> Self {
+        UnvalidatedEntryValues::valid_default().build_no_span()
     }
 
     pub fn with_schema(mut self, schema: impl Into<String>) -> Self {
@@ -47,14 +128,24 @@ impl UnvalidatedEntry {
 }
 
 impl UnvalidatedSense {
-    pub fn valid_default() -> Self {
-        Self {
-            id: Located::no_span("00000000-0000-4000-8000-000000000002".to_owned()),
-            pos: Located::no_span(Pos::Noun.to_string()),
-            definition: Located::no_span("Something that makes things visible.".to_owned()),
-            cue: None,
-            examples: Located::no_span(vec![Located::no_span("Turn on the {{light}}.".to_owned())]),
+    pub fn values<'a>(&'a self) -> UnvalidatedSenseValues<'a> {
+        UnvalidatedSenseValues {
+            id: self.id.as_inner(),
+            pos: self.pos.as_inner(),
+            definition: self.definition.as_inner(),
+            cue: self.cue.as_ref().map(Located::as_inner).map(String::as_str),
+            examples: self
+                .examples
+                .as_inner()
+                .iter()
+                .map(Located::as_inner)
+                .map(String::as_str)
+                .collect(),
         }
+    }
+
+    pub fn valid_default() -> Self {
+        UnvalidatedSenseValues::valid_default().build_no_span()
     }
 
     pub fn with_id(mut self, id: impl Into<String>) -> Self {

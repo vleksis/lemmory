@@ -6,7 +6,6 @@ use include_dir::File;
 use include_dir::include_dir;
 use miette::NamedSource;
 
-use crate::input::ParseError;
 use crate::input::parse_yaml;
 use crate::unvalidated::ParsedDocument;
 
@@ -57,10 +56,6 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
         }
         DirEntry::File(f) => files.push(f),
     }
-}
-
-pub fn parse_fixture(path: impl AsRef<Path>) -> Result<ParsedDocument, ParseError> {
-    parse_yaml(fixture(path))
 }
 
 pub fn parse_documents(paths: &[impl AsRef<Path>]) -> Vec<ParsedDocument> {

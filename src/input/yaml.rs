@@ -130,7 +130,41 @@ impl From<YamlSense> for UnvalidatedSense {
 #[cfg(test)]
 mod tests {
     use super::parse_yaml;
+    use crate::test_support::UnvalidatedEntryValues;
+    use crate::test_support::UnvalidatedSenseValues;
     use crate::test_support::fixture;
+
+    #[test]
+    fn parse_yaml_preserves_fields() {
+        let actual = parse_yaml(fixture("valid-all-fields.yaml"))
+            .expect("Valid yaml must be accepted")
+            .data;
+
+        let expected = UnvalidatedEntryValues {
+            schema: "vocabulary/v1",
+            id: "00000000-0000-4000-8000-000000000001",
+            term: "light",
+            pronunciation: "/laɪt/",
+            senses: vec![
+                UnvalidatedSenseValues {
+                    id: "00000000-0000-4000-8000-000000000002",
+                    pos: "noun",
+                    definition: "Something that makes things visible.",
+                    cue: Some("Illumination"),
+                    examples: vec!["Turn on the {{light}}.", "The {{light}} is bright."],
+                },
+                UnvalidatedSenseValues {
+                    id: "00000000-0000-4000-8000-000000000003",
+                    pos: "adjective",
+                    definition: "Not heavy.",
+                    cue: None,
+                    examples: vec!["This bag is {{light}}.", "Pack {{light}} clothes."],
+                },
+            ],
+        };
+
+        assert_eq!(actual.values(), expected);
+    }
 
     #[test]
     fn parse_entry_rejects_malformed_yaml() {
