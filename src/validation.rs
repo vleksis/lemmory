@@ -91,12 +91,21 @@ pub enum ValidationError {
 
 #[derive(Debug, Error, Diagnostic)]
 #[error("{error}")]
+#[diagnostic(forward(main))]
 pub struct ValidationDiagnostic {
     error: ValidationError,
-    #[label]
-    span: Option<SourceSpan>,
+    main: SourceLocation,
+    #[related]
+    others: Vec<SourceLocation>,
+}
+
+#[derive(Debug, Error, Diagnostic)]
+#[error("Also occurs in {}", input.name())]
+struct SourceLocation {
     #[source_code]
     input: NamedSource<String>,
+    #[label]
+    span: Option<SourceSpan>,
 }
 
 #[derive(Debug)]
@@ -348,8 +357,11 @@ impl ParsedDocument {
                     .into_iter()
                     .map(|error| ValidationDiagnostic {
                         error: error.value,
-                        span: error.span,
-                        input: self.input.clone(),
+                        main: SourceLocation {
+                            input: self.input.clone(),
+                            span: error.span,
+                        },
+                        others: vec![],
                     })
                     .collect();
                 Err(errors)
