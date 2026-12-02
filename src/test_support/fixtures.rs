@@ -7,7 +7,7 @@ use include_dir::include_dir;
 use miette::NamedSource;
 
 use crate::input::parse_yaml;
-use crate::unvalidated::ParsedDocument;
+use crate::unvalidated::UnvalidatedEntry;
 
 static FIXTURES: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/tests/fixtures");
 
@@ -58,7 +58,7 @@ fn collect_files_inner(entry: &'static DirEntry<'static>, files: &mut Vec<&'stat
     }
 }
 
-pub fn parse_documents(paths: &[impl AsRef<Path>]) -> Vec<ParsedDocument> {
+pub fn parse_documents(paths: &[impl AsRef<Path>]) -> Vec<UnvalidatedEntry> {
     fixtures(paths)
         .into_iter()
         .map(|source| parse_yaml(source).expect("Expected a valid YAML fixture"))

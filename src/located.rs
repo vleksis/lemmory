@@ -1,9 +1,20 @@
+use std::sync::Arc;
+
+use miette::NamedSource;
 use miette::SourceSpan;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct Located<T> {
     pub value: T,
-    pub span: Option<SourceSpan>,
+    pub location: Location,
+}
+
+pub type Source = NamedSource<String>;
+
+#[derive(Debug, Clone)]
+pub struct Location {
+    pub source: Arc<NamedSource<String>>,
+    pub span: SourceSpan,
 }
 
 impl<T> Located<T> {
@@ -18,14 +29,14 @@ impl<T> Located<T> {
     pub fn map<U>(self, f: impl FnOnce(T) -> U) -> Located<U> {
         Located {
             value: f(self.value),
-            span: self.span,
+            location: self.location,
         }
     }
 
     pub fn with_value<U>(&self, value: U) -> Located<U> {
         Located {
             value,
-            span: self.span,
+            location: self.location.clone(),
         }
     }
 }

@@ -1,15 +1,19 @@
+use std::sync::Arc;
+
 use miette::NamedSource;
 use miette::SourceSpan;
 use serde::Deserialize;
+use serde_saphyr::Span;
 use serde_saphyr::Spanned;
 
 use super::ParseError;
 use crate::Located;
-use crate::unvalidated::ParsedDocument;
+use crate::located::Location;
+use crate::located::Source;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 
-pub fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, ParseError> {
+pub fn parse_yaml(input: NamedSource<String>) -> Result<UnvalidatedEntry, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
     let entry: YamlEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
         Ok(entry) => entry,
@@ -23,10 +27,9 @@ pub fn parse_yaml(input: NamedSource<String>) -> Result<ParsedDocument, ParseErr
         }
     };
 
-    Ok(ParsedDocument {
-        input,
-        data: entry.into(),
-    })
+    let data = entry.into_located(Arc::new(input));
+
+    Ok(data)
 }
 
 fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpan> {
@@ -74,57 +77,85 @@ struct YamlSense {
     examples: Spanned<Vec<Spanned<String>>>,
 }
 
-impl<T> From<Spanned<T>> for Located<T> {
-    fn from(value: Spanned<T>) -> Self {
-        let span = value.referenced.span();
-        let span = span
-            .byte_offset()
-            .zip(span.byte_len())
-            .and_then(|(offset, len)| {
-                let offset = usize::try_from(offset).ok()?;
-                let len = usize::try_from(len).ok()?;
-                Some((offset, len).into())
-            });
+impl IntoLocated for YamlEntry {
+    type Output = UnvalidatedEntry;
 
-        Self {
-            value: value.value,
-            span,
+    fn into_located(self, source: Arc<Source>) -> Self::Output {
+        UnvalidatedEntry {
+            schema: self.schema.into_located(source.clone()),
+            id: self.id.into_located(source.clone()),
+            term: self.term.into_located(source.clone()),
+            pronunciation: self.pronunciation.into_located(source.clone()),
+            senses: self
+                .senses
+                .into_located(source.clone())
+                .map(|inner| inner.into_located(source.clone())),
         }
     }
 }
 
-impl From<YamlEntry> for UnvalidatedEntry {
-    fn from(entry: YamlEntry) -> Self {
-        let senses = Located::from(entry.senses);
+impl IntoLocated for YamlSense {
+    type Output = UnvalidatedSense;
 
-        Self {
-            schema: entry.schema.into(),
-            id: entry.id.into(),
-            term: entry.term.into(),
-            pronunciation: entry.pronunciation.into(),
-            senses: Located {
-                value: senses
-                    .value
-                    .into_iter()
-                    .map(UnvalidatedSense::from)
-                    .collect(),
-                span: senses.span,
-            },
+    fn into_located(self, source: Arc<Source>) -> Self::Output {
+        UnvalidatedSense {
+            id: self.id.into_located(source.clone()),
+            pos: self.pos.into_located(source.clone()),
+            definition: self.definition.into_located(source.clone()),
+            cue: self.cue.into_located(source.clone()),
+            examples: self
+                .examples
+                .into_located(source.clone())
+                .map(|inner| inner.into_located(source.clone())),
         }
     }
 }
 
-impl From<YamlSense> for UnvalidatedSense {
-    fn from(sense: YamlSense) -> Self {
-        Self {
-            id: sense.id.into(),
-            pos: sense.pos.into(),
-            definition: sense.definition.into(),
-            cue: sense.cue.map(Located::from),
-            examples: Located::from(sense.examples)
-                .map(|items| items.into_iter().map(Located::from).collect()),
-        }
+trait IntoLocated {
+    type Output;
+
+    fn into_located(self, source: Arc<Source>) -> Self::Output;
+}
+
+impl<T> IntoLocated for Spanned<T> {
+    type Output = Located<T>;
+
+    fn into_located(self, source: Arc<Source>) -> Self::Output {
+        let value = self.value;
+        let span = into_span(self.referenced.span());
+        let location = Location { source, span };
+
+        Located { value, location }
     }
+}
+
+impl<T: IntoLocated> IntoLocated for Option<T> {
+    type Output = Option<T::Output>;
+
+    fn into_located(self, source: Arc<Source>) -> Self::Output {
+        self.map(|s| s.into_located(source))
+    }
+}
+
+impl<T: IntoLocated> IntoLocated for Vec<T> {
+    type Output = Vec<T::Output>;
+
+    fn into_located(self, source: Arc<Source>) -> Self::Output {
+        self.into_iter()
+            .map(|spanned| spanned.into_located(source.clone()))
+            .collect()
+    }
+}
+
+fn into_span(span: Span) -> SourceSpan {
+    span.byte_offset()
+        .zip(span.byte_len())
+        .and_then(|(offset, len)| {
+            let offset = usize::try_from(offset).ok()?;
+            let len = usize::try_from(len).ok()?;
+            Some((offset, len).into())
+        })
+        .unwrap()
 }
 
 #[cfg(test)]
@@ -136,9 +167,8 @@ mod tests {
 
     #[test]
     fn parse_yaml_preserves_fields() {
-        let actual = parse_yaml(fixture("valid-all-fields.yaml"))
-            .expect("Valid yaml must be accepted")
-            .data;
+        let actual =
+            parse_yaml(fixture("valid-all-fields.yaml")).expect("Valid yaml must be accepted");
 
         let expected = UnvalidatedEntryValues {
             schema: "vocabulary/v1",
@@ -184,19 +214,19 @@ mod tests {
     #[test]
     fn parse_entry_preserves_cue() {
         let document = parse_yaml(fixture("valid-cue.yaml")).unwrap();
-        let cue = document.data.senses.value[0].cue.as_ref().unwrap();
+        let cue = document.senses.value[0].cue.as_ref().unwrap();
         assert_eq!(cue.value, "electricity");
     }
 
     #[test]
     fn parse_entry_accepts_missing_cue() {
         let document = parse_yaml(fixture("valid-missing-cue.yaml")).unwrap();
-        assert!(document.data.senses.value[0].cue.is_none());
+        assert!(document.senses.value[0].cue.is_none());
     }
 
     #[test]
     fn parse_entry_accepts_null_cue() {
         let document = parse_yaml(fixture("valid-null-cue.yaml")).unwrap();
-        assert!(document.data.senses.value[0].cue.is_none());
+        assert!(document.senses.value[0].cue.is_none());
     }
 }

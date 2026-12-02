@@ -1,5 +1,3 @@
-use miette::NamedSource;
-
 use crate::Located;
 
 #[derive(Debug)]
@@ -21,12 +19,6 @@ pub(crate) struct UnvalidatedSense {
 }
 
 #[derive(Debug)]
-pub(crate) struct ParsedDocument {
-    pub input: NamedSource<String>,
-    pub data: UnvalidatedEntry,
-}
-
-#[derive(Debug)]
 pub struct UnvalidatedVocabulary {
-    pub(crate) documents: Vec<ParsedDocument>,
+    pub(crate) entries: Vec<UnvalidatedEntry>,
 }

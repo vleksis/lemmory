@@ -38,7 +38,7 @@ pub fn load_unvalidated(
     }
 
     if errors.is_empty() {
-        Ok(UnvalidatedVocabulary { documents })
+        Ok(UnvalidatedVocabulary { entries: documents })
     } else {
         Err(errors)
     }

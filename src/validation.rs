@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::fmt;
+use std::ops::Deref;
 
 use miette::Diagnostic;
 use miette::NamedSource;
@@ -16,7 +17,6 @@ use crate::Schema;
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
-use crate::unvalidated::ParsedDocument;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
@@ -172,10 +172,9 @@ fn validate_text_field(field: TextField, value: Located<String>) -> Result<Strin
     let violation = validate_text(&value.value);
 
     match violation {
-        Some(violation) => Err(Errors::one(Located {
-            value: ValidationError::InvalidText { field, violation },
-            span: value.span,
-        })),
+        Some(violation) => Err(Errors::one(
+            value.map(|_| ValidationError::InvalidText { field, violation }),
+        )),
         None => Ok(value.into_inner()),
     }
 }
@@ -185,36 +184,36 @@ fn validate_term(raw: Located<String>) -> Result<String, Errors> {
 }
 
 fn validate_schema(raw: Located<String>) -> Result<Schema, Errors> {
-    let span = raw.span;
+    let location = raw.location.clone();
     let value = validate_text_field(TextField::Schema, raw)?;
     value.parse().map_err(|_| {
         Errors::one(Located {
             value: ValidationError::UnsupportedSchema,
-            span,
+            location,
         })
     })
 }
 
 fn validate_id<T: From<Uuid>>(raw: Located<String>) -> Result<T, Errors> {
-    let Located { value, span } = raw;
+    let Located { value, location } = raw;
     let Ok(id) = Uuid::try_parse(&value) else {
         return Err(Errors::one(Located {
             value: ValidationError::NotValidUuid,
-            span,
+            location,
         }));
     };
 
     if !(id.get_version() == Some(Version::Random) && id.get_variant() == Variant::RFC4122) {
         return Err(Errors::one(Located {
             value: ValidationError::NotValidUuid,
-            span,
+            location,
         }));
     }
 
     if value != id.to_string() {
         return Err(Errors::one(Located {
             value: ValidationError::NonCanonicalUuid { expected: id },
-            span,
+            location,
         }));
     }
 
@@ -222,12 +221,12 @@ fn validate_id<T: From<Uuid>>(raw: Located<String>) -> Result<T, Errors> {
 }
 
 fn validate_pos(raw: Located<String>) -> Result<Pos, Errors> {
-    let span = raw.span;
+    let location = raw.location.clone();
     let value = validate_text_field(TextField::Pos, raw)?;
     value.parse().map_err(|_| {
         Errors::one(Located {
             value: ValidationError::InvalidPos,
-            span,
+            location,
         })
     })
 }
@@ -301,12 +300,11 @@ impl UnvalidatedEntry {
     }
 }
 
-pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), ValidationError> {
+pub(crate) fn validate_ids(entries: &[UnvalidatedEntry]) -> Result<(), ValidationError> {
     let mut entry_ids = HashSet::new();
     let mut sense_ids = HashSet::new();
 
-    for doc in documents {
-        let entry = &doc.data;
+    for entry in entries {
         if !entry_ids.insert(entry.id.value.as_str()) {
             return Err(ValidationError::DuplicateEntryId {
                 id: entry.id.as_inner().to_owned(),
@@ -328,13 +326,13 @@ pub(crate) fn validate_ids(documents: &[ParsedDocument]) -> Result<(), Validatio
 impl UnvalidatedVocabulary {
     pub fn validate(self) -> Result<Vocabulary, Vec<ValidationDiagnostic>> {
         // TODO: integrate somehow
-        let _ = validate_ids(&self.documents);
+        let _ = validate_ids(&self.entries);
 
         let mut entries = Vec::new();
         let mut errors = Vec::new();
 
-        for document in self.documents {
-            match document.into_entry() {
+        for entry in self.entries {
+            match entry.validate() {
                 Ok(entry) => entries.push(entry),
                 Err(errs) => errors.extend(errs),
             }
@@ -343,31 +341,25 @@ impl UnvalidatedVocabulary {
         if errors.is_empty() {
             Ok(Vocabulary::from_entries(entries))
         } else {
-            Err(errors)
+            Err(convert_errs(errors))
         }
     }
 }
 
-impl ParsedDocument {
-    pub(crate) fn into_entry(self) -> Result<Entry, Vec<ValidationDiagnostic>> {
-        match self.data.validate() {
-            Ok(entry) => Ok(entry),
-            Err(errors) => {
-                let errors = errors
-                    .into_iter()
-                    .map(|error| ValidationDiagnostic {
-                        error: error.value,
-                        main: SourceLocation {
-                            input: self.input.clone(),
-                            span: error.span,
-                        },
-                        others: vec![],
-                    })
-                    .collect();
-                Err(errors)
-            }
-        }
-    }
+// temporary function
+// TODO: remove it
+fn convert_errs(errors: Vec<Located<ValidationError>>) -> Vec<ValidationDiagnostic> {
+    errors
+        .into_iter()
+        .map(|error| ValidationDiagnostic {
+            error: error.value,
+            main: SourceLocation {
+                input: error.location.source.deref().clone(),
+                span: Some(error.location.span),
+            },
+            others: vec![],
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -856,7 +848,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_entry_ids() {
         let documents = parse_documents(&["malformed-duplicate-entry-ids"]);
-        let duplicate_id = documents[0].data.id.value.clone();
+        let duplicate_id = documents[0].id.value.clone();
 
         assert_eq!(
             validate_ids(&documents),
@@ -867,7 +859,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
         let documents = parse_documents(&["malformed-duplicate-sense-ids-within-entry.yaml"]);
-        let duplicate_id = documents[0].data.senses.value[0].id.as_inner().clone();
+        let duplicate_id = documents[0].senses.value[0].id.as_inner().clone();
 
         assert_eq!(
             validate_ids(&documents),
@@ -878,7 +870,7 @@ mod tests {
     #[test]
     fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
         let documents = parse_documents(&["malformed-duplicate-sense-ids-across-entries"]);
-        let duplicate_id = documents[0].data.senses.value[0].id.as_inner().clone();
+        let duplicate_id = documents[0].senses.value[0].id.as_inner().clone();
 
         assert_eq!(
             validate_ids(&documents),
