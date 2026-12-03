@@ -13,6 +13,8 @@ pub type Source = NamedSource<String>;
 
 #[derive(Debug, Clone)]
 pub struct Location {
+    // TODO: Store sources in an arena and replace Arc with SourceId.
+    // OR use refs everywhere
     pub source: Arc<NamedSource<String>>,
     pub span: SourceSpan,
 }
@@ -30,6 +32,18 @@ impl<T> Located<T> {
         Located {
             value: f(self.value),
             location: self.location,
+        }
+    }
+
+    pub fn try_map<U, E>(
+        self,
+        f: impl FnOnce(T) -> Result<U, E>,
+    ) -> Result<Located<U>, Located<E>> {
+        let Self { value, location } = self;
+
+        match f(value) {
+            Ok(value) => Ok(Located { value, location }),
+            Err(value) => Err(Located { value, location }),
         }
     }
 
