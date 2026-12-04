@@ -21,6 +21,7 @@ use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
 use crate::located::Location;
 use crate::unvalidated::UnvalidatedEntry;
+use crate::unvalidated::UnvalidatedSchema;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
 use crate::vocabulary::Entry;
@@ -213,9 +214,27 @@ fn validate_term(raw: String) -> Result<String, ValidationError> {
     Ok(raw)
 }
 
-fn validate_schema(raw: String) -> Result<Schema, ValidationError> {
-    check_text(TextField::Schema, &raw)?;
-    raw.parse().map_err(|_| ValidationError::UnsupportedSchema)
+pub(crate) trait UnvalidadtedField {
+    type Validated;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError>;
+}
+
+impl<T: UnvalidadtedField> Located<T> {
+    fn validate(self) -> Result<Located<T::Validated>, Errors> {
+        self.try_map(T::validate).map_err(Errors::one)
+    }
+}
+
+impl UnvalidadtedField for UnvalidatedSchema {
+    type Validated = Schema;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Schema, &self.0)?;
+        self.0
+            .parse()
+            .map_err(|_| ValidationError::UnsupportedSchema)
+    }
 }
 
 fn validate_entry_id(raw: String) -> Result<EntryId, ValidationError> {
@@ -308,7 +327,7 @@ fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Er
 }
 
 fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
-    let schema = validate_field(raw.schema, validate_schema);
+    let schema = raw.schema.validate();
     let id = validate_field(raw.id, validate_entry_id);
     let term = validate_field(raw.term, validate_term);
     let pronunciation = validate_field(raw.pronunciation, validate_pronunciation);

@@ -1,8 +1,11 @@
 use crate::Located;
 
 #[derive(Debug)]
+pub(crate) struct UnvalidatedSchema(pub(crate) String);
+
+#[derive(Debug)]
 pub(crate) struct UnvalidatedEntry {
-    pub schema: Located<String>,
+    pub schema: Located<UnvalidatedSchema>,
     pub id: Located<String>,
     pub term: Located<String>,
     pub pronunciation: Located<String>,
