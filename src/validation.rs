@@ -81,6 +81,8 @@ pub enum ValidationError {
     UnsupportedSchema,
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
+    #[error("Sense must have at least one example")]
+    EmptyExamples,
     #[error("Part of speech must be one of [{}]", Pos::VARIANTS.join(", "))]
     InvalidPos,
 
@@ -268,7 +270,9 @@ fn validate_example(raw: String) -> Result<HighlightedText, ValidationError> {
 fn validate_examples(
     raw: Located<Vec<Located<String>>>,
 ) -> Result<Vec<Located<HighlightedText>>, Errors> {
-    // TODO: add empty examples error
+    if raw.as_inner().is_empty() {
+        return Err(Errors::one(raw.with_value(ValidationError::EmptyExamples)));
+    }
 
     collect_all(
         raw.into_inner()

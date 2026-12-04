@@ -26,7 +26,7 @@ senses:
     # Omit when unnecessary; if provided, must be non-empty and trimmed
     cue: "<cue>"
 
-    # Example sentences in English
+    # One or more example sentences in English
     # {{...}} marks the word or its inflected form
     examples:
       - "Example with {{highlighted word}}."
