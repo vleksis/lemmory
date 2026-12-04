@@ -1,10 +1,10 @@
 use std::collections::HashSet;
 use std::fmt;
-use std::ops::Deref;
+use std::iter;
 
 use miette::Diagnostic;
-use miette::NamedSource;
-use miette::SourceSpan;
+use miette::LabeledSpan;
+use miette::SourceCode;
 use strum::VariantNames;
 use thiserror::Error;
 use uuid::Uuid;
@@ -19,6 +19,7 @@ use crate::SenseId;
 use crate::Vocabulary;
 use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
+use crate::located::Location;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
@@ -99,21 +100,36 @@ pub enum ValidationError {
 
 #[derive(Debug, Error, Diagnostic)]
 #[error("{error}")]
-#[diagnostic(forward(main))]
+#[diagnostic(forward(primary))]
 pub struct ValidationDiagnostic {
     error: ValidationError,
-    main: SourceLocation,
+    primary: DiagnosticLocation,
     #[related]
-    others: Vec<SourceLocation>,
+    related: Vec<DiagnosticLocation>,
 }
 
-#[derive(Debug, Error, Diagnostic)]
-#[error("Also occurs in {}", input.name())]
-struct SourceLocation {
-    #[source_code]
-    input: NamedSource<String>,
-    #[label]
-    span: Option<SourceSpan>,
+impl ValidationDiagnostic {
+    fn one(error: Located<ValidationError>) -> Self {
+        Self {
+            error: error.value,
+            primary: DiagnosticLocation(error.location),
+            related: Vec::new(),
+        }
+    }
+}
+
+#[derive(Debug, Error)]
+#[error("Also occurs here")]
+struct DiagnosticLocation(Location);
+
+impl Diagnostic for DiagnosticLocation {
+    fn source_code(&self) -> Option<&dyn SourceCode> {
+        Some(self.0.source.as_ref())
+    }
+
+    fn labels(&self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + '_>> {
+        Some(Box::new(iter::once(LabeledSpan::underline(self.0.span))))
+    }
 }
 
 #[derive(Debug)]
@@ -346,32 +362,16 @@ impl UnvalidatedVocabulary {
         for entry in self.entries {
             match entry.validate() {
                 Ok(entry) => entries.push(entry),
-                Err(errs) => errors.extend(errs),
+                Err(errs) => errors.extend(errs.into_iter().map(ValidationDiagnostic::one)),
             }
         }
 
         if errors.is_empty() {
             Ok(Vocabulary::from_entries(entries))
         } else {
-            Err(convert_errs(errors))
+            Err(errors)
         }
     }
-}
-
-// temporary function
-// TODO: remove it
-fn convert_errs(errors: Vec<Located<ValidationError>>) -> Vec<ValidationDiagnostic> {
-    errors
-        .into_iter()
-        .map(|error| ValidationDiagnostic {
-            error: error.value,
-            main: SourceLocation {
-                input: error.location.source.deref().clone(),
-                span: Some(error.location.span),
-            },
-            others: vec![],
-        })
-        .collect()
 }
 
 #[cfg(test)]
