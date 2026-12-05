@@ -21,7 +21,6 @@ use crate::highlighted_text::HighlightedText;
 use crate::highlighted_text::HighlightedTextError;
 use crate::located::Location;
 use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSchema;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
 use crate::vocabulary::Entry;
@@ -310,6 +309,9 @@ impl UnvalidadtedField for UnvalidatedExample {
     }
 }
 
+#[derive(Debug)]
+struct UnvalidatedSchema(String);
+
 impl UnvalidadtedField for UnvalidatedSchema {
     type Validated = Schema;
 
@@ -379,7 +381,7 @@ fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Er
 }
 
 fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
-    let schema = raw.schema.validate();
+    let schema = raw.schema.map(UnvalidatedSchema).validate();
     let id = raw.id.map(UnvalidatedEntryId).validate();
     let term = raw.term.map(UnvalidatedTerm).validate();
     let pronunciation = raw.pronunciation.map(UnvalidatedPronunciation).validate();

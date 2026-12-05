@@ -5,7 +5,6 @@
 
 use crate::Located;
 use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSchema;
 use crate::unvalidated::UnvalidatedSense;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
@@ -22,7 +21,7 @@ pub struct UnvalidatedEntryValues<'a> {
 impl<'a> UnvalidatedEntryValues<'a> {
     pub fn build_no_span(self) -> UnvalidatedEntry {
         UnvalidatedEntry {
-            schema: Located::no_span(UnvalidatedSchema(self.schema.to_owned())),
+            schema: Located::no_span(self.schema),
             id: Located::no_span(self.id),
             term: Located::no_span(self.term),
             pronunciation: Located::no_span(self.pronunciation),
@@ -85,7 +84,7 @@ impl<'a> UnvalidatedSenseValues<'a> {
 impl UnvalidatedEntry {
     pub fn values<'a>(&'a self) -> UnvalidatedEntryValues<'a> {
         UnvalidatedEntryValues {
-            schema: self.schema.as_inner().0.as_str(),
+            schema: self.schema.as_inner(),
             id: self.id.as_inner(),
             term: self.term.as_inner(),
             pronunciation: self.pronunciation.as_inner(),
@@ -103,7 +102,7 @@ impl UnvalidatedEntry {
     }
 
     pub fn with_schema(mut self, schema: impl Into<String>) -> Self {
-        self.schema.value = UnvalidatedSchema(schema.into());
+        self.schema.value = schema.into();
         self
     }
 

@@ -11,7 +11,6 @@ use crate::Located;
 use crate::located::Location;
 use crate::located::Source;
 use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSchema;
 use crate::unvalidated::UnvalidatedSense;
 
 pub fn parse_yaml(input: NamedSource<String>) -> Result<UnvalidatedEntry, ParseError> {
@@ -83,10 +82,7 @@ impl IntoLocated for YamlEntry {
 
     fn into_located(self, source: Arc<Source>) -> Self::Output {
         UnvalidatedEntry {
-            schema: self
-                .schema
-                .into_located(source.clone())
-                .map(UnvalidatedSchema),
+            schema: self.schema.into_located(source.clone()),
             id: self.id.into_located(source.clone()),
             term: self.term.into_located(source.clone()),
             pronunciation: self.pronunciation.into_located(source.clone()),
