@@ -202,18 +202,6 @@ fn check_text(field: TextField, value: &str) -> Result<(), ValidationError> {
     Ok(())
 }
 
-fn validate_field<T>(
-    raw: Located<String>,
-    rule: impl FnOnce(String) -> Result<T, ValidationError>,
-) -> Result<Located<T>, Errors> {
-    raw.try_map(rule).map_err(Errors::one)
-}
-
-fn validate_term(raw: String) -> Result<String, ValidationError> {
-    check_text(TextField::Term, &raw)?;
-    Ok(raw)
-}
-
 pub(crate) trait UnvalidadtedField {
     type Validated;
 
@@ -226,6 +214,102 @@ impl<T: UnvalidadtedField> Located<T> {
     }
 }
 
+#[derive(Debug)]
+struct UnvalidatedEntryId(String);
+
+impl UnvalidadtedField for UnvalidatedEntryId {
+    type Validated = EntryId;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::EntryId, &self.0)?;
+        validate_uuid(self.0)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedSenseId(String);
+
+impl UnvalidadtedField for UnvalidatedSenseId {
+    type Validated = SenseId;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::SenseId, &self.0)?;
+        validate_uuid(self.0)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedPos(String);
+
+impl UnvalidadtedField for UnvalidatedPos {
+    type Validated = Pos;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Pos, &self.0)?;
+        self.0.parse().map_err(|_| ValidationError::InvalidPos)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedTerm(String);
+
+impl UnvalidadtedField for UnvalidatedTerm {
+    type Validated = String;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Term, &self.0)?;
+        Ok(self.0)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedPronunciation(String);
+
+impl UnvalidadtedField for UnvalidatedPronunciation {
+    type Validated = String;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Pronunciation, &self.0)?;
+        Ok(self.0)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedDefinition(String);
+
+impl UnvalidadtedField for UnvalidatedDefinition {
+    type Validated = String;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Definition, &self.0)?;
+        Ok(self.0)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedCue(String);
+
+impl UnvalidadtedField for UnvalidatedCue {
+    type Validated = String;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Cue, &self.0)?;
+        Ok(self.0)
+    }
+}
+
+#[derive(Debug)]
+struct UnvalidatedExample(String);
+
+impl UnvalidadtedField for UnvalidatedExample {
+    type Validated = HighlightedText;
+
+    fn validate(self) -> Result<Self::Validated, ValidationError> {
+        check_text(TextField::Example, &self.0)?;
+        HighlightedText::parse(&self.0).map_err(Into::into)
+    }
+}
+
 impl UnvalidadtedField for UnvalidatedSchema {
     type Validated = Schema;
 
@@ -235,16 +319,6 @@ impl UnvalidadtedField for UnvalidatedSchema {
             .parse()
             .map_err(|_| ValidationError::UnsupportedSchema)
     }
-}
-
-fn validate_entry_id(raw: String) -> Result<EntryId, ValidationError> {
-    check_text(TextField::EntryId, &raw)?;
-    validate_uuid(raw)
-}
-
-fn validate_sense_id(raw: String) -> Result<SenseId, ValidationError> {
-    check_text(TextField::SenseId, &raw)?;
-    validate_uuid(raw)
 }
 
 fn validate_uuid<T: From<Uuid>>(raw: String) -> Result<T, ValidationError> {
@@ -261,31 +335,6 @@ fn validate_uuid<T: From<Uuid>>(raw: String) -> Result<T, ValidationError> {
     Ok(id.into())
 }
 
-fn validate_pos(raw: String) -> Result<Pos, ValidationError> {
-    check_text(TextField::Pos, &raw)?;
-    raw.parse().map_err(|_| ValidationError::InvalidPos)
-}
-
-fn validate_pronunciation(raw: String) -> Result<String, ValidationError> {
-    check_text(TextField::Pronunciation, &raw)?;
-    Ok(raw)
-}
-
-fn validate_definition(raw: String) -> Result<String, ValidationError> {
-    check_text(TextField::Definition, &raw)?;
-    Ok(raw)
-}
-
-fn validate_cue(raw: String) -> Result<String, ValidationError> {
-    check_text(TextField::Cue, &raw)?;
-    Ok(raw)
-}
-
-fn validate_example(raw: String) -> Result<HighlightedText, ValidationError> {
-    check_text(TextField::Example, &raw)?;
-    HighlightedText::parse(&raw).map_err(Into::into)
-}
-
 fn validate_examples(
     raw: Located<Vec<Located<String>>>,
 ) -> Result<Vec<Located<HighlightedText>>, Errors> {
@@ -296,15 +345,18 @@ fn validate_examples(
     collect_all(
         raw.into_inner()
             .into_iter()
-            .map(|e| validate_field(e, validate_example)),
+            .map(|e| e.map(UnvalidatedExample).validate()),
     )
 }
 
 fn validate_sense(raw: UnvalidatedSense) -> Result<Sense, Errors> {
-    let id = validate_field(raw.id, validate_sense_id);
-    let pos = validate_field(raw.pos, validate_pos);
-    let definition = validate_field(raw.definition, validate_definition);
-    let cue = raw.cue.map(|c| validate_field(c, validate_cue)).transpose();
+    let id = raw.id.map(UnvalidatedSenseId).validate();
+    let pos = raw.pos.map(UnvalidatedPos).validate();
+    let definition = raw.definition.map(UnvalidatedDefinition).validate();
+    let cue = raw
+        .cue
+        .map(|l| l.map(UnvalidatedCue).validate())
+        .transpose();
     let examples = validate_examples(raw.examples);
 
     let (id, pos, definition, cue, examples) = collect!(id, pos, definition, cue, examples)?;
@@ -328,9 +380,9 @@ fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Er
 
 fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
     let schema = raw.schema.validate();
-    let id = validate_field(raw.id, validate_entry_id);
-    let term = validate_field(raw.term, validate_term);
-    let pronunciation = validate_field(raw.pronunciation, validate_pronunciation);
+    let id = raw.id.map(UnvalidatedEntryId).validate();
+    let term = raw.term.map(UnvalidatedTerm).validate();
+    let pronunciation = raw.pronunciation.map(UnvalidatedPronunciation).validate();
     let senses = validate_senses(raw.senses);
 
     let (schema, id, term, pronunciation, senses) =
