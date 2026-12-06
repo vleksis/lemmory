@@ -15,7 +15,6 @@ pub struct Cli {
 pub enum Command {
     /// Validate vocabulary files and report errors
     Validate(InputArgs),
-    Html(InputArgs),
     Export(InputArgs),
     Serve(InputArgs),
 }
@@ -33,10 +32,7 @@ pub struct InputArgs {
 impl Command {
     pub fn input(&self) -> &InputArgs {
         match self {
-            Self::Validate(input)
-            | Self::Html(input)
-            | Self::Export(input)
-            | Self::Serve(input) => input,
+            Self::Validate(input) | Self::Export(input) | Self::Serve(input) => input,
         }
     }
 }

@@ -6,7 +6,6 @@ use lemmory::ErrCollection;
 use lemmory::export_tsv;
 use lemmory::load_unvalidated;
 use lemmory::read_source;
-use lemmory::render_html;
 use lemmory::web::app;
 use miette::Context;
 use miette::IntoDiagnostic;
@@ -42,9 +41,6 @@ pub fn run() -> Result<()> {
 
     let output = match cli.command {
         Command::Validate(_) => return Ok(()),
-        Command::Html(_) => render_html(&vocabulary)
-            .into_diagnostic()
-            .context("Failed to render vocabulary as HTML")?,
         Command::Export(_) => export_tsv(&vocabulary)
             .into_diagnostic()
             .context("Failed to export vocabulary as TSV")?,

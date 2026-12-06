@@ -283,15 +283,3 @@ pub(crate) fn render_vocabulary_index_html(
     env.get_template(VOCABULARY_INDEX_TEMPLATE)?
         .render(context!(entries => Serde(entries)))
 }
-
-pub fn render_html(vocabulary: &Vocabulary) -> Result<String, minijinja::Error> {
-    let mut env = Environment::new();
-
-    env.add_template(
-        "vocabulary.html",
-        include_str!("../templates/vocabulary.html"),
-    )?;
-
-    env.get_template("vocabulary.html")?
-        .render(context!(entries => Serde(vocabulary.entries())))
-}

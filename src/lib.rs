@@ -22,7 +22,6 @@ pub use input::ParseError;
 pub use loading::load_unvalidated;
 pub use loading::read_source;
 pub(crate) use located::Located;
-pub use preview::render_html;
 pub use unvalidated::UnvalidatedVocabulary;
 pub use validation::TextField;
 pub use validation::TextViolation;
