@@ -1,17 +1,23 @@
+use std::net::Ipv4Addr;
+
 use lemmory::web::app;
+use miette::Context;
 use miette::IntoDiagnostic;
 use miette::Result;
+use tokio::net::TcpListener;
 use tokio::runtime::Runtime;
 
 use super::input;
 use super::load_vocabulary;
-use super::write_stdout;
 
 #[derive(Debug, clap::Args)]
 #[group(skip)]
 pub struct Args {
     #[command(flatten)]
     input: input::Args,
+
+    #[arg(short, long, default_value_t = 3000)]
+    port: u16,
 }
 
 pub fn run(args: Args) -> Result<()> {
@@ -20,16 +26,18 @@ pub fn run(args: Args) -> Result<()> {
     let rt = Runtime::new().into_diagnostic()?;
     rt.block_on(async {
         let app = app(vocabulary);
-        let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, args.port))
             .await
-            .into_diagnostic()?;
+            .into_diagnostic()
+            .context("Failed to bind TCP listener")?;
 
-        write_stdout("http://127.0.0.1:3000/")?;
+        let addr = listener.local_addr().into_diagnostic()?;
+        println!("Listening on http://{addr}");
 
-        axum::serve(listener, app).await.into_diagnostic()?;
-        Ok::<(), miette::Error>(())
+        axum::serve(listener, app)
+            .await
+            .into_diagnostic()
+            .context("Failed to serve application")
     })
-    .unwrap();
-
-    Ok(())
 }
