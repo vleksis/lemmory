@@ -1,6 +1,3 @@
-use std::io;
-use std::path::PathBuf;
-
 use miette::Diagnostic;
 use thiserror::Error;
 
@@ -16,13 +13,6 @@ pub struct ErrorReport {
 
 #[derive(Debug, Error, Diagnostic)]
 pub enum Error {
-    #[error("Failed to read {}", path.display())]
-    Io {
-        #[source]
-        source: io::Error,
-        path: PathBuf,
-    },
-
     #[error(transparent)]
     #[diagnostic(transparent)]
     Parse(#[from] ParseError),

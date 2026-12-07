@@ -19,6 +19,7 @@ pub use example::ExamplePart;
 pub use example::ExampleText;
 pub use export::export_tsv;
 pub use input::ParseError;
+pub use loading::ReadError;
 pub use loading::load_unvalidated;
 pub use loading::read_source;
 pub(crate) use located::Located;
