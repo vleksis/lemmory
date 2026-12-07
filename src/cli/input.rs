@@ -3,7 +3,7 @@ use std::path::PathBuf;
 
 use lemmory::ErrorReport;
 use lemmory::Vocabulary;
-use lemmory::load_unvalidated;
+use lemmory::parse;
 use lemmory::read_source;
 use miette::Context;
 use miette::IntoDiagnostic;
@@ -28,7 +28,7 @@ pub fn load_vocabulary(input: &Args) -> Result<Vocabulary> {
         .into_iter()
         .map(read_source)
         .collect::<Result<Vec<_>, _>>()?;
-    let unvalidated = load_unvalidated(sources).map_err(ErrorReport::from)?;
+    let unvalidated = parse(sources).map_err(ErrorReport::from)?;
     Ok(unvalidated.validate().map_err(ErrorReport::from)?)
 }
 
