@@ -9,13 +9,13 @@ use crate::validation::ValidationDiagnostic;
 
 #[derive(Debug, Error, Diagnostic)]
 #[error("Found {} errors", .errors.len())]
-pub struct ErrCollection {
+pub struct ErrorReport {
     #[related]
-    errors: Vec<MyError>,
+    errors: Vec<Error>,
 }
 
 #[derive(Debug, Error, Diagnostic)]
-pub enum MyError {
+pub enum Error {
     #[error("Failed to read {}", path.display())]
     Io {
         #[source]
@@ -32,13 +32,13 @@ pub enum MyError {
     Validation(#[from] ValidationDiagnostic),
 }
 
-impl<E> From<Vec<E>> for ErrCollection
+impl<E> From<Vec<E>> for ErrorReport
 where
-    MyError: From<E>,
+    Error: From<E>,
 {
     fn from(errors: Vec<E>) -> Self {
         Self {
-            errors: errors.into_iter().map(MyError::from).collect(),
+            errors: errors.into_iter().map(Error::from).collect(),
         }
     }
 }

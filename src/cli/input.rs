@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::path::PathBuf;
 
-use lemmory::ErrCollection;
+use lemmory::ErrorReport;
 use lemmory::Vocabulary;
 use lemmory::load_unvalidated;
 use lemmory::read_source;
@@ -28,8 +28,8 @@ pub fn load_vocabulary(input: &Args) -> Result<Vocabulary> {
         .into_iter()
         .map(read_source)
         .collect::<Result<Vec<_>, _>>()?;
-    let unvalidated = load_unvalidated(sources).map_err(ErrCollection::from)?;
-    Ok(unvalidated.validate().map_err(ErrCollection::from)?)
+    let unvalidated = load_unvalidated(sources).map_err(ErrorReport::from)?;
+    Ok(unvalidated.validate().map_err(ErrorReport::from)?)
 }
 
 fn collect_files(input: &Args) -> Result<Vec<PathBuf>> {

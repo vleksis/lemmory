@@ -12,13 +12,13 @@ use uuid::Variant;
 use uuid::Version;
 
 use crate::EntryId;
+use crate::ExampleError;
 use crate::Located;
 use crate::Pos;
 use crate::Schema;
 use crate::SenseId;
 use crate::Vocabulary;
-use crate::highlighted_text::HighlightedText;
-use crate::highlighted_text::HighlightedTextError;
+use crate::example::ExampleText;
 use crate::located::Location;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
@@ -87,10 +87,10 @@ pub enum ValidationError {
     InvalidPos,
 
     #[error(transparent)]
-    InvalidExample(#[from] HighlightedTextError),
+    InvalidExample(#[from] ExampleError),
 
     #[error("Not valid UUIDv4")]
-    NotValidUuid,
+    InvalidUuidV4,
     #[error("Use the lowercase, hyphenated UUID {expected}")]
     NonCanonicalUuid { expected: Uuid },
 
@@ -201,13 +201,13 @@ fn check_text(field: TextField, value: &str) -> Result<(), ValidationError> {
     Ok(())
 }
 
-pub(crate) trait UnvalidadtedField {
+pub(crate) trait UnvalidatedField {
     type Validated;
 
     fn validate(self) -> Result<Self::Validated, ValidationError>;
 }
 
-impl<T: UnvalidadtedField> Located<T> {
+impl<T: UnvalidatedField> Located<T> {
     fn validate(self) -> Result<Located<T::Validated>, Errors> {
         self.try_map(T::validate).map_err(Errors::one)
     }
@@ -216,7 +216,7 @@ impl<T: UnvalidadtedField> Located<T> {
 #[derive(Debug)]
 struct UnvalidatedEntryId(String);
 
-impl UnvalidadtedField for UnvalidatedEntryId {
+impl UnvalidatedField for UnvalidatedEntryId {
     type Validated = EntryId;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -228,7 +228,7 @@ impl UnvalidadtedField for UnvalidatedEntryId {
 #[derive(Debug)]
 struct UnvalidatedSenseId(String);
 
-impl UnvalidadtedField for UnvalidatedSenseId {
+impl UnvalidatedField for UnvalidatedSenseId {
     type Validated = SenseId;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -240,7 +240,7 @@ impl UnvalidadtedField for UnvalidatedSenseId {
 #[derive(Debug)]
 struct UnvalidatedPos(String);
 
-impl UnvalidadtedField for UnvalidatedPos {
+impl UnvalidatedField for UnvalidatedPos {
     type Validated = Pos;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -252,7 +252,7 @@ impl UnvalidadtedField for UnvalidatedPos {
 #[derive(Debug)]
 struct UnvalidatedTerm(String);
 
-impl UnvalidadtedField for UnvalidatedTerm {
+impl UnvalidatedField for UnvalidatedTerm {
     type Validated = String;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -264,7 +264,7 @@ impl UnvalidadtedField for UnvalidatedTerm {
 #[derive(Debug)]
 struct UnvalidatedPronunciation(String);
 
-impl UnvalidadtedField for UnvalidatedPronunciation {
+impl UnvalidatedField for UnvalidatedPronunciation {
     type Validated = String;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -276,7 +276,7 @@ impl UnvalidadtedField for UnvalidatedPronunciation {
 #[derive(Debug)]
 struct UnvalidatedDefinition(String);
 
-impl UnvalidadtedField for UnvalidatedDefinition {
+impl UnvalidatedField for UnvalidatedDefinition {
     type Validated = String;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -288,7 +288,7 @@ impl UnvalidadtedField for UnvalidatedDefinition {
 #[derive(Debug)]
 struct UnvalidatedCue(String);
 
-impl UnvalidadtedField for UnvalidatedCue {
+impl UnvalidatedField for UnvalidatedCue {
     type Validated = String;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -300,19 +300,19 @@ impl UnvalidadtedField for UnvalidatedCue {
 #[derive(Debug)]
 struct UnvalidatedExample(String);
 
-impl UnvalidadtedField for UnvalidatedExample {
-    type Validated = HighlightedText;
+impl UnvalidatedField for UnvalidatedExample {
+    type Validated = ExampleText;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
         check_text(TextField::Example, &self.0)?;
-        HighlightedText::parse(&self.0).map_err(Into::into)
+        ExampleText::parse(&self.0).map_err(Into::into)
     }
 }
 
 #[derive(Debug)]
 struct UnvalidatedSchema(String);
 
-impl UnvalidadtedField for UnvalidatedSchema {
+impl UnvalidatedField for UnvalidatedSchema {
     type Validated = Schema;
 
     fn validate(self) -> Result<Self::Validated, ValidationError> {
@@ -324,10 +324,10 @@ impl UnvalidadtedField for UnvalidatedSchema {
 }
 
 fn validate_uuid<T: From<Uuid>>(raw: String) -> Result<T, ValidationError> {
-    let id = Uuid::try_parse(&raw).map_err(|_| ValidationError::NotValidUuid)?;
+    let id = Uuid::try_parse(&raw).map_err(|_| ValidationError::InvalidUuidV4)?;
 
     if id.get_version() != Some(Version::Random) || id.get_variant() != Variant::RFC4122 {
-        return Err(ValidationError::NotValidUuid);
+        return Err(ValidationError::InvalidUuidV4);
     }
 
     if raw != id.to_string() {
@@ -339,7 +339,7 @@ fn validate_uuid<T: From<Uuid>>(raw: String) -> Result<T, ValidationError> {
 
 fn validate_examples(
     raw: Located<Vec<Located<String>>>,
-) -> Result<Vec<Located<HighlightedText>>, Errors> {
+) -> Result<Vec<Located<ExampleText>>, Errors> {
     if raw.as_inner().is_empty() {
         return Err(Errors::one(raw.with_value(ValidationError::EmptyExamples)));
     }
@@ -514,7 +514,7 @@ mod tests {
             .validate()
             .expect_err("Non UUID entry id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -524,7 +524,7 @@ mod tests {
             .validate()
             .expect_err("Wrong version UUID entry id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -549,7 +549,7 @@ mod tests {
             .validate()
             .expect_err("Wrong variant UUID entry id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -559,7 +559,7 @@ mod tests {
             .validate()
             .expect_err("Nil UUID entry id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -569,7 +569,7 @@ mod tests {
             .validate()
             .expect_err("Non UUID sense id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -581,7 +581,7 @@ mod tests {
             .validate()
             .expect_err("Wrong version UUID sense id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -610,7 +610,7 @@ mod tests {
             .validate()
             .expect_err("Wrong variant UUID sense id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]
@@ -622,7 +622,7 @@ mod tests {
             .validate()
             .expect_err("Nil UUID sense id must be rejected");
 
-        assert_error(errors, ValidationError::NotValidUuid);
+        assert_error(errors, ValidationError::InvalidUuidV4);
     }
 
     #[test]

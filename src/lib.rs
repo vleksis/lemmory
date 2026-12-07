@@ -1,8 +1,8 @@
 #![allow(clippy::result_large_err)] // TODO: Reduce error size
 
-mod diagnostic;
+mod error;
+mod example;
 mod export;
-mod highlighted_text;
 mod input;
 mod loading;
 mod located;
@@ -12,12 +12,12 @@ mod validation;
 mod vocabulary;
 pub mod web;
 
-pub use diagnostic::ErrCollection;
-pub use diagnostic::MyError;
+pub use error::Error;
+pub use error::ErrorReport;
+pub use example::ExampleError;
+pub use example::ExamplePart;
+pub use example::ExampleText;
 pub use export::export_tsv;
-pub use highlighted_text::HighlightedText;
-pub use highlighted_text::HighlightedTextError;
-pub use highlighted_text::TextPart;
 pub use input::ParseError;
 pub use loading::load_unvalidated;
 pub use loading::read_source;

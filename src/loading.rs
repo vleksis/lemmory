@@ -4,17 +4,17 @@ use std::path::Path;
 use miette::NamedSource;
 
 use crate::ParseError;
-use crate::diagnostic::MyError;
+use crate::error::Error;
 use crate::input::parse_yaml;
 use crate::unvalidated::UnvalidatedVocabulary;
 
-pub fn read_source(path: impl AsRef<Path>) -> Result<NamedSource<String>, MyError> {
+pub fn read_source(path: impl AsRef<Path>) -> Result<NamedSource<String>, Error> {
     let path = path.as_ref();
 
     let source = match fs::read_to_string(path) {
         Ok(source) => source,
         Err(e) => {
-            return Err(MyError::Io {
+            return Err(Error::Io {
                 path: path.to_owned(),
                 source: e,
             });

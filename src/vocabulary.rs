@@ -4,7 +4,7 @@ use serde::Deserialize;
 use serde::Serialize;
 use uuid::Uuid;
 
-use crate::highlighted_text::HighlightedText;
+use crate::example::ExampleText;
 
 #[derive(Debug, Clone)]
 pub struct Vocabulary {
@@ -143,7 +143,7 @@ pub struct Sense {
     pos: Pos,
     definition: String,
     cue: Option<String>,
-    examples: Vec<HighlightedText>,
+    examples: Vec<ExampleText>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -162,7 +162,7 @@ impl Sense {
         pos: Pos,
         definition: String,
         cue: Option<String>,
-        examples: Vec<HighlightedText>,
+        examples: Vec<ExampleText>,
     ) -> Self {
         Self {
             id,
@@ -188,7 +188,7 @@ pub struct SenseView<'a> {
     pub pos: Pos,
     pub definition: &'a str,
     pub cue: Option<&'a str>,
-    pub examples: &'a [HighlightedText],
+    pub examples: &'a [ExampleText],
 }
 
 #[derive(

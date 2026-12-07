@@ -6,7 +6,7 @@ use serde::Deserialize;
 use serde::Serialize;
 
 use crate::Entry;
-use crate::highlighted_text::TextPart;
+use crate::example::ExamplePart;
 use crate::vocabulary::EntryId;
 use crate::vocabulary::Pos;
 use crate::vocabulary::SenseId;
@@ -80,17 +80,17 @@ pub enum RenderedText<'a> {
 }
 
 impl<'a> RenderedText<'a> {
-    fn strong(part: &'a TextPart) -> Self {
+    fn strong(part: &'a ExamplePart) -> Self {
         match part {
-            TextPart::Text(text) => Self::Regular(text),
-            TextPart::Highlight(text) => Self::Strong(text),
+            ExamplePart::Text(text) => Self::Regular(text),
+            ExamplePart::Highlight(text) => Self::Strong(text),
         }
     }
 
-    fn gap(part: &'a TextPart) -> Self {
+    fn gap(part: &'a ExamplePart) -> Self {
         match part {
-            TextPart::Text(text) => Self::Regular(text),
-            TextPart::Highlight(_) => Self::Gap,
+            ExamplePart::Text(text) => Self::Regular(text),
+            ExamplePart::Highlight(_) => Self::Gap,
         }
     }
 }

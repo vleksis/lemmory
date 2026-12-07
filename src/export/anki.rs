@@ -1,7 +1,7 @@
 use std::io;
 
-use crate::highlighted_text::HighlightedText;
-use crate::highlighted_text::TextPart;
+use crate::example::ExamplePart;
+use crate::example::ExampleText;
 use crate::vocabulary::Entry;
 use crate::vocabulary::Vocabulary;
 
@@ -12,15 +12,15 @@ fn render_text(text: &str) -> String {
         .replace('\n', "<br>")
 }
 
-fn render_example(example: &HighlightedText) -> String {
+fn render_example(example: &ExampleText) -> String {
     let mut html = String::from("<div class=\"example\">");
 
     for part in example.parts() {
         match part {
-            TextPart::Text(text) => {
+            ExamplePart::Text(text) => {
                 html.push_str(&render_text(text));
             }
-            TextPart::Highlight(text) => {
+            ExamplePart::Highlight(text) => {
                 html.push_str("<b>");
                 html.push_str(&render_text(text));
                 html.push_str("</b>");

@@ -2,18 +2,18 @@ use serde::Serialize;
 use thiserror::Error;
 
 #[derive(Debug, PartialEq, Eq, Clone)]
-pub struct HighlightedText {
-    parts: Vec<TextPart>,
+pub struct ExampleText {
+    parts: Vec<ExamplePart>,
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]
-pub enum TextPart {
+pub enum ExamplePart {
     Text(String),
     Highlight(String),
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
-pub enum HighlightedTextError {
+pub enum ExampleError {
     #[error("Text must contain at least one highlighted fragment")]
     MissingHighlight,
     #[error("Highlighted fragment cannot be empty")]
@@ -26,8 +26,8 @@ pub enum HighlightedTextError {
     UnexpectedClose,
 }
 
-impl HighlightedText {
-    pub fn parse(input: &str) -> Result<Self, HighlightedTextError> {
+impl ExampleText {
+    pub fn parse(input: &str) -> Result<Self, ExampleError> {
         let mut parts = Vec::new();
         let mut text_start = 0;
         let mut opening = None;
@@ -39,11 +39,11 @@ impl HighlightedText {
             match &bytes[i..i + 2] {
                 b"{{" => {
                     if opening.is_some() {
-                        return Err(HighlightedTextError::NestedHighlight);
+                        return Err(ExampleError::NestedHighlight);
                     }
 
                     if text_start < i {
-                        parts.push(TextPart::Text(input[text_start..i].into()));
+                        parts.push(ExamplePart::Text(input[text_start..i].into()));
                     }
 
                     opening = Some(i);
@@ -51,17 +51,15 @@ impl HighlightedText {
                 }
 
                 b"}}" => {
-                    let start = opening
-                        .take()
-                        .ok_or(HighlightedTextError::UnexpectedClose)?;
+                    let start = opening.take().ok_or(ExampleError::UnexpectedClose)?;
 
                     let content = &input[start + 2..i];
 
                     if content.trim().is_empty() {
-                        return Err(HighlightedTextError::EmptyHighlight);
+                        return Err(ExampleError::EmptyHighlight);
                     }
 
-                    parts.push(TextPart::Highlight(content.into()));
+                    parts.push(ExamplePart::Highlight(content.into()));
 
                     i += 2;
                     text_start = i;
@@ -72,24 +70,24 @@ impl HighlightedText {
         }
 
         if opening.is_some() {
-            return Err(HighlightedTextError::UnclosedHighlight);
+            return Err(ExampleError::UnclosedHighlight);
         }
 
         if text_start < input.len() {
-            parts.push(TextPart::Text(input[text_start..].into()));
+            parts.push(ExamplePart::Text(input[text_start..].into()));
         }
 
         if !parts
             .iter()
-            .any(|part| matches!(part, TextPart::Highlight(_)))
+            .any(|part| matches!(part, ExamplePart::Highlight(_)))
         {
-            return Err(HighlightedTextError::MissingHighlight);
+            return Err(ExampleError::MissingHighlight);
         }
 
         Ok(Self { parts })
     }
 
-    pub fn parts(&self) -> &[TextPart] {
+    pub fn parts(&self) -> &[ExamplePart] {
         &self.parts
     }
 
@@ -97,8 +95,8 @@ impl HighlightedText {
         let mut output = String::new();
         for part in &self.parts {
             match part {
-                TextPart::Text(text) => output.push_str(text),
-                TextPart::Highlight(text) => {
+                ExamplePart::Text(text) => output.push_str(text),
+                ExamplePart::Highlight(text) => {
                     output.push_str("{{");
                     output.push_str(text);
                     output.push_str("}}");
@@ -109,7 +107,7 @@ impl HighlightedText {
     }
 }
 
-impl Serialize for HighlightedText {
+impl Serialize for ExampleText {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -124,28 +122,28 @@ mod tests {
 
     #[test]
     fn highlighted_text_rejects_empty_input() {
-        assert!(HighlightedText::parse("").is_err());
+        assert!(ExampleText::parse("").is_err());
     }
 
     #[test]
     fn highlighted_text_rejects_whitespace_only_highlight() {
         assert_eq!(
-            HighlightedText::parse("before {{ \t   }} after"),
-            Err(HighlightedTextError::EmptyHighlight),
+            ExampleText::parse("before {{ \t   }} after"),
+            Err(ExampleError::EmptyHighlight),
         );
     }
 
     #[test]
     fn highlighted_text_accepts_multiple_highlights() {
         let markup = "{{one}} two and {{three}}";
-        let text = HighlightedText::parse(markup).unwrap();
+        let text = ExampleText::parse(markup).unwrap();
 
         assert_eq!(
             text.parts(),
             [
-                TextPart::Highlight("one".into()),
-                TextPart::Text(" two and ".into()),
-                TextPart::Highlight("three".into()),
+                ExamplePart::Highlight("one".into()),
+                ExamplePart::Text(" two and ".into()),
+                ExamplePart::Highlight("three".into()),
             ],
         );
         assert_eq!(text.to_markup(), markup);
