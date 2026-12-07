@@ -36,7 +36,6 @@ pub fn app(vocabulary: Vocabulary) -> Router {
         .route("/", get(vocabulary_index))
         .route("/senses/{id}", get(sense_card))
         .route("/entries/{id}", get(entry_card))
-        .nest_service("/experimental", ServeDir::new("templates/demo"))
         .nest_service("/static", ServeDir::new("static"))
         .with_state(state)
 }
