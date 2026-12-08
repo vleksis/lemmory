@@ -27,30 +27,15 @@ pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     )?;
 
     env.add_template(
-        EntryCard::TEMPLATE,
-        include_str!("../../templates/entry.html"),
-    )?;
-
-    env.add_template(
         "macro/example.html",
         include_str!("../../templates/macro/example.html"),
     )?;
-    env.add_template(
-        SenseCardFull::TEMPLATE,
-        include_str!("../../templates/sense-full.html"),
-    )?;
-    env.add_template(
-        SenseCardRecognition::TEMPLATE,
-        include_str!("../../templates/sense-recognition.html"),
-    )?;
-    env.add_template(
-        SenseCardRecognitionWithExamples::TEMPLATE,
-        include_str!("../../templates/sense-recognition-with-examples.html"),
-    )?;
-    env.add_template(
-        SenseCardCloze::TEMPLATE,
-        include_str!("../../templates/sense-cloze.html"),
-    )?;
+
+    EntryCard::register(&mut env)?;
+    SenseCardFull::register(&mut env)?;
+    SenseCardRecognition::register(&mut env)?;
+    SenseCardRecognitionWithExamples::register(&mut env)?;
+    SenseCardCloze::register(&mut env)?;
 
     Ok(env)
 }
@@ -65,12 +50,17 @@ pub enum SenseCardKind {
     Cloze,
 }
 
-pub trait HtmlCard: Serialize {
+pub trait HtmlCard: Sized + Serialize {
     const TEMPLATE: &'static str;
+    const SOURCE: &'static str;
 
-    fn render_html(&self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
+    fn render_html(self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
         env.get_template(Self::TEMPLATE)?
             .render(context!(card => Serde(self)))
+    }
+
+    fn register(env: &mut Environment<'_>) -> Result<(), minijinja::Error> {
+        env.add_template(Self::TEMPLATE, Self::SOURCE)
     }
 }
 
@@ -109,6 +99,7 @@ pub struct SenseCardFull<'a> {
 
 impl HtmlCard for SenseCardFull<'_> {
     const TEMPLATE: &'static str = "sense-full.html";
+    const SOURCE: &'static str = include_str!("../../templates/sense-full.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardFull<'a> {
@@ -136,6 +127,7 @@ pub struct SenseCardRecognition<'a> {
 
 impl HtmlCard for SenseCardRecognition<'_> {
     const TEMPLATE: &'static str = "sense-recognition.html";
+    const SOURCE: &'static str = include_str!("../../templates/sense-recognition.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardRecognition<'a> {
@@ -158,6 +150,8 @@ pub struct SenseCardRecognitionWithExamples<'a> {
 
 impl HtmlCard for SenseCardRecognitionWithExamples<'_> {
     const TEMPLATE: &'static str = "sense-recognition-with-examples.html";
+    const SOURCE: &'static str =
+        include_str!("../../templates/sense-recognition-with-examples.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardRecognitionWithExamples<'a> {
@@ -186,6 +180,7 @@ pub struct SenseCardCloze<'a> {
 
 impl HtmlCard for SenseCardCloze<'_> {
     const TEMPLATE: &'static str = "sense-cloze.html";
+    const SOURCE: &'static str = include_str!("../../templates/sense-cloze.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardCloze<'a> {
@@ -251,6 +246,7 @@ impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
 
 impl HtmlCard for EntryCard<'_> {
     const TEMPLATE: &'static str = "entry.html";
+    const SOURCE: &'static str = include_str!("../../templates/entry.html");
 }
 
 impl<'a> From<&'a Entry> for EntryCard<'a> {
