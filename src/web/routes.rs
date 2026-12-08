@@ -10,13 +10,13 @@ use axum::routing::get;
 use minijinja::Environment;
 use tower_http::services::ServeDir;
 
+use super::views::EntryCard;
+use super::views::HtmlCard;
+use super::views::SenseCardKind;
+use super::views::create_env;
+use super::views::render_sense_html;
+use super::views::render_vocabulary_index_html;
 use crate::EntryId;
-use crate::preview::EntryCard;
-use crate::preview::HtmlCard;
-use crate::preview::SenseCardKind;
-use crate::preview::create_env;
-use crate::preview::render_sense_html;
-use crate::preview::render_vocabulary_index_html;
 use crate::vocabulary::SenseId;
 use crate::vocabulary::Vocabulary;
 

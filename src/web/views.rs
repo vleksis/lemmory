@@ -19,34 +19,37 @@ pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     let mut env = Environment::new();
     env.set_undefined_behavior(UndefinedBehavior::Strict);
 
-    env.add_template("base.html", include_str!("../templates/base.html"))?;
+    env.add_template("base.html", include_str!("../../templates/base.html"))?;
 
     env.add_template(
         VOCABULARY_INDEX_TEMPLATE,
-        include_str!("../templates/vocabulary-index.html"),
+        include_str!("../../templates/vocabulary-index.html"),
     )?;
 
-    env.add_template(EntryCard::TEMPLATE, include_str!("../templates/entry.html"))?;
+    env.add_template(
+        EntryCard::TEMPLATE,
+        include_str!("../../templates/entry.html"),
+    )?;
 
     env.add_template(
         "macro/example.html",
-        include_str!("../templates/macro/example.html"),
+        include_str!("../../templates/macro/example.html"),
     )?;
     env.add_template(
         SenseCardFull::TEMPLATE,
-        include_str!("../templates/sense-full.html"),
+        include_str!("../../templates/sense-full.html"),
     )?;
     env.add_template(
         SenseCardRecognition::TEMPLATE,
-        include_str!("../templates/sense-recognition.html"),
+        include_str!("../../templates/sense-recognition.html"),
     )?;
     env.add_template(
         SenseCardRecognitionWithExamples::TEMPLATE,
-        include_str!("../templates/sense-recognition-with-examples.html"),
+        include_str!("../../templates/sense-recognition-with-examples.html"),
     )?;
     env.add_template(
         SenseCardCloze::TEMPLATE,
-        include_str!("../templates/sense-cloze.html"),
+        include_str!("../../templates/sense-cloze.html"),
     )?;
 
     Ok(env)
