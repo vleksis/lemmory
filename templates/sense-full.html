@@ -3,17 +3,17 @@
 
 {% block content %}
 <article class="card-sense">
-    <h1 class="term">{{ card.term }}</h1>
+    <h1 class="term">{{ term }}</h1>
 
     <div class="metadata">
-        <span class="pronunciation">{{ card.pronunciation }}</span>
-        <span class="pos">{{ card.pos }}</span>
+        <span class="pronunciation">{{ pronunciation }}</span>
+        <span class="pos">{{ pos }}</span>
     </div>
 
-    <p class="definition">{{ card.definition }}</p>
+    <p class="definition">{{ definition }}</p>
 
     <ul class="examples">
-        {% for example in card.examples %}
+        {% for example in examples %}
         <li>{{ render_example(example) }}</li>
         {% endfor %}
     </ul>

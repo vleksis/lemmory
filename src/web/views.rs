@@ -1,6 +1,5 @@
 use minijinja::Environment;
 use minijinja::UndefinedBehavior;
-use minijinja::context;
 use minijinja::value::Serde;
 use serde::Deserialize;
 use serde::Serialize;
@@ -13,8 +12,6 @@ use crate::vocabulary::SenseId;
 use crate::vocabulary::SenseView;
 use crate::vocabulary::Vocabulary;
 
-const VOCABULARY_INDEX_TEMPLATE: &str = "vocabulary-index.html";
-
 pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     let mut env = Environment::new();
     env.set_undefined_behavior(UndefinedBehavior::Strict);
@@ -22,15 +19,11 @@ pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     env.add_template("base.html", include_str!("../../templates/base.html"))?;
 
     env.add_template(
-        VOCABULARY_INDEX_TEMPLATE,
-        include_str!("../../templates/vocabulary-index.html"),
-    )?;
-
-    env.add_template(
         "macro/example.html",
         include_str!("../../templates/macro/example.html"),
     )?;
 
+    VocabularyIndex::register(&mut env)?;
     EntryCard::register(&mut env)?;
     SenseCardFull::register(&mut env)?;
     SenseCardRecognition::register(&mut env)?;
@@ -50,13 +43,12 @@ pub enum SenseCardKind {
     Cloze,
 }
 
-pub trait HtmlCard: Sized + Serialize {
+pub trait HtmlPage: Sized + Serialize {
     const TEMPLATE: &'static str;
     const SOURCE: &'static str;
 
     fn render_html(self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
-        env.get_template(Self::TEMPLATE)?
-            .render(context!(card => Serde(self)))
+        env.get_template(Self::TEMPLATE)?.render(Serde(self))
     }
 
     fn register(env: &mut Environment<'_>) -> Result<(), minijinja::Error> {
@@ -97,7 +89,7 @@ pub struct SenseCardFull<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl HtmlCard for SenseCardFull<'_> {
+impl HtmlPage for SenseCardFull<'_> {
     const TEMPLATE: &'static str = "sense-full.html";
     const SOURCE: &'static str = include_str!("../../templates/sense-full.html");
 }
@@ -125,7 +117,7 @@ pub struct SenseCardRecognition<'a> {
     pub pos: Pos,
 }
 
-impl HtmlCard for SenseCardRecognition<'_> {
+impl HtmlPage for SenseCardRecognition<'_> {
     const TEMPLATE: &'static str = "sense-recognition.html";
     const SOURCE: &'static str = include_str!("../../templates/sense-recognition.html");
 }
@@ -148,7 +140,7 @@ pub struct SenseCardRecognitionWithExamples<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl HtmlCard for SenseCardRecognitionWithExamples<'_> {
+impl HtmlPage for SenseCardRecognitionWithExamples<'_> {
     const TEMPLATE: &'static str = "sense-recognition-with-examples.html";
     const SOURCE: &'static str =
         include_str!("../../templates/sense-recognition-with-examples.html");
@@ -178,7 +170,7 @@ pub struct SenseCardCloze<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl HtmlCard for SenseCardCloze<'_> {
+impl HtmlPage for SenseCardCloze<'_> {
     const TEMPLATE: &'static str = "sense-cloze.html";
     const SOURCE: &'static str = include_str!("../../templates/sense-cloze.html");
 }
@@ -244,7 +236,7 @@ impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
     }
 }
 
-impl HtmlCard for EntryCard<'_> {
+impl HtmlPage for EntryCard<'_> {
     const TEMPLATE: &'static str = "entry.html";
     const SOURCE: &'static str = include_str!("../../templates/entry.html");
 }
@@ -260,25 +252,33 @@ impl<'a> From<&'a Entry> for EntryCard<'a> {
 }
 
 #[derive(Serialize)]
+pub(super) struct VocabularyIndex<'a> {
+    entries: Vec<VocabularyIndexRow<'a>>,
+}
+
+#[derive(Serialize)]
 struct VocabularyIndexRow<'a> {
     id: EntryId,
     term: &'a str,
 }
 
-pub(crate) fn render_vocabulary_index_html(
-    env: &Environment<'_>,
-    vocabulary: &Vocabulary,
-) -> Result<String, minijinja::Error> {
-    let mut entries: Vec<_> = vocabulary
-        .entries()
-        .iter()
-        .map(|entry| VocabularyIndexRow {
-            id: entry.id(),
-            term: entry.term(),
-        })
-        .collect();
-    entries.sort_by_cached_key(|entry| entry.term.to_lowercase());
+impl HtmlPage for VocabularyIndex<'_> {
+    const TEMPLATE: &'static str = "vocabulary-index.html";
+    const SOURCE: &'static str = include_str!("../../templates/vocabulary-index.html");
+}
 
-    env.get_template(VOCABULARY_INDEX_TEMPLATE)?
-        .render(context!(entries => Serde(entries)))
+impl<'a> From<&'a Vocabulary> for VocabularyIndex<'a> {
+    fn from(vocabulary: &'a Vocabulary) -> Self {
+        let mut entries: Vec<_> = vocabulary
+            .entries()
+            .iter()
+            .map(|entry| VocabularyIndexRow {
+                id: entry.id(),
+                term: entry.term(),
+            })
+            .collect();
+        entries.sort_by_cached_key(|entry| entry.term.to_lowercase());
+
+        Self { entries }
+    }
 }

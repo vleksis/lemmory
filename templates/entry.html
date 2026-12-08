@@ -3,14 +3,14 @@
 
 {% block content %}
 <article class="card-entry">
-    <h1 class="term">{{ card.term }}</h1>
+    <h1 class="term">{{ term }}</h1>
 
     <div class="entry-meta">
-        <span class="pronunciation">{{ card.pronunciation }}</span>
+        <span class="pronunciation">{{ pronunciation }}</span>
     </div>
 
     <ol class="senses" role="list">
-        {% for sense in card.senses %}
+        {% for sense in senses %}
         <li>
             <a class="sense sense-link"
                 href="/senses/{{ sense.id }}"

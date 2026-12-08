@@ -3,15 +3,15 @@
 
 {% block content %}
 <article class="card-cloze">
-    <p class="definition">{{ card.definition }}</p>
+    <p class="definition">{{ definition }}</p>
 
     <div class="metadata">
-        <span class="pronunciation">{{ card.pronunciation }}</span>
-        <span class="pos">{{ card.pos }}</span>
+        <span class="pronunciation">{{ pronunciation }}</span>
+        <span class="pos">{{ pos }}</span>
     </div>
 
     <ul class="examples">
-        {% for example in card.examples %}
+        {% for example in examples %}
         <li>{{ render_example(example) }}</li>
         {% endfor %}
     </ul>

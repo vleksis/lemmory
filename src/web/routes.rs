@@ -11,11 +11,11 @@ use minijinja::Environment;
 use tower_http::services::ServeDir;
 
 use super::views::EntryCard;
-use super::views::HtmlCard;
+use super::views::HtmlPage;
 use super::views::SenseCardKind;
+use super::views::VocabularyIndex;
 use super::views::create_env;
 use super::views::render_sense_html;
-use super::views::render_vocabulary_index_html;
 use crate::EntryId;
 use crate::vocabulary::SenseId;
 use crate::vocabulary::Vocabulary;
@@ -41,7 +41,8 @@ pub fn app(vocabulary: Vocabulary) -> Router {
 }
 
 async fn vocabulary_index(State(app): State<App>) -> Result<Html<String>, (StatusCode, String)> {
-    render_vocabulary_index_html(&app.env, &app.vocabulary)
+    VocabularyIndex::from(app.vocabulary.as_ref())
+        .render_html(&app.env)
         .map(Html)
         .map_err(|error| {
             (
