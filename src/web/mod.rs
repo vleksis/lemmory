@@ -1,4 +1,4 @@
 mod routes;
 mod views;
 
-pub use routes::app;
+pub use routes::App;

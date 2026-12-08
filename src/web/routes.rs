@@ -21,23 +21,27 @@ use crate::vocabulary::SenseId;
 use crate::vocabulary::Vocabulary;
 
 #[derive(Debug, Clone)]
-struct App {
+pub struct App {
     vocabulary: Arc<Vocabulary>,
     env: Arc<Environment<'static>>,
 }
 
-pub fn app(vocabulary: Vocabulary) -> Router {
-    let vocabulary = Arc::new(vocabulary);
-    let env = Arc::new(create_env().unwrap());
+impl App {
+    pub fn new(vocabulary: Vocabulary) -> Result<Self, minijinja::Error> {
+        Ok(Self {
+            vocabulary: Arc::new(vocabulary),
+            env: Arc::new(create_env()?),
+        })
+    }
 
-    let state = App { vocabulary, env };
-
-    Router::new()
-        .route("/", get(vocabulary_index))
-        .route("/senses/{id}", get(sense_card))
-        .route("/entries/{id}", get(entry_card))
-        .nest_service("/static", ServeDir::new("static"))
-        .with_state(state)
+    pub fn into_router(self) -> Router {
+        Router::new()
+            .route("/", get(vocabulary_index))
+            .route("/senses/{id}", get(sense_card))
+            .route("/entries/{id}", get(entry_card))
+            .nest_service("/static", ServeDir::new("static"))
+            .with_state(self)
+    }
 }
 
 async fn vocabulary_index(State(app): State<App>) -> Result<Html<String>, (StatusCode, String)> {

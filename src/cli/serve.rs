@@ -1,6 +1,6 @@
 use std::net::Ipv4Addr;
 
-use lemmory::web::app;
+use lemmory::web::App;
 use miette::Context;
 use miette::IntoDiagnostic;
 use miette::Result;
@@ -22,11 +22,12 @@ pub struct Args {
 
 pub fn run(args: Args) -> Result<()> {
     let vocabulary = load_vocabulary(&args.input)?;
+    let app = App::new(vocabulary)
+        .into_diagnostic()
+        .context("Failed to initialize the web app")?;
 
     let rt = Runtime::new().into_diagnostic()?;
     rt.block_on(async {
-        let app = app(vocabulary);
-
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, args.port))
             .await
             .into_diagnostic()
@@ -35,7 +36,7 @@ pub fn run(args: Args) -> Result<()> {
         let addr = listener.local_addr().into_diagnostic()?;
         println!("Listening on http://{addr}");
 
-        axum::serve(listener, app)
+        axum::serve(listener, app.into_router())
             .await
             .into_diagnostic()
             .context("Failed to serve application")
