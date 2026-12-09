@@ -16,12 +16,8 @@ pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
     let mut env = Environment::new();
     env.set_undefined_behavior(UndefinedBehavior::Strict);
 
-    env.add_template("base.html", include_str!("../../templates/base.html"))?;
-
-    env.add_template(
-        "macro/example.html",
-        include_str!("../../templates/macro/example.html"),
-    )?;
+    BaseLayout::register(&mut env)?;
+    ExampleMacro::register(&mut env)?;
 
     VocabularyIndex::register(&mut env)?;
     EntryCard::register(&mut env)?;
@@ -43,17 +39,35 @@ pub enum SenseCardKind {
     Cloze,
 }
 
-pub trait HtmlPage: Sized + Serialize {
+pub trait HtmlTemplate {
     const TEMPLATE: &'static str;
     const SOURCE: &'static str;
-
-    fn render_html(self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
-        env.get_template(Self::TEMPLATE)?.render(Serde(self))
-    }
 
     fn register(env: &mut Environment<'_>) -> Result<(), minijinja::Error> {
         env.add_template(Self::TEMPLATE, Self::SOURCE)
     }
+}
+
+pub trait HtmlPage: Sized + Serialize + HtmlTemplate {
+    fn render_html(self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
+        env.get_template(Self::TEMPLATE)?.render(Serde(self))
+    }
+}
+
+impl<T: HtmlTemplate + Serialize> HtmlPage for T {}
+
+struct BaseLayout;
+
+impl HtmlTemplate for BaseLayout {
+    const TEMPLATE: &'static str = "base.html";
+    const SOURCE: &'static str = include_str!("../../templates/base.html");
+}
+
+struct ExampleMacro;
+
+impl HtmlTemplate for ExampleMacro {
+    const TEMPLATE: &'static str = "macro/example.html";
+    const SOURCE: &'static str = include_str!("../../templates/macro/example.html");
 }
 
 #[derive(Debug, Serialize)]
@@ -89,7 +103,7 @@ pub struct SenseCardFull<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl HtmlPage for SenseCardFull<'_> {
+impl HtmlTemplate for SenseCardFull<'_> {
     const TEMPLATE: &'static str = "sense-full.html";
     const SOURCE: &'static str = include_str!("../../templates/sense-full.html");
 }
@@ -117,7 +131,7 @@ pub struct SenseCardRecognition<'a> {
     pub pos: Pos,
 }
 
-impl HtmlPage for SenseCardRecognition<'_> {
+impl HtmlTemplate for SenseCardRecognition<'_> {
     const TEMPLATE: &'static str = "sense-recognition.html";
     const SOURCE: &'static str = include_str!("../../templates/sense-recognition.html");
 }
@@ -140,7 +154,7 @@ pub struct SenseCardRecognitionWithExamples<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl HtmlPage for SenseCardRecognitionWithExamples<'_> {
+impl HtmlTemplate for SenseCardRecognitionWithExamples<'_> {
     const TEMPLATE: &'static str = "sense-recognition-with-examples.html";
     const SOURCE: &'static str =
         include_str!("../../templates/sense-recognition-with-examples.html");
@@ -170,7 +184,7 @@ pub struct SenseCardCloze<'a> {
     pub examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl HtmlPage for SenseCardCloze<'_> {
+impl HtmlTemplate for SenseCardCloze<'_> {
     const TEMPLATE: &'static str = "sense-cloze.html";
     const SOURCE: &'static str = include_str!("../../templates/sense-cloze.html");
 }
@@ -236,7 +250,7 @@ impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
     }
 }
 
-impl HtmlPage for EntryCard<'_> {
+impl HtmlTemplate for EntryCard<'_> {
     const TEMPLATE: &'static str = "entry.html";
     const SOURCE: &'static str = include_str!("../../templates/entry.html");
 }
@@ -262,7 +276,7 @@ struct VocabularyIndexRow<'a> {
     term: &'a str,
 }
 
-impl HtmlPage for VocabularyIndex<'_> {
+impl HtmlTemplate for VocabularyIndex<'_> {
     const TEMPLATE: &'static str = "vocabulary-index.html";
     const SOURCE: &'static str = include_str!("../../templates/vocabulary-index.html");
 }
