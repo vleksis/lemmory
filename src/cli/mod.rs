@@ -1,3 +1,4 @@
+mod error;
 mod input;
 mod output;
 mod run;

@@ -1,18 +1,17 @@
+use lemmory::ParseError;
+use lemmory::ValidationDiagnostic;
 use miette::Diagnostic;
 use thiserror::Error;
 
-use crate::input::ParseError;
-use crate::validation::ValidationDiagnostic;
-
 #[derive(Debug, Error, Diagnostic)]
 #[error("Found {} errors", .errors.len())]
-pub struct ErrorReport {
+pub(super) struct ErrorReport {
     #[related]
     errors: Vec<Error>,
 }
 
 #[derive(Debug, Error, Diagnostic)]
-pub enum Error {
+enum Error {
     #[error(transparent)]
     #[diagnostic(transparent)]
     Parse(#[from] ParseError),

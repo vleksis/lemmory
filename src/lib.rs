@@ -1,6 +1,5 @@
 #![allow(clippy::result_large_err)] // TODO: Reduce error size
 
-mod error;
 mod example;
 mod export;
 mod input;
@@ -10,8 +9,6 @@ mod validation;
 mod vocabulary;
 pub mod web;
 
-pub use error::Error;
-pub use error::ErrorReport;
 pub use example::ExampleError;
 pub use example::ExamplePart;
 pub use example::ExampleText;

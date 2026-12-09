@@ -1,7 +1,6 @@
 use std::path::Path;
 use std::path::PathBuf;
 
-use lemmory::ErrorReport;
 use lemmory::Vocabulary;
 use lemmory::parse;
 use lemmory::read_source;
@@ -10,6 +9,8 @@ use miette::IntoDiagnostic;
 use miette::Result;
 use miette::bail;
 use walkdir::WalkDir;
+
+use super::error::ErrorReport;
 
 #[derive(Debug, clap::Args)]
 #[group(skip)]
