@@ -1,9 +1,10 @@
 use minijinja::Environment;
-use minijinja::UndefinedBehavior;
-use minijinja::value::Serde;
 use serde::Deserialize;
 use serde::Serialize;
 
+use super::templates::HtmlPage;
+use super::templates::HtmlTemplate;
+use super::templates::template;
 use crate::Entry;
 use crate::example::ExamplePart;
 use crate::vocabulary::EntryId;
@@ -11,23 +12,6 @@ use crate::vocabulary::Pos;
 use crate::vocabulary::SenseId;
 use crate::vocabulary::SenseView;
 use crate::vocabulary::Vocabulary;
-
-pub fn create_env() -> Result<Environment<'static>, minijinja::Error> {
-    let mut env = Environment::new();
-    env.set_undefined_behavior(UndefinedBehavior::Strict);
-
-    BaseLayout::register(&mut env)?;
-    ExampleMacro::register(&mut env)?;
-
-    VocabularyIndex::register(&mut env)?;
-    EntryCard::register(&mut env)?;
-    SenseCardFull::register(&mut env)?;
-    SenseCardRecognition::register(&mut env)?;
-    SenseCardRecognitionWithExamples::register(&mut env)?;
-    SenseCardCloze::register(&mut env)?;
-
-    Ok(env)
-}
 
 #[derive(Debug, Default, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -37,37 +21,6 @@ pub enum SenseCardKind {
     Recognition,
     RecognitionWithExamples,
     Cloze,
-}
-
-pub trait HtmlTemplate {
-    const TEMPLATE: &'static str;
-    const SOURCE: &'static str;
-
-    fn register(env: &mut Environment<'_>) -> Result<(), minijinja::Error> {
-        env.add_template(Self::TEMPLATE, Self::SOURCE)
-    }
-}
-
-pub trait HtmlPage: Sized + Serialize + HtmlTemplate {
-    fn render_html(self, env: &Environment<'_>) -> Result<String, minijinja::Error> {
-        env.get_template(Self::TEMPLATE)?.render(Serde(self))
-    }
-}
-
-impl<T: HtmlTemplate + Serialize> HtmlPage for T {}
-
-struct BaseLayout;
-
-impl HtmlTemplate for BaseLayout {
-    const TEMPLATE: &'static str = "base.html";
-    const SOURCE: &'static str = include_str!("../../templates/base.html");
-}
-
-struct ExampleMacro;
-
-impl HtmlTemplate for ExampleMacro {
-    const TEMPLATE: &'static str = "macro/example.html";
-    const SOURCE: &'static str = include_str!("../../templates/macro/example.html");
 }
 
 #[derive(Debug, Serialize)]
@@ -105,7 +58,7 @@ pub struct SenseCardFull<'a> {
 
 impl HtmlTemplate for SenseCardFull<'_> {
     const TEMPLATE: &'static str = "sense-full.html";
-    const SOURCE: &'static str = include_str!("../../templates/sense-full.html");
+    const SOURCE: &'static str = template!("sense-full.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardFull<'a> {
@@ -133,7 +86,7 @@ pub struct SenseCardRecognition<'a> {
 
 impl HtmlTemplate for SenseCardRecognition<'_> {
     const TEMPLATE: &'static str = "sense-recognition.html";
-    const SOURCE: &'static str = include_str!("../../templates/sense-recognition.html");
+    const SOURCE: &'static str = template!("sense-recognition.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardRecognition<'a> {
@@ -156,8 +109,7 @@ pub struct SenseCardRecognitionWithExamples<'a> {
 
 impl HtmlTemplate for SenseCardRecognitionWithExamples<'_> {
     const TEMPLATE: &'static str = "sense-recognition-with-examples.html";
-    const SOURCE: &'static str =
-        include_str!("../../templates/sense-recognition-with-examples.html");
+    const SOURCE: &'static str = template!("sense-recognition-with-examples.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardRecognitionWithExamples<'a> {
@@ -186,7 +138,7 @@ pub struct SenseCardCloze<'a> {
 
 impl HtmlTemplate for SenseCardCloze<'_> {
     const TEMPLATE: &'static str = "sense-cloze.html";
-    const SOURCE: &'static str = include_str!("../../templates/sense-cloze.html");
+    const SOURCE: &'static str = template!("sense-cloze.html");
 }
 
 impl<'a> From<SenseView<'a>> for SenseCardCloze<'a> {
@@ -252,7 +204,7 @@ impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
 
 impl HtmlTemplate for EntryCard<'_> {
     const TEMPLATE: &'static str = "entry.html";
-    const SOURCE: &'static str = include_str!("../../templates/entry.html");
+    const SOURCE: &'static str = template!("entry.html");
 }
 
 impl<'a> From<&'a Entry> for EntryCard<'a> {
@@ -278,7 +230,7 @@ struct VocabularyIndexRow<'a> {
 
 impl HtmlTemplate for VocabularyIndex<'_> {
     const TEMPLATE: &'static str = "vocabulary-index.html";
-    const SOURCE: &'static str = include_str!("../../templates/vocabulary-index.html");
+    const SOURCE: &'static str = template!("vocabulary-index.html");
 }
 
 impl<'a> From<&'a Vocabulary> for VocabularyIndex<'a> {

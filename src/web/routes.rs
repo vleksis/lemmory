@@ -10,11 +10,11 @@ use axum::routing::get;
 use minijinja::Environment;
 use tower_http::services::ServeDir;
 
+use super::environment::create_environment;
+use super::templates::HtmlPage;
 use super::views::EntryCard;
-use super::views::HtmlPage;
 use super::views::SenseCardKind;
 use super::views::VocabularyIndex;
-use super::views::create_env;
 use super::views::render_sense_html;
 use crate::EntryId;
 use crate::vocabulary::SenseId;
@@ -30,7 +30,7 @@ impl App {
     pub fn new(vocabulary: Vocabulary) -> Result<Self, minijinja::Error> {
         Ok(Self {
             vocabulary: Arc::new(vocabulary),
-            env: Arc::new(create_env()?),
+            env: Arc::new(create_environment()?),
         })
     }
 
