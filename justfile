@@ -39,9 +39,9 @@ check-format:
     prek run rustfmt --all-files
     just --fmt --check
 
-# Run Clippy
+# Lint Rust and YAML
 check-lint:
-    prek run clippy --all-files
+    prek run clippy yamllint --all-files
 
 # Run all Git hooks without modifying files
 check-hooks:

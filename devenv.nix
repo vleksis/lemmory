@@ -48,6 +48,8 @@
     deadnix.enable = true;
     statix.enable = true;
 
+    yamllint.enable = true;
+
     gitleaks.enable = true;
     check-merge-conflicts = {
       enable = true;
