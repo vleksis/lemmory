@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d37ada77-0495-43af-89e5-f21f83ec15c0
+term: countenance
+pronunciation: /ˈkaʊntənəns/
+senses:
+  - id: 29b4bfb6-e104-4e96-a798-796402ee0256
+    pos: noun
+    definition: A person's face or the expression on it; a formal or literary use.
+    examples:
+      - Her calm {{countenance}} concealed her anxiety.
+      - A smile transformed his stern {{countenance}}.
+      - The portrait captures the king's troubled {{countenance}}.
+  - id: 165525bc-ee61-431d-95eb-b52875a251ae
+    pos: verb
+    definition: To accept or allow something that seems wrong or undesirable.
+    examples:
+      - The committee would not {{countenance}} any further delay.
+      - She refused to {{countenance}} the sale of the family home.
+      - Such behaviour cannot be {{countenanced}} in a professional setting.

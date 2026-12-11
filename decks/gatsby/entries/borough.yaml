@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 01cf086d-669b-4ce9-b217-55c1d0f10131
+term: borough
+pronunciation: /ˈbʌrə/
+senses:
+  - id: c6e62724-ef4e-4d5f-806d-de2467a919f0
+    pos: noun
+    definition: A town or district that forms a unit of local government, especially within a larger city.
+    examples:
+      - The {{borough}} council has approved plans for a new swimming pool.
+      - Brooklyn is one of New York City's five {{boroughs}}.
+      - Moving across the river meant registering with a different {{borough}} for local services.

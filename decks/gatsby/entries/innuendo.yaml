@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e14ac3f4-9d09-4838-95b6-5b458c7941e4
+term: innuendo
+pronunciation: /ˌɪnjuˈendəʊ/
+senses:
+  - id: 62640d6e-16fa-4631-bc41-ad481860bb43
+    pos: noun
+    definition: An indirect remark that suggests something unpleasant or sexual without saying it openly.
+    examples:
+      - The article relied on {{innuendo}} rather than evidence of wrongdoing.
+      - She objected to the sexual {{innuendo}} in his jokes.
+      - He answered the {{innuendo}} about his promotion with a blunt account of how he had earned it.

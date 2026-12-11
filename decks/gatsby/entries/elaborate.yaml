@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 822ccc8a-d1fe-4a5b-95f5-5b75e3860a98
+term: elaborate
+pronunciation: /ɪˈlæbərət/
+senses:
+  - id: a2a4821b-2569-4945-b9c4-fb552f73e7a7
+    pos: adjective
+    definition: Containing many carefully arranged details, often requiring considerable work or planning.
+    examples:
+      - The ceiling was covered in {{elaborate}} plaster decorations.
+      - They devised an {{elaborate}} scheme to keep the surprise party secret.
+      - Her {{elaborate}} account of the journey took longer than the journey itself.

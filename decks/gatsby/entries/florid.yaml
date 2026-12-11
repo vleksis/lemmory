@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5b046981-0fc7-46c5-9229-443d823c9124
+term: florid
+pronunciation: /ˈflɒrɪd/
+senses:
+  - id: acdfb084-9663-4b41-a64f-bf12eff1605d
+    pos: adjective
+    definition: Having elaborate decoration or language that seems excessive.
+    examples:
+      - She replaced the {{florid}} introduction with three clear sentences.
+      - The ceiling was covered in {{florid}} patterns of leaves and flowers.
+      - The singer added {{florid}} ornamentation to an otherwise simple melody.
+  - id: b83212fd-f4dd-469d-a1ad-15d33f897832
+    pos: adjective
+    definition: Having an unusually red face or complexion.
+    examples:
+      - The landlord was a broad man with a {{florid}} face.
+      - The painter used warm reds to reproduce her {{florid}} complexion.
+      - His usually {{florid}} face had turned unusually pale.

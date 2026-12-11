@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 1d4ee9f4-6711-4e3a-a36e-65575f140b99
+term: wholesome
+pronunciation: /ˈhəʊlsəm/
+senses:
+  - id: 26a29835-259c-4d52-9451-b55d2c3b181b
+    pos: adjective
+    definition: Healthy or beneficial to physical well-being.
+    examples:
+      - The cafe serves simple, {{wholesome}} meals.
+      - They wanted a more {{wholesome}} diet for their children.
+      - A day of {{wholesome}} outdoor exercise left us pleasantly tired.
+  - id: e86f2fd7-7065-47ed-b005-1140313e91d8
+    pos: adjective
+    definition: Morally good, decent, and unlikely to have a harmful influence.
+    examples:
+      - The film offers {{wholesome}} entertainment for families.
+      - She had a cheerful, {{wholesome}} outlook on life.
+      - The club promotes {{wholesome}} activities for young people.

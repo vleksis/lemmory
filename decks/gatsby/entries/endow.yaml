@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5e329c8a-7ecb-4139-85ba-9767985c4902
+term: endow
+pronunciation: /ɪnˈdaʊ/
+senses:
+  - id: 3cecc202-16be-45c2-842a-0e17d10e84c1
+    pos: verb
+    definition: To give money or property that will provide continuing financial support for an institution or activity.
+    examples:
+      - A former student {{endowed}} a scholarship for young musicians.
+      - The family plans to {{endow}} a research centre at the university.
+      - The merchant left half his estate to {{endow}} a hospital for the poor.
+  - id: 9a034b90-b1c9-48d5-ae8e-9e5e85c15e82
+    pos: verb
+    definition: To give someone or something a particular quality or ability, usually in the phrase endow with.
+    examples:
+      - Her years at sea {{endowed}} her with remarkable patience.
+      - The story {{endows}} ordinary objects with magical powers.
+      - The lighting {{endowed}} the simple room with unexpected warmth.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 312948d2-8daa-42ba-8b0d-913975972d13
+term: tortuous
+pronunciation: /ˈtɔːtʃuəs/
+senses:
+  - id: 98bca102-8660-4679-b520-ab9ba7c10c16
+    pos: adjective
+    definition: Having many bends and twists.
+    examples:
+      - A {{tortuous}} path led to the ruined monastery.
+      - The river followed a {{tortuous}} course through the valley.
+      - A map of the cave showed a {{tortuous}} network of underground passages.
+  - id: 7bc80e5a-9df8-4583-a559-a6cdad26edad
+    pos: adjective
+    definition: Extremely complicated and difficult to follow or complete.
+    examples:
+      - The agreement emerged after {{tortuous}} negotiations.
+      - His {{tortuous}} explanation confused everyone.
+      - The application involved a {{tortuous}} legal process.

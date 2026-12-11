@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 31ef40f3-0a1f-42eb-8753-cd341f013405
+term: divergence
+pronunciation: /daɪˈvɜːdʒəns/
+senses:
+  - id: 68ddffbe-4e35-40ba-913c-d8eb703237c8
+    pos: noun
+    definition: A difference that develops between opinions, paths of development, or results.
+    examples:
+      - The talks revealed a growing {{divergence}} in the partners' priorities.
+      - The {{divergence}} between predicted and actual costs worried the project manager.
+      - The study tracks the evolutionary {{divergence}} of two closely related species.
+  - id: ced5ad5d-c23f-47ca-bfa5-c0b8702436ce
+    pos: noun
+    definition: The movement or spreading of lines, routes, or objects away from one another.
+    examples:
+      - The map shows the {{divergence}} of the two trails beyond the lake.
+      - A lens can change the {{divergence}} of a beam of light.
+      - The diagram illustrates the {{divergence}} of air currents around the mountain.

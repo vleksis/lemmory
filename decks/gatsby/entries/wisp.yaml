@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b8549b65-5c6a-4b2c-8418-8fa1daa4ed73
+term: wisp
+pronunciation: /wɪsp/
+senses:
+  - id: b134a9a6-44f8-45ba-9f5f-5430d87b51f9
+    pos: noun
+    definition: A small, thin strand, curl, or piece of something light.
+    examples:
+      - A {{wisp}} of smoke rose from the chimney.
+      - She brushed a stray {{wisp}} of hair away from her eyes.
+      - She tucked a {{wisp}} of straw into the nest beneath the eggs.

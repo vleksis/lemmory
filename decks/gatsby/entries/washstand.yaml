@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ed52fe11-a58c-4bd8-a08e-4b2a7550f31e
+term: washstand
+pronunciation: /ˈwɒʃstænd/
+senses:
+  - id: 74eb1769-156d-431d-b4b7-43de2641e01a
+    pos: noun
+    definition: A piece of furniture designed to hold a basin and other washing items.
+    examples:
+      - A porcelain jug stood on the bedroom {{washstand}}.
+      - The antique {{washstand}} had a marble top.
+      - She filled the basin on the {{washstand}} with warm water.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a72e54b3-d5d6-43e7-8981-f7fd0e02aa87
+term: chauffeur
+pronunciation: /ˈʃəʊfə/
+senses:
+  - id: dc57391c-c79d-4008-8858-2047c086f58b
+    pos: noun
+    definition: A person employed to drive a car for someone else.
+    examples:
+      - The {{chauffeur}} waited beside the black limousine.
+      - She asked her {{chauffeur}} to take the coastal road.
+      - Years as a {{chauffeur}} had taught him to keep his passengers' conversations private.
+  - id: cf2d1685-119e-4d2a-b314-3b84d2925027
+    pos: verb
+    definition: To drive someone from place to place.
+    examples:
+      - He spent Saturday {{chauffeuring}} the children to sports matches.
+      - A friend {{chauffeured}} us around the city.
+      - The visiting diplomat was {{chauffeured}} from the airport under police escort.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: f081e3a8-3acf-45d5-9cdf-9d313c753840
+term: repose
+pronunciation: /rɪˈpəʊz/
+senses:
+  - id: 19f6f228-571d-4ac8-96d9-7ec52c2436ac
+    pos: noun
+    definition: A state of rest, calm, or peaceful inactivity.
+    examples:
+      - The garden offered a welcome place of {{repose}}.
+      - Her face looked younger in {{repose}}.
+      - He enjoyed a brief interval of {{repose}} after the journey.
+  - id: 354d45e4-37f8-4364-8246-863d00a52b6f
+    pos: verb
+    definition: To lie or rest peacefully; a formal or literary use.
+    examples:
+      - The cat {{reposed}} beside the warm hearth.
+      - Her hand {{reposed}} on the arm of the chair.
+      - The manuscript {{reposed}} undisturbed in a locked drawer for forty years.

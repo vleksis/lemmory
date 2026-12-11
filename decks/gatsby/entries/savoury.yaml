@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 970f15be-9881-4a3d-a20d-3068950f201c
+term: savoury
+pronunciation: /ˈseɪvəri/
+senses:
+  - id: 131b5660-f34c-4d83-a575-df538b506b11
+    pos: adjective
+    definition: Having a salty or spicy taste rather than a sweet one.
+    examples:
+      - I prefer a {{savoury}} breakfast to cereal with sugar.
+      - The bakery sells {{savoury}} pastries filled with cheese and spinach.
+      - A pinch of salt brings out the mushrooms' rich, {{savoury}} flavour.
+  - id: 71129ffd-8415-4c7b-a2bd-2eb077dea064
+    pos: noun
+    definition: A small salty or spicy dish, often served as a snack or part of a meal.
+    examples:
+      - There were sandwiches, cakes, and a selection of {{savouries}} on the table.
+      - She served a small cheese {{savoury}} after the main course.
+      - These little {{savouries}} can be prepared in advance and reheated when the guests arrive.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bc0cdf4f-83f1-4f68-8d0f-4e34573ede9a
+term: punctilious
+pronunciation: /pʌŋkˈtɪliəs/
+senses:
+  - id: 1128f023-22f2-4ca2-a593-0add436eed30
+    pos: adjective
+    definition: Extremely careful to follow rules, formalities, or details of correct behaviour.
+    examples:
+      - He was {{punctilious}} about replying to every invitation.
+      - The ambassador's {{punctilious}} observance of protocol impressed the hosts.
+      - The archivist was {{punctilious}} in recording the source of every document.

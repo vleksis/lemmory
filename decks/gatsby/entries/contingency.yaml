@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b8355465-a3d5-4711-a7da-974244c7f542
+term: contingency
+pronunciation: /kənˈtɪndʒənsi/
+senses:
+  - id: eb28e099-617c-4238-992a-c44a8c294497
+    pos: noun
+    definition: A possible future event or problem that may require special preparation or action.
+    examples:
+      - We kept an extra vehicle available for any {{contingency}}.
+      - The organisers drew up {{contingency}} plans in case the river flooded.
+      - The insurance policy covers a wide range of {{contingencies}}, including lost luggage.

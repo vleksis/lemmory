@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: acf8a2c5-e3a6-46ee-86a9-2bab09378fee
+term: quaver
+pronunciation: /ˈkweɪvə/
+senses:
+  - id: cb7d5959-1160-41dd-815d-8b974745bbe5
+    pos: verb
+    definition: To shake or tremble, especially in the voice.
+    examples:
+      - Her voice {{quavered}} as she began to speak.
+      - '''Are you sure?'' he {{quavered}}.'
+      - The final note {{quavered}} as the violinist's bow began to shake.
+  - id: a0f8b37d-5b80-4a55-af07-4aa874de8e16
+    pos: noun
+    definition: A slight shaking quality in a voice or sound.
+    examples:
+      - There was a {{quaver}} in her final words.
+      - He tried to hide the nervous {{quaver}} in his voice.
+      - A faint {{quaver}} disturbed the singer's sustained note.
+  - id: 6d305d9b-cff5-4069-a3dd-a2a0e08cc7e4
+    pos: noun
+    definition: A musical note lasting one eighth as long as a whole note.
+    examples:
+      - The melody begins with two {{quavers}}.
+      - She counted the {{quavers}} carefully before playing.
+      - The exercise alternates crotchets and {{quavers}}.

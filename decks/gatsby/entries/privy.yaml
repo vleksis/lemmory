@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 7e45e503-2de9-4456-835e-157524ed1eda
+term: privy
+pronunciation: /ˈprɪvi/
+senses:
+  - id: c86b6029-c4b3-4b2a-b27d-261dac1901c2
+    pos: adjective
+    definition: Allowed to know private or secret information, usually in the phrase privy to.
+    examples:
+      - Only the directors were {{privy}} to the details of the sale.
+      - She was not {{privy}} to the discussions that led to his dismissal.
+      - As her closest friend, I was {{privy}} to hopes she had never shared with her family.
+  - id: 1ca02152-0c54-4253-a5cc-ef52d73980e8
+    pos: noun
+    definition: An old-fashioned outdoor toilet, usually in a small separate building.
+    examples:
+      - The cottage had no bathroom, only a {{privy}} at the bottom of the garden.
+      - A narrow path led from the farmhouse to the wooden {{privy}}.
+      - Archaeologists recovered broken pottery from the site of a former {{privy}}.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 7d46164e-b45d-4f96-8272-339cfa4f280a
+term: accelerator
+pronunciation: /əkˈseləreɪtə/
+senses:
+  - id: abf769aa-2e42-403e-aa69-595ac1aad39e
+    pos: noun
+    definition: The pedal that controls how quickly a vehicle's engine runs.
+    examples:
+      - She pressed the {{accelerator}} gently as the lights changed.
+      - Take your foot off the {{accelerator}} before the bend.
+      - A loose floor mat had become wedged beneath the {{accelerator}}.
+  - id: e8dc9722-f299-4e9a-aeec-0562f98c10cc
+    pos: noun
+    definition: A device or substance that makes a process happen faster.
+    examples:
+      - The laboratory uses a particle {{accelerator}} to study matter.
+      - Heat can act as an {{accelerator}} in this chemical reaction.
+      - The engineer added an {{accelerator}} to help the concrete set.

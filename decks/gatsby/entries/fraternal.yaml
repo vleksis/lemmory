@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ffe12af5-c19d-43a4-a2a1-d599cdbe16eb
+term: fraternal
+pronunciation: /frəˈtɜːnəl/
+senses:
+  - id: 8e0b2931-0dd8-43bb-9c4d-9ab76f9ee23a
+    pos: adjective
+    definition: Relating to brothers or showing the loyalty and friendship associated with them.
+    examples:
+      - He greeted his old colleague with a {{fraternal}} embrace.
+      - Their {{fraternal}} rivalry persisted long after both brothers had become fathers.
+      - The organisation promotes {{fraternal}} cooperation among its members.

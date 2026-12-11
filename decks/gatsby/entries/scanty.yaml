@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 0034a5b4-437d-4ae0-a923-2c6b93fbce35
+term: scanty
+pronunciation: /ˈskænti/
+senses:
+  - id: 6b2ad22a-eee1-40e9-8e8b-5f4df86e1c98
+    pos: adjective
+    definition: Too small in amount or extent to be sufficient.
+    examples:
+      - The police had only {{scanty}} evidence linking him to the crime.
+      - A few {{scanty}} patches of grass survived beside the road.
+      - Their {{scanty}} supplies would last only another day.
+  - id: 8c84b515-0236-4e0a-b7fa-18563c8a53e0
+    pos: adjective
+    definition: Covering very little of the body.
+    examples:
+      - Their {{scanty}} costumes offered little protection from the evening chill.
+      - The school objected to the dancers' {{scanty}} outfits.
+      - The swimwear catalogue offered everything from full-length suits to {{scanty}} bikinis.

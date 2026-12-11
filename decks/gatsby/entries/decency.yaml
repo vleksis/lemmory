@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 481d1d2c-6a0f-48c5-b45c-f0ca6f0df2aa
+term: decency
+pronunciation: /ˈdiːsənsi/
+senses:
+  - id: 0ea58c80-9480-4f77-941b-c77f4df47378
+    pos: noun
+    definition: Behaviour that shows respect for other people and accepted standards of what is right.
+    examples:
+      - You could at least have the {{decency}} to apologise for breaking her camera.
+      - His quiet {{decency}} earned him the trust of people who disagreed with his politics.
+      - Even in the crowded shelter, the families tried to preserve the ordinary {{decencies}} of daily life.

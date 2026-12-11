@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5c607fa6-b8c0-4f0c-9ff5-0d4122e92fc7
+term: cahoots
+pronunciation: /kəˈhuːts/
+senses:
+  - id: bd06e273-a050-44c0-b75c-1a232084a909
+    pos: noun
+    definition: Secret cooperation, usually for a dishonest purpose, in the expression "in cahoots".
+    examples:
+      - Investigators discovered that the supplier was in {{cahoots}} with the purchasing manager.
+      - The children suspected their parents were in {{cahoots}} over the missing sweets.
+      - Everyone thought the referee was in {{cahoots}} with the home team's captain.

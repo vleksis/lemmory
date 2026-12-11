@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 6f090574-6f20-4680-a720-8d57fe9eb2d3
+term: scrawl
+pronunciation: /skrɔːl/
+senses:
+  - id: 675e9c7e-a2fe-4b7d-8790-77d91e79b485
+    pos: verb
+    definition: To write quickly and untidily.
+    examples:
+      - He {{scrawled}} a telephone number on the envelope.
+      - Someone had {{scrawled}} a message across the wall.
+      - She {{scrawled}} her signature at the bottom of the form.
+  - id: c7f008f1-ada9-4bbd-b096-e51383c5c9d6
+    pos: noun
+    definition: Untidy writing that is difficult to read.
+    examples:
+      - I could barely decipher his {{scrawl}}.
+      - The note was written in a hurried {{scrawl}}.
+      - Over the years, her careful handwriting deteriorated into a cramped {{scrawl}}.

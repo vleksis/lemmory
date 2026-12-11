@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 109d1fe5-24a1-4063-9024-1e1678f07c2a
+term: blurt
+pronunciation: /blɜːt/
+senses:
+  - id: 24c3b171-dafc-4e4b-a831-66cf7c90cd55
+    pos: verb
+    definition: To say something suddenly without thinking about its effect.
+    examples:
+      - He {{blurted}} out the answer before anyone raised a hand.
+      - She accidentally {{blurted}} out the news of the engagement.
+      - '"I don''t want to go!" he {{blurted}}, then looked away.'

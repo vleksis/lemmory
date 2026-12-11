@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7ac0c66b-b91f-43a9-871c-b0298a09a8f8
+term: vehemently
+pronunciation: /ˈviːəməntli/
+senses:
+  - id: 2cda23c4-538c-4d7c-9ae8-404608d13810
+    pos: adverb
+    definition: With intense feeling, force, or conviction.
+    examples:
+      - She {{vehemently}} denied having leaked the document.
+      - The residents argued {{vehemently}} against closing the hospital.
+      - He {{vehemently}} defended his daughter's choice of career against the family's criticism.

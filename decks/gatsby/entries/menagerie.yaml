@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4d5b510b-cc9a-40ff-9067-023deeec522a
+term: menagerie
+pronunciation: /məˈnædʒəri/
+senses:
+  - id: c0f8f907-6643-4a42-a27c-85c3537993eb
+    pos: noun
+    definition: A collection of wild animals kept in captivity, especially for display.
+    examples:
+      - The palace once housed a {{menagerie}} of lions, monkeys, and exotic birds.
+      - Visitors paid to see the travelling {{menagerie}}.
+      - Feeding the {{menagerie}} required a small army of keepers.
+  - id: 2ffffcd8-08f0-46e6-adbf-e8dac0720907
+    pos: noun
+    definition: A varied and often unusual collection of people, animals, or things.
+    examples:
+      - Her small flat was home to a {{menagerie}} of rescued pets.
+      - The novel introduces a memorable {{menagerie}} of eccentric relatives.
+      - Her desk displayed a {{menagerie}} of tiny ceramic animals.

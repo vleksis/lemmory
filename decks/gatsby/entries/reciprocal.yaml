@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 953660b8-3a4f-4862-8398-472d39ac3d01
+term: reciprocal
+pronunciation: /rɪˈsɪprəkəl/
+senses:
+  - id: 8f08ee14-0236-448e-b7bf-3b2bd34633cb
+    pos: adjective
+    definition: Involving actions or benefits exchanged mutually between people or groups.
+    examples:
+      - The two libraries have a {{reciprocal}} borrowing agreement.
+      - Their friendship depended on {{reciprocal}} trust.
+      - He answered her invitation with a {{reciprocal}} offer to show her around his own city.
+  - id: f947e3dd-d747-4062-9adc-d0e16119e22d
+    pos: noun
+    definition: A number that gives one when multiplied by a particular number.
+    examples:
+      - The {{reciprocal}} of four is one quarter.
+      - Multiply by the {{reciprocal}} to divide by a fraction.
+      - She calculated the {{reciprocal}} of each non-zero value.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 91e54fce-6364-4492-9763-f4cad4faed0f
+term: redolent
+pronunciation: /ˈredələnt/
+senses:
+  - id: 5221746c-4d18-4588-aa0f-19946c66af9f
+    pos: adjective
+    definition: Strongly smelling of something, usually in a pleasant or evocative way.
+    examples:
+      - The courtyard was {{redolent}} of jasmine after the rain.
+      - Warm bread made the kitchen {{redolent}} with the smell of baking.
+      - He unpacked a sweater still {{redolent}} of the woodsmoke from their holiday cottage.
+  - id: 918f19a4-d2c4-4d92-a1d7-adef997c6af3
+    pos: adjective
+    definition: Strongly suggesting or bringing to mind something else.
+    examples:
+      - The photographs are {{redolent}} of a slower, more formal age.
+      - Her speech was {{redolent}} of the confidence that had once defined the company.
+      - The dark panelling and velvet curtains were {{redolent}} of an old-fashioned gentlemen's club.

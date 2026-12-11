@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 303ea7b5-bb8f-4d07-9f91-519354ed045b
+term: ravenously
+pronunciation: /ˈrævənəsli/
+senses:
+  - id: 163932e3-4837-4f7d-b271-2cecdcefaff4
+    pos: adverb
+    definition: With extreme hunger or eagerness for food.
+    examples:
+      - After the long hike, they ate {{ravenously}}.
+      - The rescued puppy fed {{ravenously}} from the bowl.
+      - She woke {{ravenously}} hungry, having missed dinner the night before.

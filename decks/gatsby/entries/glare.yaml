@@ -1,0 +1,33 @@
+schema: vocabulary/v1
+id: fb57eb61-b5f0-4b6c-a470-5330b2197f14
+term: glare
+pronunciation: /ɡleə/
+senses:
+  - id: d8534a1b-5455-4487-b097-612c3435a090
+    pos: verb
+    definition: To look at someone angrily and intensely.
+    examples:
+      - She {{glared}} at him across the table.
+      - The guard {{glared}} until the visitors moved away.
+      - He sat {{glaring}} at the unanswered letter.
+  - id: 0294484c-4998-49e4-8d65-fa9cac8e5656
+    pos: noun
+    definition: An angry, fixed look.
+    examples:
+      - Her {{glare}} made him stop laughing.
+      - He gave the intruder a hostile {{glare}}.
+      - He met her {{glare}} with a cheerful wave.
+  - id: 27c76f67-659e-4bd1-a85d-48524e73b2e4
+    pos: noun
+    definition: A strong, unpleasantly bright light.
+    examples:
+      - The {{glare}} from the snow hurt our eyes.
+      - She lowered the blind to reduce the {{glare}}.
+      - We could hardly see through the {{glare}} of the headlights.
+  - id: 3ba09962-c676-4b4c-9e83-e4be8465da41
+    pos: verb
+    definition: To shine with an unpleasantly strong light.
+    examples:
+      - The bare bulb {{glared}} above the desk.
+      - Neon signs {{glared}} through the rain.
+      - The sun {{glared}} down on the empty road.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: ab00e29f-7176-479f-8399-1d779e11178e
+term: wag
+pronunciation: /wæɡ/
+senses:
+  - id: 2b77f8e7-9052-4517-aa06-8a11e422e28a
+    pos: verb
+    definition: To move repeatedly from side to side, or make something move in this way.
+    examples:
+      - The dog {{wagged}} its tail when it heard the car arrive.
+      - Do not {{wag}} your finger at me as if I were a child.
+      - He listened to the story, {{wagging}} his head in disbelief.
+  - id: bcfb699a-a747-4219-ad0b-0eeb15408dc3
+    pos: noun
+    definition: Someone who enjoys making clever jokes, especially in old-fashioned usage.
+    examples:
+      - Some {{wag}} had labelled the broken lift as a fitness programme.
+      - He was the office {{wag}}, always ready with a remark that made everyone laugh.
+      - Even the village {{wag}} could find nothing amusing to say about the flood.

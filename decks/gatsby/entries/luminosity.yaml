@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ac61ec5a-de77-4388-a2fc-6e3e8ab3e1ae
+term: luminosity
+pronunciation: /ˌluːmɪˈnɒsəti/
+senses:
+  - id: 02f4937e-671e-4d56-b28e-1cd2cd51d14d
+    pos: noun
+    definition: The quality or amount of light that something produces or appears to have.
+    examples:
+      - The painting's {{luminosity}} comes from its thin layers of colour.
+      - Astronomers compared the {{luminosity}} of the two stars.
+      - The pearl had a soft, milky {{luminosity}}.

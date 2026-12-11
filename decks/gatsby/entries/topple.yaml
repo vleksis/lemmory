@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 93350716-f6b0-4779-9e88-f535cc46872c
+term: topple
+pronunciation: /ˈtɒpəl/
+senses:
+  - id: 1e167fb6-bcac-4376-9dd9-9063dd833a9a
+    pos: verb
+    definition: To fall over or cause something to fall from an upright position.
+    examples:
+      - The vase {{toppled}} from the narrow shelf.
+      - A gust of wind {{toppled}} the empty chairs.
+      - He nearly {{toppled}} backwards into the water.
+  - id: ae0c39eb-1c1e-414b-abee-b0939e7edcb6
+    pos: verb
+    definition: To remove a leader or government from power.
+    examples:
+      - The rebellion {{toppled}} the military government.
+      - The scandal threatened to {{topple}} the minister.
+      - The party's own MPs eventually voted to {{topple}} their leader.

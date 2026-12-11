@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: e4069dc7-b8dd-44b6-9756-11695dccac5c
+term: uninflected
+pronunciation: /ˌʌnɪnˈflektɪd/
+senses:
+  - id: 11fc6499-c627-48b4-9308-b013b86aece4
+    pos: adjective
+    definition: Not changing word form to mark grammatical differences such as tense or number.
+    examples:
+      - English adverbs such as 'often' are {{uninflected}}.
+      - The dictionary lists the verb in its {{uninflected}} form.
+      - English adjectives usually remain {{uninflected}} for gender.
+  - id: 71f0f36e-c68d-4900-bb7e-e846c9beb658
+    pos: adjective
+    definition: Having little or no variation in the pitch or expression of the voice.
+    examples:
+      - She read the announcement in a flat, {{uninflected}} voice.
+      - His {{uninflected}} delivery made it difficult to tell whether he was joking.
+      - The actor practised an {{uninflected}} delivery for the role of the machine's voice.

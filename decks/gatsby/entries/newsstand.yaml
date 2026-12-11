@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 00676fc8-156e-42ee-b6e2-6eeff62638e7
+term: newsstand
+pronunciation: /ˈnjuːzstænd/
+senses:
+  - id: 973a5c15-ec55-4184-9f1d-d6c24e4753e1
+    pos: noun
+    definition: A small stall or counter where newspapers and magazines are sold.
+    examples:
+      - I bought a newspaper at the {{newsstand}} outside the station.
+      - The first issue sold out on {{newsstands}} within a few hours.
+      - She worked at her uncle's {{newsstand}} during the school holidays.

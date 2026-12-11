@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 61270270-4a3d-4d5f-a4e0-481895eb74a8
+term: snobbishly
+pronunciation: /ˈsnɒbɪʃli/
+senses:
+  - id: 25bcf07e-0f15-4026-8d7c-3f9b3527fdd8
+    pos: adverb
+    definition: In a way that treats people regarded as socially inferior with contempt.
+    examples:
+      - They {{snobbishly}} refused to invite anyone who had attended the local school.
+      - He spoke {{snobbishly}} about people who bought second-hand furniture.
+      - She {{snobbishly}} looked down on her cousins because they worked in shops.

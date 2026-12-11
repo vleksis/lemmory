@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b7e7bd57-f0e0-4f6a-8231-904947729ef2
+term: tantalize
+pronunciation: /ˈtæntəlaɪz/
+senses:
+  - id: 64a8c349-5b6a-4b55-a2c9-520a5bbd0462
+    pos: verb
+    definition: To excite someone's desire or curiosity while keeping satisfaction out of reach.
+    examples:
+      - The smell of fresh bread {{tantalized}} the hungry travellers.
+      - She {{tantalized}} us with hints about the surprise.
+      - A glimpse of the locked garden {{tantalized}} him.

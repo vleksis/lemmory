@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bd39f791-f298-4119-bbb1-f18c4e0eeddc
+term: append
+pronunciation: /əˈpend/
+senses:
+  - id: d4757c18-be7a-489f-bcea-38e63d141afd
+    pos: verb
+    definition: To add something to the end of a document or other item.
+    examples:
+      - Please {{append}} the survey results to your report.
+      - She {{appended}} a short note explaining the delay.
+      - The program {{appends}} each new entry to the log.

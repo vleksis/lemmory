@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ebf24a33-14b5-44d2-946a-59d3a6dc9f35
+term: retribution
+pronunciation: /ˌretrɪˈbjuːʃən/
+senses:
+  - id: 98209ed7-fe82-4503-9bbe-732f03d04c6c
+    pos: noun
+    definition: Punishment regarded as deserved repayment for a wrong.
+    examples:
+      - The witnesses feared {{retribution}} if they spoke publicly.
+      - He demanded {{retribution}} for the attack on his family.
+      - The story asks whether justice can exist without {{retribution}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2d22ff6e-376f-4bd2-a4fe-3bec690d8401
+term: devoid
+pronunciation: /dɪˈvɔɪd/
+senses:
+  - id: 7f49281b-3d75-4b6e-92c9-9f4296bda5c6
+    pos: adjective
+    definition: Completely lacking a particular thing or quality; usually followed by "of".
+    examples:
+      - The explanation was {{devoid}} of any supporting evidence.
+      - Despite its bright colours, the room felt {{devoid}} of warmth.
+      - The cave was almost {{devoid}} of plant life.

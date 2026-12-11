@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 647e7407-6d28-4efe-9372-5706b452600b
+term: scepticism
+pronunciation: /ˈskeptɪsɪzəm/
+senses:
+  - id: 0bd1b584-616e-4b7f-9bc0-ee22e7939993
+    pos: noun
+    definition: Doubt about whether a claim, belief, or promised result is true or reliable.
+    examples:
+      - The company's promises were met with widespread {{scepticism}}.
+      - A healthy degree of {{scepticism}} is useful when reading advertisements.
+      - After years of {{scepticism}}, she finally accepted that the treatment had helped her.

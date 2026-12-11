@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: eb38ac5b-186c-488b-819b-34884c2687d8
+term: entangle
+pronunciation: /ɪnˈtæŋɡəl/
+senses:
+  - id: ead4da74-c616-49d9-b5c8-40549de40a51
+    pos: verb
+    definition: To twist or catch things together so that they are difficult to separate or free.
+    cue: physical objects
+    examples:
+      - The bird's feet became {{entangled}} in discarded fishing line.
+      - Wind had {{entangled}} the kite strings around the branches.
+      - Her bracelet {{entangled}} itself in the loose threads of his scarf.
+  - id: 62d309f6-9092-4398-838e-0f3334c07851
+    pos: verb
+    definition: To involve someone in complicated relationships or problems that are hard to escape.
+    cue: difficult situation
+    examples:
+      - He became {{entangled}} in a legal dispute over his uncle's estate.
+      - The agreement could {{entangle}} both countries in a wider conflict.
+      - She had no wish to be {{entangled}} in another family's arguments.

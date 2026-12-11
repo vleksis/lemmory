@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6dddc6f6-2a33-41c6-a425-f031c02c7aef
+term: perspire
+pronunciation: /pəˈspaɪə/
+senses:
+  - id: 9060335b-1582-4107-9171-3ce76e944aa2
+    pos: verb
+    definition: To produce sweat through the skin.
+    examples:
+      - He began to {{perspire}} in the crowded room.
+      - She was {{perspiring}} heavily after the climb.
+      - Waiting outside the interview room, she began to {{perspire}} despite the cold.

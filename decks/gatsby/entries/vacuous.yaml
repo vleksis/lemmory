@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4044a456-a458-4a24-8385-37771b4274de
+term: vacuous
+pronunciation: /ˈvækjuəs/
+senses:
+  - id: 4a933be6-094b-41e4-a089-48807f993337
+    pos: adjective
+    definition: Showing little intelligence, thought, or meaningful content.
+    examples:
+      - The interview consisted of {{vacuous}} questions about clothes and parties.
+      - He gave a {{vacuous}} smile and changed the subject.
+      - The campaign's {{vacuous}} slogans offered no clue to what the party would actually do.

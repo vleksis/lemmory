@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: db457659-a998-4a29-b7a8-9fd6c46affd0
+term: drawbridge
+pronunciation: /ˈdrɔːbrɪdʒ/
+senses:
+  - id: c2796e33-f11e-4a54-a479-7d11ea060c2c
+    pos: noun
+    definition: A bridge that can be raised to prevent access or let boats pass.
+    examples:
+      - The castle's {{drawbridge}} was raised at sunset.
+      - Traffic stopped while the {{drawbridge}} opened for a ship.
+      - A broken chain left the {{drawbridge}} stuck halfway up.

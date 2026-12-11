@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3f83baa3-e798-46b2-84d7-aa18b6936613
+term: defunct
+pronunciation: /dɪˈfʌŋkt/
+senses:
+  - id: 3b5d2247-4d32-49a8-af22-e0dade0db2ef
+    pos: adjective
+    definition: No longer existing, operating, or in use.
+    examples:
+      - The building once housed a now {{defunct}} newspaper.
+      - The website still listed several {{defunct}} email addresses.
+      - The treaty became {{defunct}} when both countries withdrew from it.

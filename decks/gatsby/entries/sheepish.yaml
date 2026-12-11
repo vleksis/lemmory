@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8e374a6e-0d01-4116-a168-88fc4104b53c
+term: sheepish
+pronunciation: /ˈʃiːpɪʃ/
+senses:
+  - id: b2631779-a7ea-429f-b3b2-8ed711409abf
+    pos: adjective
+    definition: Embarrassed because you have done something foolish or wrong.
+    examples:
+      - He gave a {{sheepish}} smile when he realised his mistake.
+      - She looked {{sheepish}} about arriving so late.
+      - The boy's {{sheepish}} expression gave him away.

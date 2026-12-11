@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: af4af42c-7eb5-43a6-8d9e-123c66a01b19
+term: ajar
+pronunciation: /əˈdʒɑː/
+senses:
+  - id: 814951cf-bcb6-445a-866d-064170843802
+    pos: adjective
+    definition: Slightly open, usually describing a door or window.
+    examples:
+      - Leave the window {{ajar}} so that the paint fumes can escape.
+      - Through the door, which stood {{ajar}}, she could hear someone crying.
+      - The cupboard would not close properly and remained {{ajar}} all night.

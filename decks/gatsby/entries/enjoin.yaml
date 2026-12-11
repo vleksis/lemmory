@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8f920fbf-3d0c-4c18-9495-b3b413c0ff4c
+term: enjoin
+pronunciation: /ɪnˈdʒɔɪn/
+senses:
+  - id: 5c0992f3-cd19-4ce7-92de-ae0777030b27
+    pos: verb
+    definition: To formally order or strongly urge someone to do something.
+    examples:
+      - The commander {{enjoined}} the officers to remain alert.
+      - The rules {{enjoin}} silence during the ceremony.
+      - His final letter {{enjoined}} his children to support one another.
+  - id: 9e069193-c6d9-47ed-9507-c8637959d1a3
+    pos: verb
+    definition: To legally prevent someone from doing something by a court order.
+    examples:
+      - The court {{enjoined}} the company from selling the disputed product.
+      - The landlord was {{enjoined}} from entering the property.
+      - The judge {{enjoined}} publication of the confidential material.

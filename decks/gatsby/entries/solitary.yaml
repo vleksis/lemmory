@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 6ec3fedd-9f2f-411c-bc12-b1ab9a42b68c
+term: solitary
+pronunciation: /ˈsɒlɪtəri/
+senses:
+  - id: 6a770d9b-a2db-403e-8787-0dc93138ecad
+    pos: adjective
+    definition: Alone, without companions, or existing as a single thing.
+    examples:
+      - A {{solitary}} figure stood on the beach.
+      - She preferred {{solitary}} walks to crowded gatherings.
+      - A {{solitary}} tree broke the flat horizon.
+  - id: 1a6680fc-ca40-4a31-b4b3-a068e365199a
+    pos: noun
+    definition: Imprisonment alone in a cell, separated from other prisoners.
+    examples:
+      - He spent several weeks in {{solitary}}.
+      - The prisoner was released from {{solitary}} after the inquiry.
+      - She described the isolation of being held in {{solitary}}.

@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 90eedc3a-17b4-4c61-93ea-b18c62a0ad36
+term: fender
+pronunciation: /ˈfendə/
+senses:
+  - id: e34d320d-aa35-46ff-87f9-532f3ec8c44b
+    pos: noun
+    definition: The body panel over or around a car wheel, called a wing in British English.
+    examples:
+      - The collision left a dent in the car's front {{fender}}.
+      - Mud had collected beneath the rear {{fender}}.
+      - She recognised the stolen car by the yellow stripe painted across its {{fender}}.
+  - id: 2ee5e6a2-6a9b-47ed-a41d-62d425e5b62d
+    pos: noun
+    definition: A protective cushion placed between a boat and another surface.
+    examples:
+      - Rubber {{fenders}} protected the boat beside the quay.
+      - He hung a {{fender}} over the side before docking.
+      - The old rope {{fender}} had worn through and needed replacing.
+  - id: d82287e4-df7c-4e83-977e-afe4600e3376
+    pos: noun
+    definition: A low guard placed around the front of a fireplace.
+    examples:
+      - A brass {{fender}} surrounded the open fireplace.
+      - She polished the old iron {{fender}}.
+      - The fallen coal stopped against the {{fender}}.

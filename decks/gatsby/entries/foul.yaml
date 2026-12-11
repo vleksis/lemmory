@@ -1,0 +1,52 @@
+schema: vocabulary/v1
+id: ad032289-c846-44a5-b7d7-bc9122632d71
+term: foul
+pronunciation: /faʊl/
+senses:
+  - id: 7ee43289-1fa7-4388-8b77-f237b9cbb562
+    pos: adjective
+    definition: Extremely unpleasant, dirty, or offensive.
+    cue: unpleasantness
+    examples:
+      - A {{foul}} smell rose from the blocked drain.
+      - The water tasted so {{foul}} that she spat it out.
+      - He was in a {{foul}} mood after missing the last train.
+  - id: bd72e8b4-0b80-4f7c-9741-2607a11b9b16
+    pos: adjective
+    definition: Very bad, with conditions such as heavy rain, wind, or cold.
+    cue: weather
+    examples:
+      - '{{Foul}} weather kept the fishing boats in harbour.'
+      - We postponed the climb because the forecast looked {{foul}}.
+      - The rescue crew continued searching in the {{foulest}} conditions of the winter.
+  - id: 0cd496ea-9fa1-4a03-a485-6aa3b217dcd1
+    pos: adjective
+    definition: Wicked, dishonest, or contrary to what is fair.
+    cue: conduct
+    examples:
+      - The police found no evidence of {{foul}} play.
+      - It was a {{foul}} betrayal of the trust she had placed in him.
+      - He was determined to win by fair means or {{foul}}.
+  - id: 375be07b-9371-4ec5-ae14-e90c13bd279d
+    pos: noun
+    definition: An action that breaks the rules of a sport.
+    examples:
+      - The referee awarded a penalty for a {{foul}} inside the area.
+      - Repeated {{fouls}} broke up the rhythm of the match.
+      - The crowd protested, but the replay showed that it was a clear {{foul}}.
+  - id: 84ea8b50-8dc5-4fee-bded-06974007427a
+    pos: verb
+    definition: To act illegally against another player during a game.
+    cue: sport
+    examples:
+      - The defender {{fouled}} her just as she was about to shoot.
+      - He was sent off for deliberately {{fouling}} the goalkeeper.
+      - You cannot {{foul}} an opponent simply to stop the clock.
+  - id: fee2420c-a0e2-4b6e-ac77-6e9f39b0c868
+    pos: verb
+    definition: To make something dirty or polluted.
+    cue: contamination
+    examples:
+      - Oil from the wreck {{fouled}} several kilometres of coastline.
+      - Owners must not allow their dogs to {{foul}} the pavement.
+      - Waste from the factory had {{fouled}} the stream where the children used to play.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 485221de-abf8-4dff-84d2-4876bd5d212c
+term: defer
+pronunciation: /dɪˈfɜː/
+senses:
+  - id: 340c54f9-47c0-46ce-9275-bec052046097
+    pos: verb
+    definition: To delay something until a later time.
+    examples:
+      - They decided to {{defer}} the vote until Monday.
+      - She {{deferred}} her place at university for a year.
+      - Customers may {{defer}} payment for up to six months.
+  - id: 59165919-a29c-47e8-8b54-8782f5e9bfb8
+    pos: verb
+    definition: To accept another person's judgement or wishes out of respect.
+    examples:
+      - I will {{defer}} to your experience on this matter.
+      - The junior officers {{deferred}} to their commander.
+      - Although she owned the house, she {{deferred}} to her partner's wishes about the decor.

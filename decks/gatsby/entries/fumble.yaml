@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a434b6fa-4e1a-4445-bc31-e3a9402d4142
+term: fumble
+pronunciation: /ˈfʌmbəl/
+senses:
+  - id: 84af65d8-af12-464e-bccf-84194e0311e5
+    pos: verb
+    definition: To handle or search for something awkwardly with your hands.
+    examples:
+      - She {{fumbled}} for her keys in the dark.
+      - He {{fumbled}} with the unfamiliar camera controls.
+      - The goalkeeper {{fumbled}} the ball and dropped it.
+  - id: 75b394bd-ee94-4bbc-993c-3fce0deb4ef2
+    pos: verb
+    definition: To do or say something clumsily or without confidence.
+    examples:
+      - He {{fumbled}} his explanation of the missing money.
+      - The interviewer {{fumbled}} through the opening questions.
+      - The council {{fumbled}} its response to the flood, sending supplies to the wrong villages.

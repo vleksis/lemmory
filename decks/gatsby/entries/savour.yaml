@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: a2ba854d-8a9e-4a21-9447-f42b7dce4bfd
+term: savour
+pronunciation: /ˈseɪvə/
+senses:
+  - id: 2de53bb5-8517-48d4-a3a4-292aebda5ee7
+    pos: verb
+    definition: To take time to appreciate the pleasure of a taste, feeling, or experience.
+    cue: enjoyment
+    examples:
+      - He closed his eyes to {{savour}} the first sip of coffee.
+      - For a moment, the exhausted runners simply stood and {{savoured}} their victory.
+      - We walked home slowly, {{savouring}} the rare chance to talk without interruptions.
+  - id: 8934b29c-3d52-42e0-ad7a-134c0365509a
+    pos: verb
+    definition: To suggest a particular quality, often an unpleasant one, in the formal expression savour of.
+    cue: impression
+    examples:
+      - The invitation {{savoured of}} an order rather than a friendly request.
+      - Giving the contract to his brother {{savours of}} favouritism.
+      - After weeks of celebration, the return to routine {{savoured of}} anticlimax.
+  - id: 21a20ddf-a416-4f04-891f-9c135a4979e7
+    pos: noun
+    definition: A distinctive taste or smell, especially a pleasant one, in literary usage.
+    examples:
+      - The {{savour}} of roasting chestnuts drifted across the square.
+      - A little lemon gave a fresh {{savour}} to the rich sauce.
+      - The herbs had dried out and lost much of their {{savour}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5822ac70-cfef-4850-b033-503173be5c65
+term: addendum
+pronunciation: /əˈdendəm/
+senses:
+  - id: 0c15bbf3-72d2-41bd-8cd7-3a8dd6c74b22
+    pos: noun
+    definition: An extra section added to a completed document to supply or correct information.
+    examples:
+      - The author included an {{addendum}} explaining the new evidence.
+      - Please read the {{addenda}} before signing the revised agreement.
+      - An {{addendum}} corrected the dates printed in the original programme.

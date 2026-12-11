@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 960dff27-adec-4c45-850f-8e14fe60c8d6
+term: languid
+pronunciation: /ˈlæŋɡwɪd/
+senses:
+  - id: a100f0bb-388a-4077-8923-0154bd3766ef
+    pos: adjective
+    definition: Slow and lacking energy, often in a relaxed or graceful way.
+    examples:
+      - She stretched a {{languid}} arm towards the bowl of fruit.
+      - The heat left everyone feeling {{languid}} and unwilling to move.
+      - The song's {{languid}} rhythm suited the sleepy summer afternoon.

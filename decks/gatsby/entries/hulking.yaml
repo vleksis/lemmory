@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d50da3f9-73b6-40fb-921f-044d8c19b0c7
+term: hulking
+pronunciation: /ˈhʌlkɪŋ/
+senses:
+  - id: ac0b809a-4698-4858-9d5b-a6a7404592d0
+    pos: adjective
+    definition: Very large and heavy, often appearing awkward or threatening.
+    examples:
+      - A {{hulking}} security guard blocked the narrow entrance.
+      - The factory's {{hulking}} silhouette dominated the waterfront.
+      - We finally replaced the {{hulking}} old television that occupied half the cupboard.

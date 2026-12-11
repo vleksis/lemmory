@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bedecfcf-2b0c-49bc-9e29-be8d09139c4b
+term: innumerable
+pronunciation: /ɪˈnjuːmərəbəl/
+senses:
+  - id: a61b0da4-60af-45f8-a28c-a6725c1fb777
+    pos: adjective
+    definition: So many that they cannot easily be counted.
+    examples:
+      - We passed {{innumerable}} little shops on the way to the station.
+      - He had told the story {{innumerable}} times, but still enjoyed it.
+      - '{{Innumerable}} tiny lights covered the hillside after dark.'

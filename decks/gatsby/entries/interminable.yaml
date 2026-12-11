@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 45101395-ab20-434f-b18c-f3c4e06c3a34
+term: interminable
+pronunciation: /ɪnˈtɜːmɪnəbəl/
+senses:
+  - id: b1a9db4c-a389-4e4c-8c75-cfdd0f80510a
+    pos: adjective
+    definition: Lasting so long that it seems never to end, usually in a boring or unpleasant way.
+    examples:
+      - We sat through an {{interminable}} speech before dinner was served.
+      - The {{interminable}} wait at the border exhausted everyone.
+      - The novel's {{interminable}} descriptions made her skip entire chapters.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0bfd5a1b-461f-4bfe-a524-0eca96e53189
+term: clamorous
+pronunciation: /ˈklæmərəs/
+senses:
+  - id: b623600e-32dc-45ed-b196-99905ce3e966
+    pos: adjective
+    definition: Making loud, persistent noise, especially while demanding something.
+    examples:
+      - A {{clamorous}} crowd gathered outside the station.
+      - The announcement met with {{clamorous}} demands for an explanation.
+      - We escaped from the {{clamorous}} hall into a quiet courtyard.

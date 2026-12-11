@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: b03b2eb9-7237-4479-9b81-3da925b4c617
+term: solemn
+pronunciation: /ˈsɒləm/
+senses:
+  - id: 5870cc59-454a-4007-a0ff-ed8d540c4f83
+    pos: adjective
+    definition: Very serious in manner, feeling, or intention.
+    examples:
+      - Her usually cheerful face had become {{solemn}}.
+      - He made a {{solemn}} promise never to reveal their secret.
+      - The judge reminded the witnesses of their {{solemn}} duty to tell the truth.
+  - id: e2cfaadf-9313-4b48-aaf3-4830544c9d8e
+    pos: adjective
+    definition: Formal and dignified, especially as part of an important ceremony.
+    examples:
+      - A {{solemn}} ceremony marked the anniversary of the disaster.
+      - The delegates observed a {{solemn}} procession through the cathedral.
+      - They exchanged vows in a {{solemn}} service attended by only their closest relatives.

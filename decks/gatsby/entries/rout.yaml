@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 04d5ee5a-2bca-46af-b3d2-524a3834b84e
+term: rout
+pronunciation: /raʊt/
+senses:
+  - id: 82f9e57c-9ae3-4c8b-8ddb-6bf907927025
+    pos: noun
+    definition: A complete defeat, especially one in which the losing side retreats in confusion.
+    examples:
+      - The army's retreat soon became a {{rout}}.
+      - What began as a close match ended in a humiliating {{rout}} for the visitors.
+      - The governing party suffered an electoral {{rout}}, losing more than half its seats.
+  - id: a090bf03-056d-4ca2-b43f-fe2cd10b2fc9
+    pos: verb
+    definition: To defeat an opponent completely and decisively.
+    examples:
+      - The rebels were {{routed}} before they reached the city.
+      - Our team {{routed}} the league leaders by five goals to nil.
+      - The opposition {{routed}} the governing party in the local elections.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 614fb443-f00a-4452-bd98-1890ba13d643
+term: murky
+pronunciation: /ˈmɜːki/
+senses:
+  - id: 1ba36660-ded8-48ff-a9f5-509a10873159
+    pos: adjective
+    definition: Dark, dirty, or cloudy enough to make seeing difficult.
+    examples:
+      - Fish moved slowly through the {{murky}} water.
+      - We entered a {{murky}} room lit by a single candle.
+      - The headlights barely penetrated the {{murky}} fog.
+  - id: 7150467c-5ac6-4254-80e1-9f2ec672be8d
+    pos: adjective
+    definition: Unclear, confusing, or suspiciously secretive.
+    examples:
+      - The company's financial history remains {{murky}}.
+      - The investigation explored the {{murky}} world of illegal gambling.
+      - The exact circumstances of the agreement are {{murky}}.

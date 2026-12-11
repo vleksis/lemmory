@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a84c129c-6a10-401f-ad61-bb59afb36523
+term: smirk
+pronunciation: /smɜːk/
+senses:
+  - id: 182084fa-43a7-41a0-bcf7-f8567e0890a0
+    pos: verb
+    definition: To smile in a way that shows annoying satisfaction with yourself or someone else's difficulty.
+    examples:
+      - He {{smirked}} when his rival stumbled over the answer.
+      - Stop {{smirking}} and tell us what really happened.
+      - She {{smirked}} at her own reflection, pleased with the effect of the expensive coat.
+  - id: bd577e5d-01b7-4696-a87f-afbd43072976
+    pos: noun
+    definition: A smile that expresses unpleasant satisfaction or self-importance.
+    examples:
+      - A knowing {{smirk}} appeared on her face.
+      - His {{smirk}} disappeared as soon as the results were announced.
+      - It took all her self-control to keep a {{smirk}} off her face during his pompous speech.

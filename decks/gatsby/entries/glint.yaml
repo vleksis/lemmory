@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: dd8f8eba-f493-4e41-bbd4-89a4f570a3e3
+term: glint
+pronunciation: /ɡlɪnt/
+senses:
+  - id: 2fab88dc-8b75-4b22-8274-23fa9b8e3c08
+    pos: noun
+    definition: A small, brief flash of reflected light or expression.
+    examples:
+      - A {{glint}} of metal caught her attention.
+      - He noticed a dangerous {{glint}} in the stranger's eyes.
+      - From the valley, we could see the occasional {{glint}} of sunlight on the glacier.
+  - id: 94ae88f9-f9cd-4375-bda4-69d58da7d14d
+    pos: verb
+    definition: To reflect light in small, bright flashes.
+    examples:
+      - The knife {{glinted}} beneath the lamp.
+      - Her earrings {{glinted}} as she turned.
+      - Sunlight {{glinted}} on the rippling water.

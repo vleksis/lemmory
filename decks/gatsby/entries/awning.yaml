@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f382d379-2897-47f7-8e5f-5ed1e6c0659c
+term: awning
+pronunciation: /ˈɔːnɪŋ/
+senses:
+  - id: ca85b71d-3306-4c01-ab5e-991e1519f4db
+    pos: noun
+    definition: A cover projecting from a building to provide shade or shelter.
+    examples:
+      - We ate lunch beneath the striped {{awning}}.
+      - The shopkeeper lowered the {{awning}} against the afternoon sun.
+      - Rain dripped from the canvas {{awning}} above the door.

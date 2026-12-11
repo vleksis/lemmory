@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5d454508-8a4b-4a83-bc19-6cf315f8c1c6
+term: gasp
+pronunciation: /ɡɑːsp/
+senses:
+  - id: c382bc24-9de2-4da3-9552-5174bf984ede
+    pos: verb
+    definition: To take a sudden breath because of surprise, pain, or difficulty breathing.
+    examples:
+      - She {{gasped}} when she saw the damage.
+      - He surfaced, {{gasping}} for air.
+      - The exhausted runner {{gasped}} out a few words.
+  - id: b46af294-0951-45c5-b4d4-ae19c2cd1a84
+    pos: noun
+    definition: A sudden sharp intake of breath.
+    examples:
+      - A {{gasp}} went through the crowd.
+      - She gave a little {{gasp}} of delight.
+      - He struggled to speak between {{gasps}}.

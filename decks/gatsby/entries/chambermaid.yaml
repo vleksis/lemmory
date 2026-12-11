@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c8e6723a-ba10-47fa-a084-3c6bf3492a6b
+term: chambermaid
+pronunciation: /ˈtʃeɪmbəmeɪd/
+senses:
+  - id: 33196bbf-7145-45d6-8a66-0fba879b4f22
+    pos: noun
+    definition: A woman employed to clean bedrooms in a hotel or large house.
+    examples:
+      - The {{chambermaid}} found a necklace beneath the bed.
+      - She worked as a {{chambermaid}} at a seaside hotel.
+      - The guests left a generous tip for the {{chambermaid}} who had looked after their rooms.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3c77f473-09ed-4626-a2fe-883a40d1934f
+term: insidious
+pronunciation: /ɪnˈsɪdiəs/
+senses:
+  - id: 22f51c62-1797-4acf-a493-bac8abc49b98
+    pos: adjective
+    definition: Gradually causing serious harm in a way that is difficult to notice at first.
+    examples:
+      - An {{insidious}} rivalry slowly damaged their friendship.
+      - The film explores the {{insidious}} influence of constant surveillance.
+      - The disease was particularly {{insidious}} because it caused little pain in its early stages.

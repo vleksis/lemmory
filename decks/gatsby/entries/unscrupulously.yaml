@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3a8bfe96-921e-4ce2-813a-f58f5e5cea16
+term: unscrupulously
+pronunciation: /ʌnˈskruːpjələsli/
+senses:
+  - id: 5219c40f-2fc0-402f-a9df-d9b55ccbd1a4
+    pos: adverb
+    definition: Without concern for honesty or the rights of other people.
+    examples:
+      - The company {{unscrupulously}} exploited workers who could not afford to complain.
+      - He {{unscrupulously}} used private information to discredit his rival.
+      - The landlord {{unscrupulously}} kept the deposit without explaining why.

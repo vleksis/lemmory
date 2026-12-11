@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ff8d1f45-b0bc-4bec-92ac-69a70a55d46a
+term: disarray
+pronunciation: /ˌdɪsəˈreɪ/
+senses:
+  - id: 910e99e8-6463-430a-9674-4b7b01bf8192
+    pos: noun
+    definition: A state of disorder, confusion, or poor organisation.
+    examples:
+      - We found the office in {{disarray}}, with files scattered across the floor.
+      - The unexpected resignation threw the campaign into {{disarray}}.
+      - Strong winds left her carefully arranged hair in {{disarray}}.

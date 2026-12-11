@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 0283c437-6b59-4af5-9862-f92eefdba588
+term: creak
+pronunciation: /kriːk/
+senses:
+  - id: 09ab7102-6b5f-4d36-92fa-a89645c077c2
+    pos: verb
+    definition: To make a long, high sound when moving or under pressure.
+    examples:
+      - The wooden stairs {{creaked}} beneath his feet.
+      - An old sign {{creaked}} in the wind.
+      - The gate {{creaked}} open slowly.
+  - id: 82cb5762-34c6-4579-a1a3-d79ee4889b4e
+    pos: noun
+    definition: A long, high sound made by something moving or bending.
+    examples:
+      - We heard the {{creak}} of a floorboard upstairs.
+      - The chair gave a loud {{creak}} as he sat down.
+      - The sailors recognised the {{creak}} of ropes tightening in the wind.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 557c9cf4-b8c5-4904-a1b1-74c2a388b262
+term: levity
+pronunciation: /ˈlevəti/
+senses:
+  - id: 739096db-372b-4b93-bb0e-88392aeb010b
+    pos: noun
+    definition: Humour or a lack of seriousness, especially when a serious attitude might be expected.
+    examples:
+      - Her small joke brought a welcome moment of {{levity}} to the tense meeting.
+      - The chair warned that the subject should not be treated with {{levity}}.
+      - The review praised the novel's {{levity}} without suggesting that its subject was trivial.

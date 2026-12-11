@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: afb71537-7663-42c9-bb9f-c4720f627a8c
+term: incredulous
+pronunciation: /ɪnˈkredʒələs/
+senses:
+  - id: 7223a34e-0044-4b70-bfcc-adf30e2b8886
+    pos: adjective
+    definition: Unable or unwilling to believe something, often because it seems surprising or absurd.
+    examples:
+      - She gave him an {{incredulous}} look when he named the price.
+      - The audience was {{incredulous}} at the claim that the painting had taken only an hour.
+      - Even after seeing the photographs, the editor remained {{incredulous}}.

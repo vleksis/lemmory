@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a2ad94b1-7d3a-4802-b076-4b9858f2f991
+term: corroborate
+pronunciation: /kəˈrɒbəreɪt/
+senses:
+  - id: 2fea5eaa-8d01-43f9-937b-2b0a3652a24b
+    pos: verb
+    definition: To provide additional evidence that supports a statement or explanation.
+    examples:
+      - The camera footage {{corroborated}} the driver's account.
+      - We could find no documents to {{corroborate}} her claim.
+      - Tree-ring measurements {{corroborate}} the archaeologists' estimate of the building's age.

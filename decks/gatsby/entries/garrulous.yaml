@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 665290ad-8662-4131-90f2-4f05c5d6c8f0
+term: garrulous
+pronunciation: /ˈɡærələs/
+senses:
+  - id: cc894510-f37e-4dd4-9a16-1003956a663e
+    pos: adjective
+    definition: Talking a great deal, especially about things that seem unimportant.
+    examples:
+      - Our {{garrulous}} neighbour could turn a greeting into an hour-long conversation.
+      - The normally quiet porter became {{garrulous}} whenever anyone mentioned football.
+      - The {{garrulous}} narrator repeatedly interrupts the story with memories of his own childhood.

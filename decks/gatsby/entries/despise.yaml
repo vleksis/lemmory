@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f2e6b05e-4586-4dfe-aee8-a560e383d19c
+term: despise
+pronunciation: /dɪˈspaɪz/
+senses:
+  - id: 7fa6c83f-e60e-447d-a9c9-2713bfc65eb1
+    pos: verb
+    definition: To dislike someone or something strongly and consider them unworthy of respect.
+    examples:
+      - She {{despised}} his habit of blaming other people.
+      - He came to {{despise}} the corruption around him.
+      - The two rivals openly {{despised}} each other.

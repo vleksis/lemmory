@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4e7e3442-e88f-4ea9-b909-b2ce3c9b2a69
+term: ballroom
+pronunciation: /ˈbɔːlruːm/
+senses:
+  - id: cf5ff5f1-c3be-4437-9714-21d06b33150c
+    pos: noun
+    definition: A large room used for formal dancing and social events.
+    examples:
+      - The guests gathered in the hotel's restored {{ballroom}}.
+      - A small orchestra played at one end of the {{ballroom}}.
+      - Tall mirrors lined the walls of the empty {{ballroom}}.

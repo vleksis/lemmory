@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 341d6f21-1f0b-4e48-b42a-51138e85401b
+term: appalling
+pronunciation: /əˈpɔːlɪŋ/
+senses:
+  - id: 6aa0304a-db32-4c50-a751-324b5ed9b748
+    pos: adjective
+    definition: Extremely bad, unpleasant, or shocking.
+    examples:
+      - The inspection revealed {{appalling}} conditions in the kitchen.
+      - His {{appalling}} treatment of the staff drove several people to resign.
+      - The goalkeeper made an {{appalling}} error in the final minute.

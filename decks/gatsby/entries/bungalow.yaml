@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4dad79a1-dca1-4129-b558-60745e982746
+term: bungalow
+pronunciation: /ˈbʌŋɡələʊ/
+senses:
+  - id: a0cd9021-acfc-4e11-ab70-8b84fc99f43b
+    pos: noun
+    definition: A house with its main rooms on one floor.
+    examples:
+      - They retired to a small {{bungalow}} near the coast.
+      - The {{bungalow}} has a garden large enough for vegetables.
+      - A row of white {{bungalows}} stood beyond the dunes.

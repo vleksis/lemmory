@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1956123a-3f6d-4d0a-a65b-773824637d33
+term: fluctuate
+pronunciation: /ˈflʌktʃueɪt/
+senses:
+  - id: 07b76437-5202-499d-98f1-69c9f72c7eb5
+    pos: verb
+    definition: To rise and fall or change repeatedly rather than remain steady.
+    examples:
+      - Temperatures {{fluctuate}} sharply in the desert.
+      - Her confidence {{fluctuated}} throughout the competition.
+      - The price has been {{fluctuating}} between ten and twelve pounds.

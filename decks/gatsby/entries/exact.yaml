@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 24703519-ea47-4309-bd37-183a3f026598
+term: exact
+pronunciation: /ɪɡˈzækt/
+senses:
+  - id: b4fcdd5e-b69e-456d-823c-bfd0cb4daa65
+    pos: verb
+    definition: To demand and obtain something, or cause someone to suffer a cost or punishment.
+    examples:
+      - The captors {{exacted}} a large ransom before releasing the merchant.
+      - Years of working through the night had {{exacted}} a heavy toll on her health.
+      - He staged the reunion to {{exact}} an apology from his former partner.
+  - id: 2027c30a-6b6f-44d4-8d8a-e644eff3db81
+    pos: adjective
+    definition: Correct in every detail, with nothing approximate or different.
+    examples:
+      - Can you remember the {{exact}} words she used?
+      - The model is an {{exact}} copy of the original ship.
+      - We know the meeting is in June, but the {{exact}} date has not been agreed.

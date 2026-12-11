@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: ea36316a-6967-4d77-9ce3-d6e6fc9984d5
+term: scorn
+pronunciation: /skɔːn/
+senses:
+  - id: 07d2f2dc-d85d-4bf9-a0ed-694fbffa3885
+    pos: noun
+    definition: A strong feeling that someone or something deserves no respect.
+    examples:
+      - She made no attempt to hide her {{scorn}} for the proposal.
+      - His claim that the rules did not apply to him attracted widespread {{scorn}}.
+      - She could hear the {{scorn}} in his laughter.
+  - id: 3f3cd7f9-8462-4079-9f22-8a26fd191e72
+    pos: verb
+    definition: To treat someone or something as worthless or unworthy of respect.
+    examples:
+      - The critics {{scorned}} his early paintings.
+      - She {{scorned}} the suggestion that wealth made a person important.
+      - The champion {{scorned}} an easy victory and insisted on facing the strongest opponent.

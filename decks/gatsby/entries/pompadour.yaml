@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 379c3604-3d53-43d8-a77e-73ae1aa3ef32
+term: pompadour
+pronunciation: /ˈpɒmpədɔː/
+senses:
+  - id: 0570281a-7f1c-415f-96e1-fb44dea5f6b6
+    pos: noun
+    definition: A hairstyle in which the front hair is swept upwards and back into a high shape.
+    examples:
+      - He spent several minutes combing his hair into a {{pompadour}}.
+      - The singer's tall {{pompadour}} became part of his stage image.
+      - A gust of wind flattened the {{pompadour}} he had spent so long styling.

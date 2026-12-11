@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 31ed3681-2b14-44ff-80d4-b59857924e41
+term: superfluous
+pronunciation: /suːˈpɜːfluəs/
+senses:
+  - id: 872a3424-8918-479a-bcf3-1e8cf9f77887
+    pos: adjective
+    definition: Additional to what is needed or useful.
+    examples:
+      - Remove any {{superfluous}} words from the final paragraph.
+      - Now that the process is automatic, a second manual check seems {{superfluous}}.
+      - She felt {{superfluous}} now that the children no longer needed her help.

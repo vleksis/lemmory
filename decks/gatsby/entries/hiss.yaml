@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 7c1740c2-dd31-46cd-8353-dad60bdd7b6e
+term: hiss
+pronunciation: /hɪs/
+senses:
+  - id: 746303ff-7e8e-4d93-ab38-4bf23867731a
+    pos: verb
+    definition: To make a long, sharp sound like escaping air, or speak in that way.
+    examples:
+      - The snake {{hissed}} as we approached.
+      - Steam {{hissed}} from the damaged pipe.
+      - '''Be quiet,'' she {{hissed}} through her teeth.'
+  - id: 7508e0c6-8b81-4cdd-9ad8-a0e6745f8bff
+    pos: noun
+    definition: A long, sharp sound like escaping air.
+    examples:
+      - A faint {{hiss}} came from the radio.
+      - We heard the {{hiss}} of gas escaping.
+      - The audience greeted the villain with theatrical {{hisses}}.

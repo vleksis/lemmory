@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7985c69c-1ca7-4551-8334-865ba7f59672
+term: lurk
+pronunciation: /lɜːk/
+senses:
+  - id: 48beba5b-3d0a-4219-9a41-bf8d462df43b
+    pos: verb
+    definition: To remain hidden or unnoticed, often while waiting or posing a threat.
+    examples:
+      - A stranger was {{lurking}} in the doorway.
+      - Unexpected costs may {{lurk}} beneath the attractive offer.
+      - The cat {{lurked}} behind the garden wall.

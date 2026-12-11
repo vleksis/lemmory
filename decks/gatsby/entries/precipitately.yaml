@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0f2a49e4-bad7-4877-872f-abc5d4b7e37b
+term: precipitately
+pronunciation: /prɪˈsɪpɪtətli/
+senses:
+  - id: 0658d616-74e9-4858-b648-46e9f1e4ecd8
+    pos: adverb
+    definition: With sudden and excessive haste, often without enough thought or preparation.
+    examples:
+      - The minister resigned {{precipitately}} before the investigation had finished.
+      - They left the city so {{precipitately}} that most of their belongings remained behind.
+      - She regretted accepting the offer so {{precipitately}}, without even asking about the salary.

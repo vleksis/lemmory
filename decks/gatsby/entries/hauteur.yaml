@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 15dc13b3-6ee0-42e3-b9ac-cf12bb8a6662
+term: hauteur
+pronunciation: /əʊˈtɜː/
+senses:
+  - id: 4586efd9-7494-49f1-86f9-e1880b38d4d7
+    pos: noun
+    definition: An arrogant manner suggesting that you consider yourself superior to others.
+    examples:
+      - She received the apology with icy {{hauteur}}.
+      - His {{hauteur}} alienated even his closest colleagues.
+      - The actress lowered her glasses with an air of {{hauteur}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 96598510-7470-4b4f-94b5-003c36fc4ffc
+term: coherent
+pronunciation: /kəʊˈhɪərənt/
+senses:
+  - id: 4e0c3012-373f-448a-9092-839bc60dedfc
+    pos: adjective
+    definition: Clear and understandable, with ideas or parts that fit together logically.
+    examples:
+      - She turned a pile of interview notes into a {{coherent}} account of the strike.
+      - The council needs a {{coherent}} plan for housing, transport, and public services.
+      - After a glass of water and a few minutes of rest, he was {{coherent}} enough to describe the accident.

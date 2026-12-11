@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4a4f3618-bcb0-4478-9d91-b6e6bde1fe51
+term: recede
+pronunciation: /rɪˈsiːd/
+senses:
+  - id: 571c0509-be12-4607-8f23-6ac6e0211948
+    pos: verb
+    definition: To move away or draw back from a position.
+    examples:
+      - The coastline {{receded}} as the ferry gained speed.
+      - The floodwater began to {{recede}} overnight.
+      - His hairline had been {{receding}} for several years.
+  - id: 9959a8ff-3dbb-449c-815f-1372c112ca8c
+    pos: verb
+    definition: To become weaker, less serious, or less noticeable.
+    examples:
+      - The pain gradually {{receded}}.
+      - The possibility of an agreement seemed to {{recede}} each day.
+      - Her fears {{receded}} as she became more familiar with the work.

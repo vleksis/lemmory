@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d4d9f174-1e1f-4ba4-abe2-481c8bb477a0
+term: ashen
+pronunciation: /ˈæʃən/
+senses:
+  - id: 8d494e4e-69cc-4f7d-a2cd-27fbdc6487dc
+    pos: adjective
+    definition: Very pale, especially because of fear, shock, or illness.
+    examples:
+      - Her face turned {{ashen}} when she recognised the caller's voice.
+      - An {{ashen}} passenger stepped off the boat and sat down on the quay.
+      - The marathon runner's {{ashen}} complexion worried the volunteers.
+  - id: 7b4f72b3-dd0a-4952-b37e-53f33a33a928
+    pos: adjective
+    definition: Having the pale grey colour of ash.
+    examples:
+      - An {{ashen}} sky hung over the harbour all afternoon.
+      - The tree's {{ashen}} bark stood out against the dark leaves.
+      - The fire left the hillside an {{ashen}} grey.

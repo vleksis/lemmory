@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b1285b29-ef26-4007-b03b-a5bafbd2751d
+term: elusive
+pronunciation: /ɪˈluːsɪv/
+senses:
+  - id: 91af6cd7-ae64-4177-b349-99915fba5be1
+    pos: adjective
+    definition: Difficult to find, catch, achieve, or understand.
+    examples:
+      - The photographer spent weeks searching for the {{elusive}} bird.
+      - A lasting solution to the dispute remained {{elusive}}.
+      - The poem's {{elusive}} meaning became clearer when we learned about the poet's childhood.

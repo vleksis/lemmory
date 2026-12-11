@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 7726f6eb-f0df-4991-a976-026701b525d2
+term: sprawl
+pronunciation: /sprɔːl/
+senses:
+  - id: eb9324d4-f41d-40ef-a886-ca233cccb8df
+    pos: verb
+    definition: To sit or lie with the arms and legs spread out loosely.
+    examples:
+      - He {{sprawled}} across the sofa.
+      - The children were {{sprawled}} on the carpet.
+      - She fell and lay {{sprawled}} beside the bicycle.
+  - id: a3675673-c89d-4947-8805-2cd14ca69395
+    pos: verb
+    definition: To spread over a wide area in an irregular or uncontrolled way.
+    examples:
+      - The suburbs {{sprawled}} across the former farmland.
+      - The old house {{sprawled}} around several courtyards.
+      - Her handwriting {{sprawled}} across the page, leaving barely any room in the margins.
+  - id: eef31c76-def5-471d-8b7b-b44ba103f09f
+    pos: noun
+    definition: An irregular spread of buildings or development over a wide area.
+    examples:
+      - Urban {{sprawl}} threatened the surrounding countryside.
+      - We looked down at the city's endless {{sprawl}}.
+      - The coastal {{sprawl}} of hotels made it difficult to tell where one resort ended and the next began.

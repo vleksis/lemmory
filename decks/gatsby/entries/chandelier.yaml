@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: af1cc238-1416-4c4e-a9e5-3173946a243e
+term: chandelier
+pronunciation: /ˌʃændəˈlɪə/
+senses:
+  - id: 27d02945-e747-40c6-9d65-f65fcd342ae8
+    pos: noun
+    definition: A decorative hanging light with several branches for lamps or candles.
+    examples:
+      - A crystal {{chandelier}} hung above the dining table.
+      - The cleaners carefully lowered the {{chandelier}} for repairs.
+      - Light from the {{chandelier}} sparkled in the wall mirrors.

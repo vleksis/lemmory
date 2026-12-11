@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 5be310d0-f867-4c99-ae41-b3c5554b1e69
+term: incarnation
+pronunciation: /ˌɪnkɑːˈneɪʃən/
+senses:
+  - id: 49542682-3d9b-4a08-b6ae-7d62ce8e13d6
+    pos: noun
+    definition: A living form taken by a god, spirit, or soul.
+    examples:
+      - The worshippers regarded the animal as an {{incarnation}} of a deity.
+      - She believed she had lived by the sea in an earlier {{incarnation}}.
+      - During the festival, dancers dressed as the deity's various {{incarnations}}.
+  - id: 0f1b11eb-6a54-4be3-a513-2e78e8e32bbd
+    pos: noun
+    definition: A person or thing that expresses a particular quality in an especially clear or complete way.
+    examples:
+      - To the frightened child, the nurse was the {{incarnation}} of kindness.
+      - The abandoned palace seemed an {{incarnation}} of faded grandeur.
+      - The luxury yacht struck her as the very {{incarnation}} of wasteful privilege.
+  - id: 7d1894bb-3458-4aab-b189-94accfaff49b
+    pos: noun
+    definition: A particular version or form of something at one stage of its history.
+    examples:
+      - In its first {{incarnation}}, the magazine was printed in a garage.
+      - The building's latest {{incarnation}} is a small community theatre.
+      - The band's second {{incarnation}} featured a new singer and a much darker sound.

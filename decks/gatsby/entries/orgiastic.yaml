@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8faaf00c-d633-493a-811c-5cdfe5eb1fef
+term: orgiastic
+pronunciation: /ˌɔːdʒiˈæstɪk/
+senses:
+  - id: 5b6e0964-01f9-4f3d-8335-14dbb33ea86c
+    pos: adjective
+    definition: Involving wild, uncontrolled enjoyment or behaviour, sometimes including group sexual activity.
+    examples:
+      - The crowd erupted in an almost {{orgiastic}} celebration of the victory.
+      - The novel depicts {{orgiastic}} parties behind the respectable facade of the estate.
+      - The sale became an {{orgiastic}} frenzy of grabbing, shouting, and spending.

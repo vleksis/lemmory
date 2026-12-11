@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6e298b53-90a6-4ac3-acd7-a8ef17a06be2
+term: exhilarating
+pronunciation: /ɪɡˈzɪləreɪtɪŋ/
+senses:
+  - id: 492ecab6-e620-4df5-9817-f8456a62d627
+    pos: adjective
+    definition: Making you feel intensely excited, happy, and full of energy.
+    examples:
+      - The ride down the mountain was terrifying but {{exhilarating}}.
+      - For the young actor, hearing the audience applaud was an {{exhilarating}} experience.
+      - Learning to hold a conversation in a new language can be {{exhilarating}}.

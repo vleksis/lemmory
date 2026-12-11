@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 58e81ab2-060b-40b4-8a41-82158b79c0c2
+term: pervade
+pronunciation: /pəˈveɪd/
+senses:
+  - id: 87ba9e8d-6520-4e17-b140-6b21e5900d49
+    pos: verb
+    definition: To spread through and be noticeable in every part of something.
+    examples:
+      - A smell of damp wood {{pervaded}} the house.
+      - A sense of uncertainty {{pervaded}} the meeting.
+      - Her influence {{pervades}} the organisation to this day.

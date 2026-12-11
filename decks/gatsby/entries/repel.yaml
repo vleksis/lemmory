@@ -1,0 +1,29 @@
+schema: vocabulary/v1
+id: b56706cb-5b93-4401-abbd-4008e82d1163
+term: repel
+pronunciation: /rɪˈpel/
+senses:
+  - id: c9570822-4700-408f-9384-0cb4e80710de
+    pos: verb
+    definition: To drive back an attacker or resist an attempt to enter.
+    cue: attack
+    examples:
+      - The defenders {{repelled}} three attacks on the eastern gate.
+      - The ship's crew used water hoses to {{repel}} the boarders.
+      - The body's immune system helps {{repel}} invading organisms.
+  - id: a8299374-e191-4cf1-a8e1-b960a55dade0
+    pos: verb
+    definition: To cause strong disgust or dislike.
+    cue: feeling
+    examples:
+      - The cruelty of the spectacle {{repelled}} her.
+      - His casual dishonesty {{repels}} even people who admire his talent.
+      - I was both fascinated and {{repelled}} by the strange creatures in the tank.
+  - id: e0e05471-c680-4f07-8f75-acbac025279e
+    pos: verb
+    definition: To push something away or prevent it from approaching, settling, or soaking in.
+    cue: physical effect
+    examples:
+      - Like poles of two magnets {{repel}} each other.
+      - The fabric has been treated to {{repel}} water.
+      - This spray {{repels}} mosquitoes without leaving a strong smell.

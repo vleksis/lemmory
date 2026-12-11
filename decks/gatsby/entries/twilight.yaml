@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: acb0b708-4b23-49f6-bb76-b0cabb788beb
+term: twilight
+pronunciation: /ˈtwaɪlaɪt/
+senses:
+  - id: 84673e27-6bff-4cb3-8922-d1c24560f961
+    pos: noun
+    definition: The soft, dim light before sunrise or after sunset.
+    examples:
+      - The hills faded into the evening {{twilight}}.
+      - We walked home through the {{twilight}}.
+      - The photographer waited for {{twilight}} to soften the harsh outlines of the buildings.
+  - id: 19d48200-b2a7-4d37-a16f-b0a7d90a74df
+    pos: noun
+    definition: The final period of something, when its strength or importance is declining.
+    examples:
+      - He wrote the book in the {{twilight}} of his career.
+      - The film depicts the {{twilight}} of an old empire.
+      - She spent the {{twilight}} of her life near the sea.

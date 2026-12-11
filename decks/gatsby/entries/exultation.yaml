@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ea6fe0f8-fe0a-4bc2-abd0-39850337a820
+term: exultation
+pronunciation: /ˌeɡzəlˈteɪʃən/
+senses:
+  - id: 3d1f6ff2-cad1-4f88-9cbf-eab1b62a0cae
+    pos: noun
+    definition: Intense joy and pride, especially after a victory or achievement.
+    examples:
+      - A shout of {{exultation}} rose from the crowd when the final score appeared.
+      - She could hardly contain her {{exultation}} at passing the audition.
+      - The explorer's diary records her {{exultation}} on discovering the hidden valley.

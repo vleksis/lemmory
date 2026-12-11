@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 058de09a-bebd-400e-a044-74e2e4565cba
+term: tentative
+pronunciation: /ˈtentətɪv/
+senses:
+  - id: 4217face-9882-47c2-b158-bf742bbe4384
+    pos: adjective
+    definition: Not yet final or certain and therefore open to change.
+    examples:
+      - We made a {{tentative}} booking for Friday.
+      - The two sides reached a {{tentative}} agreement.
+      - The findings support a {{tentative}} conclusion, but more evidence is needed.
+  - id: b03dd748-9992-4f26-9414-c1e5e77cb4a1
+    pos: adjective
+    definition: Showing hesitation or a lack of confidence.
+    examples:
+      - She gave a {{tentative}} smile.
+      - He took a few {{tentative}} steps onto the ice.
+      - A {{tentative}} knock sounded at the door.

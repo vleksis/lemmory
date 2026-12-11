@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 38b53f49-53fb-4f3f-94a2-2efbbe9ba260
+term: moderate
+pronunciation: /ˈmɒdərət/
+senses:
+  - id: 1653a7e6-6a44-4730-83ae-01afcb024dab
+    pos: adjective
+    definition: Not extreme or excessive in amount, degree, or behaviour.
+    examples:
+      - A {{moderate}} breeze stirred the curtains without disturbing the papers on her desk.
+      - The restaurant serves generous meals at {{moderate}} prices.
+      - His {{moderate}} views helped him win support from both sides of the debate.

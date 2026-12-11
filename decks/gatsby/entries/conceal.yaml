@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: d05d3e69-583f-47a3-8905-5e9bc8a04851
+term: conceal
+pronunciation: /kənˈsiːl/
+senses:
+  - id: af4ce277-5290-4845-bcee-1404e8b5f455
+    pos: verb
+    definition: To keep something out of sight or prevent it from being seen.
+    cue: physical object
+    examples:
+      - A thick hedge {{concealed}} the entrance to the garden.
+      - She {{concealed}} the spare key inside a hollow stone.
+      - The suspect had a small knife {{concealed}} in his boot.
+  - id: 147edabc-7522-4546-85f0-9028563c5db6
+    pos: verb
+    definition: To prevent other people from discovering a fact, intention, or feeling.
+    cue: information or feelings
+    examples:
+      - He could barely {{conceal}} his delight when he heard the result.
+      - The company was accused of {{concealing}} evidence of the defect.
+      - She spoke calmly to {{conceal}} how frightened she was.

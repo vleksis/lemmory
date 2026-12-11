@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c4ce10b7-7aa7-4804-bb40-163951b3e84f
+term: swindler
+pronunciation: /ˈswɪndlə/
+senses:
+  - id: 8f2213c7-d1c8-4d45-a941-b562d1bd0f1f
+    pos: noun
+    definition: Someone who obtains money or property by deceiving people.
+    examples:
+      - The supposed investor turned out to be a {{swindler}}.
+      - Several elderly residents lost savings to the {{swindler}}.
+      - The investigation exposed a network of professional {{swindlers}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e71955c0-c93d-4ddb-bbea-92c9ee77cb6a
+term: inexplicable
+pronunciation: /ˌɪnɪkˈsplɪkəbəl/
+senses:
+  - id: c3ffb5c6-4834-4704-bcf9-cccb4f372bbe
+    pos: adjective
+    definition: Impossible or very difficult to explain or understand.
+    examples:
+      - His sudden refusal to attend was {{inexplicable}} to everyone who knew him.
+      - The clock stopped for no apparent reason, an {{inexplicable}} fault that puzzled the repairer.
+      - She felt an {{inexplicable}} sense of familiarity in a city she had never visited.

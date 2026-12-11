@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 48ee1834-807b-40cc-9a1d-453e062b5c19
+term: scurry
+pronunciation: /ˈskʌri/
+senses:
+  - id: bf27e13d-8e16-46a3-a170-a22e74abd89d
+    pos: verb
+    definition: To move quickly with short, hurried steps.
+    examples:
+      - People {{scurried}} for shelter as the rain began.
+      - A mouse {{scurried}} beneath the cupboard.
+      - Assistants {{scurried}} between the office and the conference room.

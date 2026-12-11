@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 0b25b6d7-81b3-4efb-b13b-cc56aed2e435
+term: flinch
+pronunciation: /flɪntʃ/
+senses:
+  - id: a4e7dcfe-4ddf-4974-95c2-e419c4ffc276
+    pos: verb
+    definition: To make a sudden small movement because of pain, fear, or surprise.
+    examples:
+      - She {{flinched}} when the cold needle touched her skin.
+      - He did not {{flinch}} as the glass shattered nearby.
+      - The dog {{flinched}} whenever anyone raised a hand near him.
+  - id: 1548962d-1f6c-4f32-801f-0cc2e1f79446
+    pos: verb
+    definition: To avoid something difficult or unpleasant because of fear or reluctance.
+    examples:
+      - She never {{flinched}} from making unpopular decisions.
+      - He {{flinched}} from asking his elderly father about the war.
+      - The report does not {{flinch}} from describing the failures.

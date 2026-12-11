@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7a5bc308-4d30-45a6-bf77-62b4113b617c
+term: affectation
+pronunciation: /ˌæfekˈteɪʃən/
+senses:
+  - id: 62df577b-04e5-416d-a0bf-4daa32cc901a
+    pos: noun
+    definition: An artificial way of speaking or behaving adopted to impress other people.
+    examples:
+      - His habit of quoting Latin at dinner struck her as an {{affectation}}.
+      - She spoke warmly and without the slightest {{affectation}}.
+      - The actor's elaborate bow was pure {{affectation}}.

@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: f03a98e2-03d9-4566-8445-4b19909fe0c8
+term: cordial
+pronunciation: /ˈkɔːdiəl/
+senses:
+  - id: 8e3f588e-00e0-4fb9-b4cf-9fd35be4ad52
+    pos: adjective
+    definition: Warm, polite, and friendly.
+    examples:
+      - They exchanged {{cordial}} greetings before the meeting.
+      - Despite their disagreement, relations remained {{cordial}}.
+      - The invitation was {{cordial}} but gave no hint of how formal the evening would be.
+  - id: 01cc7921-46dd-4d62-a119-1d64cc34d38d
+    pos: noun
+    definition: A concentrated fruit drink usually diluted with water.
+    examples:
+      - She added water to a little elderflower {{cordial}}.
+      - The children drank blackcurrant {{cordial}} with their lunch.
+      - Keep the opened bottle of {{cordial}} in the fridge.
+  - id: c05b092e-be62-466e-839d-7d7cfa249ec8
+    pos: noun
+    definition: A sweet alcoholic drink, often flavoured with fruit or herbs.
+    examples:
+      - The host offered a small glass of cherry {{cordial}}.
+      - Several homemade {{cordials}} stood beside the brandy.
+      - Orange peel gives this sweet {{cordial}} a slightly bitter finish.

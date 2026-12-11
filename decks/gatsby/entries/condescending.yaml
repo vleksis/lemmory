@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0356f049-8ecf-4813-8aff-2af5341b1c9a
+term: condescending
+pronunciation: /ˌkɒndɪˈsendɪŋ/
+senses:
+  - id: 63776425-f2ae-42ce-9560-c3996f9fc503
+    pos: adjective
+    definition: Treating someone as less intelligent, capable, or important than yourself.
+    examples:
+      - Her {{condescending}} smile made me feel foolish for asking.
+      - He explained the rules in a {{condescending}} tone that annoyed the experienced players.
+      - She found the leaflet's advice to older people unbearably {{condescending}}.

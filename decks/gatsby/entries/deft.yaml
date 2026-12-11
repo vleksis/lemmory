@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e96224ec-ecd6-4b05-921d-ce68422550e0
+term: deft
+pronunciation: /deft/
+senses:
+  - id: e02f84e7-e67f-4e65-adf5-f646e67d0b67
+    pos: adjective
+    definition: Quick, skilful, and controlled in movement or action.
+    examples:
+      - With one {{deft}} movement, she caught the falling glass.
+      - His {{deft}} handling of the awkward question kept the meeting calm.
+      - The novelist sketches an entire childhood in a few {{deft}} sentences.

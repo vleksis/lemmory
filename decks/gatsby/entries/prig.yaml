@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: cb324400-bf0f-4307-bb21-f51ee1f2b432
+term: prig
+pronunciation: /prɪɡ/
+senses:
+  - id: 28b4ec5f-935c-458c-a2ba-256c871a1286
+    pos: noun
+    definition: Someone who considers their own behaviour morally superior and criticises others for small faults.
+    examples:
+      - He sounded like a {{prig}} when he lectured everyone about their manners.
+      - The character is a humourless {{prig}} who disapproves of every celebration.
+      - Nobody wanted to sit beside the self-righteous {{prig}} at dinner.

@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 9342a2be-e15e-48bf-afcb-f6f07a8be637
+term: sway
+pronunciation: /sweɪ/
+senses:
+  - id: 7d4d0185-b172-4786-83e3-ab0b70ad0310
+    pos: verb
+    definition: To move slowly from side to side.
+    examples:
+      - The branches {{swayed}} in the wind.
+      - She {{swayed}} slightly as the train moved.
+      - The audience {{swayed}} to the music.
+  - id: 0167ac97-03ff-4277-b2b4-fea6c8b586d4
+    pos: verb
+    definition: To influence someone's opinion or decision.
+    examples:
+      - The speech {{swayed}} several undecided voters.
+      - She refused to be {{swayed}} by emotional arguments.
+      - The evidence finally {{swayed}} the committee.
+  - id: 2ca2c81a-0d3f-4c51-ad06-643792a350ce
+    pos: noun
+    definition: Power or influence over people or events.
+    examples:
+      - The old family still held considerable {{sway}} in the district.
+      - Her ideas continued to hold {{sway}} for decades.
+      - Under the {{sway}} of the charismatic preacher, he gave away most of his possessions.

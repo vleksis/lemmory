@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: fd410351-968b-4475-88f6-824e81c769a0
+term: smoulder
+pronunciation: /ˈsməʊldə/
+senses:
+  - id: a33a5798-b6ca-441e-97bc-a74213a70475
+    pos: verb
+    definition: To burn slowly without a visible flame.
+    examples:
+      - The fire continued to {{smoulder}} beneath the ashes.
+      - A cigarette was {{smouldering}} in the ashtray.
+      - The damp wood {{smouldered}} instead of catching fire.
+  - id: 2113e69a-082e-4134-8b2b-10db211526c1
+    pos: verb
+    definition: To feel or show a strong emotion that is not openly expressed.
+    examples:
+      - She {{smouldered}} with resentment throughout the meal.
+      - Anger had been {{smouldering}} between them for years.
+      - He gave her a {{smouldering}} look and turned away.

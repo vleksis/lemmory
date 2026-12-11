@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 00a6ab0c-af6f-4e5d-98bd-e7389f1476d4
+term: juxtaposition
+pronunciation: /ˌdʒʌkstəpəˈzɪʃən/
+senses:
+  - id: ac95d732-c7ca-4e99-9ece-300f0e414bf5
+    pos: noun
+    definition: The placing of things close together so that their differences or similarities become noticeable.
+    examples:
+      - The {{juxtaposition}} of the old church and the glass tower made the street memorable.
+      - Her poem creates humour through the {{juxtaposition}} of grand language and ordinary problems.
+      - The exhibition's {{juxtaposition}} of old and new photographs was striking.

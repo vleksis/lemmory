@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: e2a0ad21-40c1-4ff7-9256-320734ff93ba
+term: trot
+pronunciation: /trɒt/
+senses:
+  - id: b865ae5f-a580-498d-b8b7-b5e4a6d2c999
+    pos: verb
+    definition: To run with short, regular steps, especially at a horse's moderate pace.
+    examples:
+      - The horse {{trotted}} along the lane.
+      - She {{trotted}} across the road to catch up with us.
+      - The dog {{trotted}} obediently beside its owner.
+  - id: 0fd3d8ae-faf5-4352-bce5-e02069bcc163
+    pos: noun
+    definition: A moderate running pace, especially for a horse.
+    examples:
+      - The pony settled into a steady {{trot}}.
+      - He followed us at a quick {{trot}}.
+      - The rider urged the horse from a walk into a {{trot}}.

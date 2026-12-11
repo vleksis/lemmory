@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: fae9403e-119d-4a5a-8cdc-3468a207b1bd
+term: adventitious
+pronunciation: /ˌædvenˈtɪʃəs/
+senses:
+  - id: a58da61e-fe90-4fef-ae52-a922bd5c1cf7
+    pos: adjective
+    definition: Arising by chance or from outside circumstances rather than being an essential part of something.
+    examples:
+      - An {{adventitious}} meeting on the train led to their first business partnership.
+      - The researcher tried to distinguish inherited traits from {{adventitious}} influences.
+      - The sculpture's shape partly reflects {{adventitious}} damage during transport.

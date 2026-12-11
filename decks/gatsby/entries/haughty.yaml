@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6761adf8-e3f7-424a-8c87-4a9311b9dcd1
+term: haughty
+pronunciation: /ˈhɔːti/
+senses:
+  - id: 0c110bd8-5cd0-49ec-9f7e-b3b4a852d6d7
+    pos: adjective
+    definition: Behaving as though you are more important or better than other people.
+    examples:
+      - She gave the waiter a {{haughty}} glance and turned away.
+      - His {{haughty}} manner made even simple questions sound like orders.
+      - The board's {{haughty}} dismissal of local objections provoked a protest.

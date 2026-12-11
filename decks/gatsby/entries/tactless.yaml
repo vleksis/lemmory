@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f97e51ae-3217-427e-959e-b6f6e41c8a5f
+term: tactless
+pronunciation: /ˈtæktləs/
+senses:
+  - id: 40953a91-a316-4b0d-85bd-b7a60d573ff2
+    pos: adjective
+    definition: Speaking or behaving without considering other people's feelings.
+    examples:
+      - His {{tactless}} remark embarrassed the entire table.
+      - It was {{tactless}} to mention the failed engagement.
+      - Sending wedding photographs to someone whose engagement had just ended struck her as {{tactless}}.

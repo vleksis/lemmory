@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: fca39ebc-c717-4661-976b-462eb4b1993f
+term: complexion
+pronunciation: /kəmˈplekʃən/
+senses:
+  - id: 3a8d0b1e-de16-4f99-b417-8d168910454a
+    pos: noun
+    definition: The natural colour and condition of the skin on a person's face.
+    cue: skin
+    examples:
+      - Her pale {{complexion}} made the freckles across her nose stand out.
+      - The doctor noticed a yellowish tinge to his {{complexion}}.
+      - She chose a scarf in a colour that suited her {{complexion}}.
+  - id: a4c70444-e892-4acf-8612-f05efe9eec3c
+    pos: noun
+    definition: The overall character or appearance of a situation or group.
+    cue: situation
+    examples:
+      - The discovery of the missing letter changed the whole {{complexion}} of the case.
+      - The political {{complexion}} of the council shifted after the election.
+      - His unexpected apology put a different {{complexion}} on their quarrel.

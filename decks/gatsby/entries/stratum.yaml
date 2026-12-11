@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5d695ca2-8875-4289-bf6e-93ab975a46c6
+term: stratum
+pronunciation: /ˈstrɑːtəm/
+senses:
+  - id: 44cf8a7c-0127-4937-9a2a-4217cb088cb3
+    pos: noun
+    definition: A layer of rock, soil, or another material lying between other layers.
+    examples:
+      - The fossils were found in a thin {{stratum}} of limestone.
+      - The exposed cliff revealed several distinct {{strata}}.
+      - Water seeped through the porous {{stratum}} and collected in the rock below.
+  - id: 3e92aafe-f41e-42ab-a0cd-8bd9a9fd5722
+    pos: noun
+    definition: A group or level within a society, distinguished by wealth, status, or another characteristic.
+    examples:
+      - The reform benefited a narrow {{stratum}} of wealthy landowners.
+      - The survey included people from every social {{stratum}}.
+      - The novel follows a family trying to enter a higher {{stratum}} of society.

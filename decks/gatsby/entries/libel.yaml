@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 7e6f2147-11b5-4c1b-b6cf-0591fe982242
+term: libel
+pronunciation: /ˈlaɪbəl/
+senses:
+  - id: 0ae36dc7-d52a-4a16-aaee-5772afb5199f
+    pos: noun
+    definition: A published false statement that damages someone's reputation, or the act of publishing such a statement.
+    examples:
+      - The newspaper withdrew the accusation after being threatened with an action for {{libel}}.
+      - She called the anonymous article a {{libel}} on her character.
+      - The publisher removed a passage that its lawyers considered {{libel}}.
+  - id: fbf00752-6e7b-48b1-8707-d04203950692
+    pos: verb
+    definition: To damage someone's reputation by publishing false claims about them.
+    examples:
+      - The editor feared that the unsupported allegation would {{libel}} the shopkeeper.
+      - He claimed that the magazine had {{libelled}} him by inventing a criminal past.
+      - The politician accused the blogger of {{libelling}} her during the election campaign.

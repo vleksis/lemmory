@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 88af222e-04c3-4cbd-9a88-930637a8cb5a
+term: perpetual
+pronunciation: /pəˈpetʃuəl/
+senses:
+  - id: 705b09b2-1106-4455-9ec5-a2278c9523b9
+    pos: adjective
+    definition: Continuing indefinitely or happening so often that it seems constant.
+    examples:
+      - The machine seemed to be in {{perpetual}} motion.
+      - She grew tired of his {{perpetual}} complaints.
+      - The peaks remain covered in {{perpetual}} snow.

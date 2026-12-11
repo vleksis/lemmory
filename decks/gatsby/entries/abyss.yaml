@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: af078b06-d290-4d89-b8f5-814eb7f9266e
+term: abyss
+pronunciation: /əˈbɪs/
+senses:
+  - id: 41cee2d9-678e-4a4b-94f6-2db703e7680c
+    pos: noun
+    definition: A very deep opening or space whose bottom is difficult to see.
+    examples:
+      - A loose stone vanished into the {{abyss}} below the ledge.
+      - The narrow bridge stretched across a dark {{abyss}}.
+      - The submarine's lights revealed a pale fish hovering above the ocean {{abyss}}.
+  - id: e3d6fc02-9161-4d89-93d0-3064acd5df5a
+    pos: noun
+    definition: An extreme state of suffering, danger, or failure that seems to have no end.
+    examples:
+      - The sudden loss of income pushed the family towards a financial {{abyss}}.
+      - Her letters helped him climb out of an {{abyss}} of despair.
+      - Diplomatic talks pulled the region back from the {{abyss}} of civil war.

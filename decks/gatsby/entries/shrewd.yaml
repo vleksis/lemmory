@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 94609eca-34bf-41e5-86f5-c10e00215ad8
+term: shrewd
+pronunciation: /ʃruːd/
+senses:
+  - id: 278e58d3-d61b-4d3b-b1b8-da02626844a0
+    pos: adjective
+    definition: Good at understanding situations and making sensible, effective decisions.
+    examples:
+      - Hiring an experienced local manager was a {{shrewd}} decision.
+      - She is a {{shrewd}} judge of character and rarely trusts the wrong person.
+      - A few {{shrewd}} questions revealed how little the salesman knew about the machine.

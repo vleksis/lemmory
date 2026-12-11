@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ea36c705-3a99-40bc-9d61-31978e5f59b9
+term: gibberish
+pronunciation: /ˈdʒɪbərɪʃ/
+senses:
+  - id: a2efc70d-03f2-4ffb-992d-f48a36493b9c
+    pos: noun
+    definition: Speech or writing that cannot be understood because it has no clear meaning.
+    examples:
+      - The damaged file contained nothing but {{gibberish}}.
+      - He was so excited that he began talking {{gibberish}}.
+      - To a beginner, the technical instructions looked like {{gibberish}}.

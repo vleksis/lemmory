@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a5049848-dd7a-40f5-8ea6-0f924c10886c
+term: flabby
+pronunciation: /ˈflæbi/
+senses:
+  - id: 288acd8c-a5d1-441a-a0a9-7eb4bfd3dbc7
+    pos: adjective
+    definition: Soft and loose rather than firm, especially because of excess fat or weak muscles.
+    examples:
+      - After months without exercise, his arms felt {{flabby}}.
+      - The puppy had a round belly and {{flabby}} folds of skin.
+      - Her {{flabby}} cheeks shook as she laughed.
+  - id: 03b6134c-d093-427f-a20e-f6e518bc6654
+    pos: adjective
+    definition: Weak, unfocused, or lacking force, especially in writing or argument.
+    examples:
+      - The editor cut several {{flabby}} paragraphs from the opening chapter.
+      - Their proposal rested on a {{flabby}} argument that ignored the main objection.
+      - The director tightened the film's {{flabby}} middle section by cutting two unnecessary scenes.

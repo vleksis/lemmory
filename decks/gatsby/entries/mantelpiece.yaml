@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c54feb25-2d3f-4966-9912-3cd7ff43bcd9
+term: mantelpiece
+pronunciation: /ˈmæntəlpiːs/
+senses:
+  - id: b5509d7f-bbed-476d-ba0f-1ef0af15d9af
+    pos: noun
+    definition: The shelf and decorative structure above and around a fireplace.
+    examples:
+      - Family photographs stood on the {{mantelpiece}}.
+      - He leaned against the {{mantelpiece}} while she read the letter.
+      - A large mirror hung above the marble {{mantelpiece}}.

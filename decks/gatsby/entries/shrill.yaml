@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 48b9d984-fee5-4a63-9d79-59369bb3bda7
+term: shrill
+pronunciation: /ʃrɪl/
+senses:
+  - id: 1b99540e-e08a-4437-ac93-c8b26ed29043
+    pos: adjective
+    definition: Very high in pitch and unpleasantly piercing.
+    cue: sound
+    examples:
+      - A {{shrill}} whistle brought the game to a sudden stop.
+      - Her voice grew {{shriller}} as she struggled to make herself heard.
+      - The kettle gave a {{shrill}} warning from the kitchen.
+  - id: 9207818b-3bec-45f2-a781-5fd46cd539dc
+    pos: adjective
+    definition: Expressing demands or criticism in an insistent, exaggerated way.
+    cue: argument
+    examples:
+      - The newspaper launched a {{shrill}} attack on the mayor's spending plans.
+      - The debate became so {{shrill}} that neither side would listen.
+      - She answered the {{shrill}} accusations with a calm account of the facts.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: fc12de56-77f5-47e0-bb3f-bccb0fe973e5
+term: implore
+pronunciation: /ɪmˈplɔː/
+senses:
+  - id: c160b7a0-8da6-438c-a613-111c4c1b1358
+    pos: verb
+    definition: To ask someone earnestly or desperately to do something.
+    examples:
+      - She {{implored}} him to stay until morning.
+      - The letter {{implored}} the authorities to reconsider.
+      - He {{implored}} her forgiveness, but she would not listen.

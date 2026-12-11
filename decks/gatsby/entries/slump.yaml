@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: c9505fe1-dde6-4fcb-abd7-9d8bc843d51e
+term: slump
+pronunciation: /slʌmp/
+senses:
+  - id: ad10ce9c-a9db-44d0-9f06-14cea5f2f36a
+    pos: verb
+    definition: To sit, lean, or fall heavily with the body hanging loosely.
+    examples:
+      - He {{slumped}} into the chair after the long journey.
+      - She found him {{slumped}} over the desk.
+      - His shoulders {{slumped}} when he heard the result.
+  - id: c74522a4-ba70-4c09-b06e-bb41f00fa5af
+    pos: verb
+    definition: To fall sharply in value, amount, or performance.
+    examples:
+      - Sales {{slumped}} during the winter.
+      - The team's form has {{slumped}} since the injury.
+      - Share prices {{slumped}} after the announcement.
+  - id: 7cfce9fc-4c15-4eb9-a06d-3afa7e439526
+    pos: noun
+    definition: A sharp fall or a period of poor economic activity or performance.
+    examples:
+      - The industry is recovering from a prolonged {{slump}}.
+      - A sudden {{slump}} in demand forced the factory to close.
+      - The player is trying to end a scoring {{slump}}.

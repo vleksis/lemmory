@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 776b4ca8-b996-42a2-8a57-186d60599f10
+term: penetrable
+pronunciation: /ˈpenɪtrəbəl/
+senses:
+  - id: f24ef070-7bca-4140-8302-126104f2fcf7
+    pos: adjective
+    definition: Allowing something or someone to enter or pass through.
+    cue: barriers
+    examples:
+      - The outer layer of soft wood was easily {{penetrable}} with a sharp blade.
+      - Beyond the fallen tree, the undergrowth became {{penetrable}} again.
+      - The security audit revealed that the supposedly protected network was {{penetrable}}.
+  - id: 16a07e96-d374-489b-ae90-f9fbabacc977
+    pos: adjective
+    definition: Possible to understand through careful reading or investigation.
+    cue: understanding
+    examples:
+      - A glossary made the technical chapters more {{penetrable}} to ordinary readers.
+      - The poem remained barely {{penetrable}} even after an hour of discussion.
+      - Once the missing letter was found, the motives behind his departure became {{penetrable}}.

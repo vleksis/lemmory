@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3c494dd4-b49a-4534-a7d5-be768d53a9dc
+term: luncheon
+pronunciation: /ˈlʌntʃən/
+senses:
+  - id: f6c48cea-f36c-4560-9ce4-7e0a2d19f712
+    pos: noun
+    definition: A meal eaten in the middle of the day, especially a formal lunch.
+    examples:
+      - The visiting delegates were invited to a {{luncheon}} at the town hall.
+      - She had barely finished {{luncheon}} when the carriage arrived.
+      - Tickets for the charity {{luncheon}} include a short talk by the author.

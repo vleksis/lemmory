@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ea28ae0c-78e3-449b-bc10-17db61f6a121
+term: ingratiate
+pronunciation: /ɪŋˈɡreɪʃiːeɪt/
+senses:
+  - id: 32991ae6-587f-465a-baed-37c07068dbe0
+    pos: verb
+    definition: To try to gain someone's favour through flattery or helpful behaviour, usually in the phrase ingratiate yourself with.
+    examples:
+      - He tried to {{ingratiate}} himself with the director by praising every decision.
+      - She {{ingratiated}} herself with the new neighbours by offering to water their garden.
+      - The dog tried to {{ingratiate}} itself with the visitors by offering them a battered toy.

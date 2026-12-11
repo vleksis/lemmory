@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: 296cfbcd-f770-4fec-984c-f614e4e1fa00
+term: nibble
+pronunciation: /ˈnɪbəl/
+senses:
+  - id: 94144771-6929-4e55-bf8c-b3d222fcf82c
+    pos: verb
+    definition: To eat or bite something a little at a time, using small bites.
+    examples:
+      - The rabbit {{nibbled}} the edge of a cabbage leaf.
+      - She {{nibbled}} at a biscuit while waiting for the interview.
+      - He had a habit of {{nibbling}} his lower lip when he was worried.
+  - id: 0a0fc318-7013-4f12-bb94-223d30b2363b
+    pos: noun
+    definition: A small bite or a small amount eaten.
+    cue: bite
+    examples:
+      - May I have a {{nibble}} of your cake?
+      - The soup was too hot, so I took a {{nibble}} of bread while it cooled.
+      - The fish gave the bait a cautious {{nibble}} and swam away.
+  - id: 201e837c-c806-4d73-8278-61174b5dd50b
+    pos: noun
+    definition: Small savoury snacks served with drinks, usually called nibbles.
+    cue: party food
+    examples:
+      - We put out olives and a few other {{nibbles}} before the guests arrived.
+      - The reception ticket includes a glass of wine and {{nibbles}}.
+      - Could you bring some {{nibbles}} rather than a dessert?

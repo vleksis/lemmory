@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 49127f53-81a0-4f76-b906-54b2ccd50b35
+term: catastrophe
+pronunciation: /kəˈtæstrəfi/
+senses:
+  - id: 3c77db45-36e0-4128-aac6-dffa75fae35a
+    pos: noun
+    definition: An event causing great damage, suffering, or serious failure.
+    examples:
+      - The flood was an environmental {{catastrophe}} for the valley.
+      - Prompt action prevented a minor fault from becoming a {{catastrophe}}.
+      - Losing the contract would be a financial {{catastrophe}}.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 238d27f9-dd15-491d-8242-9f87709588e9
+term: chasm
+pronunciation: /ˈkæzəm/
+senses:
+  - id: 67464309-9d26-4f6e-8efe-30e2f8527794
+    pos: noun
+    definition: A very deep, steep-sided opening in the ground.
+    examples:
+      - A narrow bridge crossed the {{chasm}}.
+      - Mist hid the bottom of the rocky {{chasm}}.
+      - The climbers could hear water rushing through the {{chasm}} below.
+  - id: 07bb387a-a1cb-434b-8257-400c1356fd1b
+    pos: noun
+    definition: A very large difference or division between people or ideas.
+    examples:
+      - The debate revealed a {{chasm}} between their political beliefs.
+      - A growing {{chasm}} separated the wealthy owners from their workers.
+      - The experience opened a {{chasm}} in their once-close friendship.

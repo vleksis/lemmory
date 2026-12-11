@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7133db81-2d23-4d8e-ad76-08d96c7f74ca
+term: reverie
+pronunciation: /ˈrevəri/
+senses:
+  - id: 9cd7d55b-eb23-4cfb-8097-5f01bc52052e
+    pos: noun
+    definition: A pleasant state of being absorbed in thoughts and imagined scenes.
+    examples:
+      - The sound of the doorbell interrupted her {{reverie}}.
+      - He fell into a {{reverie}} about the summers he had spent by the sea.
+      - The poem drifts between a seaside {{reverie}} and the harsh reality of the speaker's room.

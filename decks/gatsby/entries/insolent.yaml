@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9a25d95d-fc21-412b-ab8e-ea4720265ad8
+term: insolent
+pronunciation: /ˈɪnsələnt/
+senses:
+  - id: e1cd3d39-f877-4b5c-8318-2ed881dfefd6
+    pos: adjective
+    definition: Deliberately rude and disrespectful, especially towards someone in authority.
+    examples:
+      - The pupil was reprimanded for an {{insolent}} reply.
+      - His {{insolent}} grin suggested that he had no intention of apologising.
+      - The ambassador walked out after an {{insolent}} attack on her country's delegation.

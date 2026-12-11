@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1ef744f5-9d8f-4d8a-a36b-9f208dd784f4
+term: recoverable
+pronunciation: /rɪˈkʌvərəbəl/
+senses:
+  - id: 168feee9-0ede-49c5-b400-2ec1c8c19e60
+    pos: adjective
+    definition: Possible to get back or retrieve after being lost, damaged, or spent.
+    examples:
+      - The deleted photographs were still {{recoverable}} from the memory card.
+      - Under the agreement, reasonable travel expenses are {{recoverable}} from the client.
+      - Only a small proportion of the stolen paintings proved {{recoverable}}.

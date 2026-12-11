@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 51a2ef70-9c6e-4032-841f-d5789caafda8
+term: boisterous
+pronunciation: /ˈbɔɪstərəs/
+senses:
+  - id: 1c615086-0a46-4a96-ba1c-e5e6c3c790b8
+    pos: adjective
+    definition: Noisy, energetic, and difficult to control.
+    examples:
+      - A {{boisterous}} group of students filled the carriage.
+      - The puppy became too {{boisterous}} to keep indoors.
+      - Their {{boisterous}} laughter could be heard from the street.

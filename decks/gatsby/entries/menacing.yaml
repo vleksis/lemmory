@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 224fd11b-6bc6-42f9-beaa-1f035f9aba29
+term: menacing
+pronunciation: /ˈmenəsɪŋ/
+senses:
+  - id: ee577ea7-e53e-46de-8fb9-87e8eb7f559d
+    pos: adjective
+    definition: Suggesting a threat or the possibility of harm.
+    examples:
+      - A {{menacing}} figure stood beneath the streetlight.
+      - His voice grew quiet and {{menacing}}.
+      - Dark, {{menacing}} clouds gathered over the hills.

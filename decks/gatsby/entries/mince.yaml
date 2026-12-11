@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: b3040028-dedb-42bb-9a37-b0884fcf6aeb
+term: mince
+pronunciation: /mɪns/
+senses:
+  - id: d97c5470-7476-493a-8da0-c04d79412e38
+    pos: verb
+    definition: To cut food into very small pieces, especially using a machine.
+    examples:
+      - '{{Mince}} the garlic before adding it to the pan.'
+      - The butcher {{minced}} the beef for us.
+      - A food processor can {{mince}} the vegetables in seconds, but it may turn them to a paste.
+  - id: ec0f1d08-168f-4a8f-8031-36256778f98d
+    pos: verb
+    definition: To walk with short, careful steps that seem affected.
+    examples:
+      - He {{minced}} across the wet pavement in his best shoes.
+      - The actor {{minced}} onto the stage with exaggerated elegance.
+      - Offended by his language, she {{minced}} out of the room with her chin held high.
+  - id: 2d85b0e3-76a7-4013-bd90-0f5ad6a192fe
+    pos: noun
+    definition: Meat cut into very small pieces, usually by a machine.
+    examples:
+      - She bought beef {{mince}} for the sauce.
+      - Brown the {{mince}} before adding the tomatoes.
+      - The pastry parcels were filled with spiced {{mince}} and then baked.

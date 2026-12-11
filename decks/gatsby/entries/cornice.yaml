@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6b944e79-8e3c-49aa-b6f9-79ae6c13e5d2
+term: cornice
+pronunciation: /ˈkɔːnɪs/
+senses:
+  - id: 3a395646-f8f5-462f-9b56-e25bac586eb8
+    pos: noun
+    definition: A projecting decorative border along the top of a wall or building, or where a wall meets a ceiling.
+    examples:
+      - The decorator repaired the plaster {{cornice}} above the fireplace.
+      - Pigeons nested beneath the stone {{cornice}} of the town hall.
+      - A narrow {{cornice}} cast a band of shadow across the building's facade.

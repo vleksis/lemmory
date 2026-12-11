@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 52085f61-d6c3-4306-a070-b09adefe4742
+term: preoccupation
+pronunciation: /priˌɒkjʊˈpeɪʃən/
+senses:
+  - id: df3b500e-7c0a-4531-9fac-9b1b3e7ab30d
+    pos: noun
+    definition: Something that occupies much of your attention, or the state of being absorbed in it.
+    examples:
+      - Money had become his chief {{preoccupation}}.
+      - Her {{preoccupation}} with the exam made conversation difficult.
+      - The novel explores the private {{preoccupations}} of its characters.

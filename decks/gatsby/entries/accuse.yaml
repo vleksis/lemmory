@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7a7abe78-025c-4a5b-9136-32ab74646ed6
+term: accuse
+pronunciation: /əˈkjuːz/
+senses:
+  - id: 0d55dd20-301e-4720-a4b6-073f89c3b77e
+    pos: verb
+    definition: To say that someone has committed an offence or done something wrong.
+    examples:
+      - The police {{accused}} him of stealing money from the charity.
+      - Do not {{accuse}} me of being selfish simply because I disagree with you.
+      - She was unfairly {{accused}} of taking credit for her colleague's work.

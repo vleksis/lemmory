@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c26fce18-3411-4240-ad2a-9243601af6a3
+term: banns
+pronunciation: /bænz/
+senses:
+  - id: d37917aa-1cba-4cce-9390-8098617016d0
+    pos: noun
+    definition: Public announcements in a church that a particular couple intend to marry.
+    examples:
+      - The vicar read their {{banns}} during the Sunday service.
+      - Hearing the {{banns}}, an old neighbour realised that the bride was her former pupil.
+      - They contacted the parish office to arrange for the {{banns}} to be published.

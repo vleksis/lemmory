@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7c915c1a-5573-4c90-8039-ed9fac6225c8
+term: splendid
+pronunciation: /ˈsplendɪd/
+senses:
+  - id: c3afe515-1a44-47ef-984f-157600aab656
+    pos: adjective
+    definition: Extremely good, beautiful, or impressive.
+    examples:
+      - The hotel offered a {{splendid}} view of the harbour.
+      - They gave us a {{splendid}} welcome.
+      - She looked {{splendid}} in her new coat.

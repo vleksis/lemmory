@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8e65be47-617e-4db8-8b44-b42c3c78c715
+term: monstrous
+pronunciation: /ˈmɒnstrəs/
+senses:
+  - id: 7f41ba77-e2ce-4160-8280-5472a8ce06e7
+    pos: adjective
+    definition: Extremely cruel, wrong, or shocking.
+    examples:
+      - The prisoners suffered {{monstrous}} treatment.
+      - It was a {{monstrous}} betrayal of their trust.
+      - She rejected the accusation as a {{monstrous}} lie.
+  - id: a7786224-db6f-41b3-9478-60bee5fd2244
+    pos: adjective
+    definition: Exceptionally large, frightening, or strangely ugly.
+    examples:
+      - A {{monstrous}} wave rose above the boat.
+      - The creature had a {{monstrous}} head and tiny eyes.
+      - A {{monstrous}} building blocked the view of the harbour.

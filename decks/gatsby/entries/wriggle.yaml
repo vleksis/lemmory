@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4db43dbe-9bac-4086-8454-37f638f59855
+term: wriggle
+pronunciation: /ˈrɪɡəl/
+senses:
+  - id: bdabd684-80be-42e4-b1dd-7b6dd4e214f0
+    pos: verb
+    definition: To twist and turn with small movements, especially to move or get free.
+    examples:
+      - The child {{wriggled}} out of her father's arms.
+      - A worm {{wriggled}} across the damp path.
+      - He {{wriggled}} through the narrow opening in the fence.

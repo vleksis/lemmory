@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: aa87e7f2-dffe-4a0c-b004-359c0ca459d3
+term: transpire
+pronunciation: /trænˈspaɪə/
+senses:
+  - id: 89c4e612-cf26-4ff6-a1e0-5faabaa93ea7
+    pos: verb
+    definition: To become known or turn out to be true.
+    examples:
+      - It later {{transpired}} that the letter had never been sent.
+      - As it {{transpired}}, our fears were unnecessary.
+      - During the inquiry, it {{transpired}} that several witnesses had been paid to keep quiet.
+  - id: 6c928b39-6e62-414a-b740-38d1cfca2090
+    pos: verb
+    definition: To happen or take place; a formal use.
+    examples:
+      - Nobody could explain what had {{transpired}} in the room.
+      - She wrote a careful account of everything that {{transpired}}.
+      - We waited to discover what would {{transpire}} next.

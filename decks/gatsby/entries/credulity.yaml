@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0b58dfe8-3063-4ecb-9fc1-193125000ca4
+term: credulity
+pronunciation: /krɪˈdjuːləti/
+senses:
+  - id: e5e70bcb-933a-42b2-9752-277ddc998da7
+    pos: noun
+    definition: A tendency to believe things too readily without enough evidence.
+    examples:
+      - The fraud depended on the investors' {{credulity}}.
+      - His extraordinary account tested even her {{credulity}}.
+      - Age had replaced his childhood {{credulity}} with a habit of asking awkward questions.

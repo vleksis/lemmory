@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d307d46b-1a18-4395-ad71-5450d4fd6142
+term: forlorn
+pronunciation: /fəˈlɔːn/
+senses:
+  - id: 09868ffa-62e6-486a-8ba3-55fc4a9b670a
+    pos: adjective
+    definition: Looking or feeling sad, lonely, and without comfort or support.
+    examples:
+      - A {{forlorn}} dog waited outside the locked shop.
+      - She looked {{forlorn}} as the last guests walked away.
+      - The abandoned fairground looked {{forlorn}} with its silent rides and torn flags.
+  - id: 00b3eb1b-bc68-4a1f-b85e-f3bae0b6bb6b
+    pos: adjective
+    definition: Very unlikely to succeed or be fulfilled.
+    examples:
+      - They made one {{forlorn}} attempt to restart the flooded engine.
+      - He kept the ticket in the {{forlorn}} hope that the concert would be rescheduled.
+      - Without financial backing, the campaign was a {{forlorn}} enterprise from the start.

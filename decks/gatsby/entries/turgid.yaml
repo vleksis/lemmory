@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: ed9acbb4-968f-437b-a758-4d027216fb3b
+term: turgid
+pronunciation: /ˈtɜːdʒɪd/
+senses:
+  - id: f84f125b-099b-4db0-b184-927d9ec0d3b5
+    pos: adjective
+    definition: Dull and difficult to understand because of an excessively elaborate style.
+    examples:
+      - The report was written in {{turgid}} bureaucratic language.
+      - I struggled through the novel's {{turgid}} opening chapters.
+      - His {{turgid}} lecture turned a fascinating subject into an ordeal.
+  - id: 85527435-4574-4037-9c67-6eb36648ee66
+    pos: adjective
+    definition: Swollen and firm because of pressure from fluid inside.
+    examples:
+      - After absorbing water, the plant cells became {{turgid}}.
+      - The leaves remain {{turgid}} when the roots can supply enough moisture.
+      - A crisp lettuce leaf feels firm because its cells are {{turgid}}.

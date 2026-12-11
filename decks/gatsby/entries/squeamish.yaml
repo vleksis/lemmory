@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 80a302dc-e098-4396-9bd2-6e08a6185984
+term: squeamish
+pronunciation: /ˈskwiːmɪʃ/
+senses:
+  - id: ddc4e8fe-32ab-406e-b20a-aaa877238d9b
+    pos: adjective
+    definition: Easily made uncomfortable, upset, or physically sick by unpleasant things.
+    examples:
+      - He is too {{squeamish}} to watch the operation.
+      - She felt {{squeamish}} at the sight of the injured bird.
+      - The film is not suitable for {{squeamish}} viewers.

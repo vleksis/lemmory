@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7c4935cc-01b7-4c03-9f8c-cd5c0c61e895
+term: contralto
+pronunciation: /kənˈtræltəʊ/
+senses:
+  - id: 68fa87e9-7f56-420f-ab9c-15c7a60afdde
+    pos: noun
+    definition: The lowest female singing voice, or a singer with that voice.
+    examples:
+      - Her rich {{contralto}} filled the small concert hall.
+      - The solo was written for a {{contralto}}.
+      - A celebrated {{contralto}} joined the choir for the final movement.

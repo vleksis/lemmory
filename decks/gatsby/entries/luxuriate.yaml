@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 826eafa5-3254-41c7-94d0-6ef9400f51c4
+term: luxuriate
+pronunciation: /lʌɡˈʒʊərieɪt/
+senses:
+  - id: ad5a9f39-3694-4b0f-9de1-0ab1ed150721
+    pos: verb
+    definition: To take great pleasure in comfortable or enjoyable surroundings or experiences.
+    examples:
+      - She {{luxuriated}} in the warmth of the bath.
+      - We spent the afternoon {{luxuriating}} in the quiet garden.
+      - He {{luxuriated}} in the attention after years of being ignored.
+  - id: 9cd36251-832a-4393-b56e-f47f2c4578b1
+    pos: verb
+    definition: To grow or develop thickly and abundantly; a literary use.
+    examples:
+      - Vines {{luxuriated}} in the sheltered courtyard.
+      - The grass {{luxuriated}} after weeks of warm rain.
+      - Thick hair {{luxuriated}} above his collar.

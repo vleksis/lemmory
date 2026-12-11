@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 84465c95-a9bb-44bf-bb4b-5f3e457b8996
+term: compulsion
+pronunciation: /kəmˈpʌlʃən/
+senses:
+  - id: 7a6bfa68-d7a9-4acb-80e4-c847bd869bf7
+    pos: noun
+    definition: A strong inner urge to do something that is difficult to resist.
+    examples:
+      - She felt a {{compulsion}} to check the locked door again.
+      - His {{compulsion}} to win made even friendly games tense.
+      - He described writing as a {{compulsion}} rather than a choice.
+  - id: 03e7aa9e-7e7a-4758-ba1a-e25342d77ceb
+    pos: noun
+    definition: Pressure or force that makes someone act against their own wishes.
+    examples:
+      - Participation should be voluntary, without threats or {{compulsion}}.
+      - He insisted that he had signed the statement under {{compulsion}}.
+      - Military service at the time relied on legal {{compulsion}}, not willing recruits.

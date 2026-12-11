@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: bf9a00f7-8115-4943-a8c2-e316ef1adb84
+term: hazy
+pronunciation: /ˈheɪzi/
+senses:
+  - id: 956c8f59-2a86-4308-80e9-2257e559e58e
+    pos: adjective
+    definition: Not clear to see because of mist, smoke, heat, or similar conditions in the air.
+    cue: visibility
+    examples:
+      - The hills looked blue and {{hazy}} in the afternoon heat.
+      - Smoke from the fires left the city {{hazy}} for several days.
+      - We could just make out the island through the {{hazy}} air.
+  - id: 779fb3cb-384a-4c56-bcdd-70dadc804c30
+    pos: adjective
+    definition: Not clearly remembered, understood, or worked out.
+    cue: knowledge or memory
+    examples:
+      - My recollection of that evening is rather {{hazy}}.
+      - They have a {{hazy}} plan to open a cafe, but no money or premises yet.
+      - I am still {{hazy}} about how the new pension scheme works.

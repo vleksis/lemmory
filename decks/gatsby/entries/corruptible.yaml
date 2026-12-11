@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8aefe544-b2a1-4ffc-b5a7-937b6dfbb2f1
+term: corruptible
+pronunciation: /kəˈrʌptəbəl/
+senses:
+  - id: 379617dd-55ff-45bf-a79d-850022721722
+    pos: adjective
+    definition: Capable of being persuaded to act dishonestly, especially by money or power.
+    examples:
+      - The smugglers searched for a {{corruptible}} official at the border.
+      - The novel asks whether an idealistic leader can become {{corruptible}} once in power.
+      - The witness proved less {{corruptible}} than the defence team had hoped and refused their offer.

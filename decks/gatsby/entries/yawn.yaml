@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: a22aa73c-63c6-4052-97ea-264ebda4a750
+term: yawn
+pronunciation: /jɔːn/
+senses:
+  - id: fbc1f367-78ea-400b-88f3-af3dfe93eddb
+    pos: verb
+    definition: To open your mouth wide and breathe in deeply, often because you are tired or bored.
+    cue: tiredness
+    examples:
+      - The baby {{yawned}} and rubbed her eyes.
+      - I tried not to {{yawn}} while the speaker explained the rules again.
+      - Seeing someone else {{yawn}} often makes me do the same.
+  - id: 28e9f7f1-40c5-4ec0-ba8c-4015b9c0bcd4
+    pos: noun
+    definition: An involuntary opening of the mouth with a deep breath, often caused by tiredness or boredom.
+    examples:
+      - He covered his mouth to hide a {{yawn}}.
+      - A huge {{yawn}} interrupted her account of the overnight journey.
+      - The cat stretched out one paw and gave a long {{yawn}}.
+  - id: 5c190623-5133-4d70-8bf6-48cbb718ccb1
+    pos: verb
+    definition: To be wide open, especially in a way that seems dark, deep, or threatening.
+    cue: opening
+    examples:
+      - A deep crevice {{yawned}} beneath the broken bridge.
+      - The tunnel entrance {{yawned}} black against the snowy hillside.
+      - An enormous gap {{yawns}} between what was promised and what has been delivered.

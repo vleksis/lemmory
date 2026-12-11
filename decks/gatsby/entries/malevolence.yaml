@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0fe4d6e8-5003-43b3-bf6b-19d7f94f21df
+term: malevolence
+pronunciation: /məˈlevələns/
+senses:
+  - id: c762f10a-1914-43f2-a15b-17967812b2ee
+    pos: noun
+    definition: A strong desire to harm others or see them suffer.
+    examples:
+      - There was unmistakable {{malevolence}} in his smile.
+      - She was shocked by the {{malevolence}} of the anonymous letters.
+      - The story's villain acts out of jealousy and {{malevolence}}.

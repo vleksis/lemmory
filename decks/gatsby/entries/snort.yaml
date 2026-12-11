@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 6c365b8d-93dc-45ae-a550-c4b421bddf0a
+term: snort
+pronunciation: /snɔːt/
+senses:
+  - id: d7404f1f-d2fb-4fbe-aff0-e7d573c69107
+    pos: verb
+    definition: To force air noisily through the nose, often to express amusement or contempt.
+    examples:
+      - He {{snorted}} with laughter at the suggestion.
+      - The horse {{snorted}} and tossed its head.
+      - She {{snorted}} in disbelief and folded her arms.
+  - id: 8d34f689-6f98-4bdb-9965-1fc9b120def9
+    pos: noun
+    definition: A noisy breath through the nose.
+    examples:
+      - He gave a {{snort}} of disgust.
+      - A loud {{snort}} interrupted the speaker.
+      - The sleeping dog's {{snorts}} kept her awake.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4f6460a1-76c0-4143-aa62-17ed95d2a64d
+term: transcendent
+pronunciation: /trænˈsendənt/
+senses:
+  - id: c00c3185-c4ee-419e-ba9f-cc7feec05406
+    pos: adjective
+    definition: So exceptional that it seems to rise above ordinary experience or limits.
+    examples:
+      - The final movement of the symphony had a {{transcendent}} beauty.
+      - For the exhausted climbers, reaching the summit was a {{transcendent}} experience.
+      - Her {{transcendent}} talent lifted even the simplest song into something unforgettable.
+  - id: 2d1ab788-018e-4a7b-a0f0-4b95ce8b2a37
+    pos: adjective
+    definition: Existing beyond the physical world and ordinary human knowledge.
+    examples:
+      - The philosopher argued that God is {{transcendent}}.
+      - The poem suggests a {{transcendent}} reality beyond the world we can observe.
+      - He rejected the idea that moral rules must come from a {{transcendent}} source.

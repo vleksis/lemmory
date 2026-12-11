@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f9129625-48bc-4c07-a4b3-6e49e6bc4d30
+term: pessimist
+pronunciation: /ˈpesɪmɪst/
+senses:
+  - id: 0d18595c-a779-467f-bf80-d94b26709d7e
+    pos: noun
+    definition: Someone who expects bad outcomes or focuses on the negative side of things.
+    examples:
+      - The {{pessimists}} predicted that the business would fail.
+      - He calls himself a realist rather than a {{pessimist}}.
+      - Even the greatest {{pessimist}} could see reasons for hope.

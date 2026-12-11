@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4be8186f-e092-4249-96ef-17e395507b54
+term: punctual
+pronunciation: /ˈpʌŋktʃuəl/
+senses:
+  - id: 1c95c6eb-ea01-4037-837e-a800d7a009a2
+    pos: adjective
+    definition: Arriving or happening at the agreed or expected time.
+    examples:
+      - Please be {{punctual}}; the guide cannot delay the tour for late arrivals.
+      - The ferry service remained remarkably {{punctual}} throughout the winter.
+      - Her {{punctual}} payment of every bill earned her the landlord's trust.

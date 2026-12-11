@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4d771c92-1404-4132-b930-e1272b15a693
+term: expostulation
+pronunciation: /ɪkˌspɒstʃəˈleɪʃən/
+senses:
+  - id: b52f1d2e-1efd-4723-8da3-addf956741b0
+    pos: noun
+    definition: An earnest expression of disagreement, complaint, or protest.
+    examples:
+      - His angry {{expostulation}} brought the conversation to a halt.
+      - Their {{expostulations}} grew louder when the doors were locked.
+      - She listened patiently to her father's lengthy {{expostulation}}.

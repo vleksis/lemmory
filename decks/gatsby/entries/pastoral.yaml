@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 29fb4580-2684-4d51-ba06-5af3a39700dc
+term: pastoral
+pronunciation: /ˈpɑːstərəl/
+senses:
+  - id: 55c65c48-6a03-4f10-9c09-23475faac57e
+    pos: adjective
+    definition: Relating to rural life, especially farming and the peaceful countryside.
+    examples:
+      - The painting shows a {{pastoral}} scene of sheep and distant hills.
+      - Tourism has transformed the valley's once {{pastoral}} economy.
+      - The novel follows a shepherd whose {{pastoral}} life is interrupted by war.
+  - id: dc893736-3e26-4d74-885e-b00065b2059b
+    pos: adjective
+    definition: Relating to the care and support of people's personal or spiritual well-being.
+    examples:
+      - The school offers {{pastoral}} support to pupils facing difficulties at home.
+      - Visiting the sick is an important part of her {{pastoral}} duties as a minister.
+      - She found the priest's {{pastoral}} visits a comfort during her long illness.
+  - id: 7ab7f8de-893a-4214-872b-72c7500706d7
+    pos: noun
+    definition: A poem, play, or other artistic work presenting an idealised picture of country life.
+    examples:
+      - The anthology includes a {{pastoral}} about shepherds competing in song.
+      - His early {{pastorals}} celebrate a rural world untouched by industry.
+      - The composer adapted an eighteenth-century {{pastoral}} for a smaller cast.

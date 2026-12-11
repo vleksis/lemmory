@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d4a2b0ee-600e-4fdb-87e1-3461963a8dd8
+term: dashboard
+pronunciation: /ˈdæʃbɔːd/
+senses:
+  - id: 9b7041ef-4d89-4c9a-861b-d9e642e0e9e3
+    pos: noun
+    definition: The panel in a vehicle that holds its instruments and controls.
+    examples:
+      - A red warning light appeared on the {{dashboard}}.
+      - She left the parking ticket on the {{dashboard}}.
+      - The mechanic removed the {{dashboard}} to reach the damaged wiring.
+  - id: 842e9c7d-8f95-44a0-80f9-f949ed30a57e
+    pos: noun
+    definition: A screen showing important information or measurements together.
+    examples:
+      - The sales {{dashboard}} updates every hour.
+      - Her team built a {{dashboard}} to monitor delivery times.
+      - Users can rearrange the tiles on their personal {{dashboard}}.

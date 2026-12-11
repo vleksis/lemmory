@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: b3c300b0-89c7-4fd4-8c6f-705eaaae639b
+term: superficial
+pronunciation: /ˌsuːpəˈfɪʃəl/
+senses:
+  - id: c6683ba9-5b90-4b30-b4c8-99bfbf4b5bdf
+    pos: adjective
+    definition: Concerned only with obvious features rather than deeper understanding or real importance.
+    examples:
+      - The report offered only a {{superficial}} analysis of the problem.
+      - His knowledge of the subject was rather {{superficial}}.
+      - Their apparent friendship was entirely {{superficial}}.
+  - id: 5742e7c4-0a70-474a-bfdf-a3735064b8c7
+    pos: adjective
+    definition: Affecting only the surface rather than deeper layers.
+    examples:
+      - The accident caused only {{superficial}} damage to the car.
+      - The doctor described the cut as {{superficial}}.
+      - A {{superficial}} layer of dust covered the furniture.

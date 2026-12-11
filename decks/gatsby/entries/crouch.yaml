@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 2fe63b37-f217-4d22-9f76-b127fdde62d6
+term: crouch
+pronunciation: /kraʊtʃ/
+senses:
+  - id: 93a9149f-f2cd-4e0a-b7a4-424ec2f1c25f
+    pos: verb
+    definition: To lower your body by bending your knees and leaning forward.
+    examples:
+      - She {{crouched}} behind the wall until the footsteps passed.
+      - The goalkeeper {{crouched}} as the striker approached.
+      - He {{crouched}} beside the child to examine the cut.
+  - id: b5901fca-cc38-4caa-b1cb-76479fad2344
+    pos: noun
+    definition: A low position with the knees bent and the body leaning forward.
+    examples:
+      - The cat waited in a {{crouch}} beside the hole.
+      - He rose from his {{crouch}} when the danger passed.
+      - The runner settled into a low {{crouch}} at the start.

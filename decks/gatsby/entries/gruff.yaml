@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 14233c9c-8670-439f-9cb9-b845cf77ecf4
+term: gruff
+pronunciation: /ɡrʌf/
+senses:
+  - id: 19aadf38-6ec6-4d60-ad36-8359691426c6
+    pos: adjective
+    definition: Rough or unfriendly in voice or manner.
+    examples:
+      - A {{gruff}} voice answered the telephone.
+      - His {{gruff}} manner concealed a generous nature.
+      - The singer's {{gruff}} delivery suited the song's weary, defiant lyrics.

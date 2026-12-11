@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: cecd7b58-d723-404a-8f90-3347f59993bb
+term: fractious
+pronunciation: /ˈfrækʃəs/
+senses:
+  - id: f7fcec87-f4db-45a3-b9e0-0180b0e70e0d
+    pos: adjective
+    definition: Easily annoyed or likely to argue, making someone difficult to manage.
+    examples:
+      - The children became {{fractious}} during the long delay.
+      - Keeping the {{fractious}} committee focused required considerable patience.
+      - The rider spoke softly to the {{fractious}} mare as she led it into the trailer.

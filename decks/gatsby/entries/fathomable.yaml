@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 879bf45a-4872-4874-bfb8-2bbc8b5f75ae
+term: fathomable
+pronunciation: /ˈfæðəməbəl/
+senses:
+  - id: 0be4d55c-a034-47f0-ba28-73f43d82510d
+    pos: adjective
+    definition: Possible to understand or explain, especially after careful thought.
+    examples:
+      - Her decision became {{fathomable}} once I understood the pressure she was under.
+      - The diagram made the workings of the old clock more {{fathomable}}.
+      - There was no {{fathomable}} reason for the sudden cancellation.

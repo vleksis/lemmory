@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 782247d8-2ae6-4f02-8905-6435922bb1a6
+term: ineffable
+pronunciation: /ɪnˈefəbəl/
+senses:
+  - id: e7703e12-6ad3-45aa-8840-1d002e7d95c1
+    pos: adjective
+    definition: Too great, intense, or extraordinary to be adequately expressed in words.
+    examples:
+      - She felt an {{ineffable}} joy at seeing the child again.
+      - The landscape possessed an almost {{ineffable}} beauty.
+      - He struggled to describe the {{ineffable}} sadness of the music.

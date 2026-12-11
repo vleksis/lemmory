@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b62a9ed4-6391-43ba-894d-5accff9aec7d
+term: content
+pronunciation: /kənˈtent/
+senses:
+  - id: b5b2b4df-8e89-4e80-9a20-c6f63dd9ab1e
+    pos: adjective
+    definition: Satisfied with what you have or with the situation you are in.
+    examples:
+      - She seemed {{content}} with her quiet life by the sea.
+      - The dog was {{content}} to lie in the sun while we worked.
+      - Not {{content}} with winning the race, he went on to break the course record.

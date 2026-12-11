@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a28c94b9-2632-4683-b9d6-5127b2aa6143
+term: determinate
+pronunciation: /dɪˈtɜːmɪnət/
+senses:
+  - id: 68422d89-e27a-4c30-a7d6-80290523aba2
+    pos: adjective
+    definition: Clearly fixed or defined, with precise limits or a definite value.
+    examples:
+      - The judge imposed a {{determinate}} sentence of four years.
+      - Each variable must have a {{determinate}} value before the calculation can proceed.
+      - The critic argued that the poem had no single {{determinate}} meaning.

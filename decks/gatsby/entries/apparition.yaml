@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 084e1eeb-ca50-48db-9725-8074398354d0
+term: apparition
+pronunciation: /ˌæpəˈrɪʃən/
+senses:
+  - id: 9c93db1f-d2f0-42db-b14e-4d04c5f2efd0
+    pos: noun
+    definition: A ghost or strange figure that appears unexpectedly.
+    examples:
+      - For a moment, the reflection in the window looked like an {{apparition}}.
+      - Local stories describe an {{apparition}} that walks beside the ruined tower.
+      - A pale {{apparition}} seemed to hover above the deserted staircase.

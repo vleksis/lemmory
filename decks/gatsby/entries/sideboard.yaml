@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 28fa0bfa-2193-4ae3-8b63-9aede723bfda
+term: sideboard
+pronunciation: /ˈsaɪdbɔːd/
+senses:
+  - id: 200590bb-3394-4d62-9b0d-4493bb7f5c3c
+    pos: noun
+    definition: A low cupboard or cabinet used for storing dishes and serving food.
+    examples:
+      - The plates were kept in the dining-room {{sideboard}}.
+      - She placed the bowl of fruit on the {{sideboard}}.
+      - An antique oak {{sideboard}} stood against the wall.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8fbff79c-d6be-482b-8156-a5fe91739c03
+term: sneer
+pronunciation: /snɪə/
+senses:
+  - id: 983d9e32-d17d-4a29-bcdb-2dde46d762be
+    pos: verb
+    definition: To speak or smile in a way that shows contempt.
+    examples:
+      - He {{sneered}} at their modest ambitions.
+      - '''Is that the best you can do?'' she {{sneered}}.'
+      - He {{sneered}} rather than smiled for the photographer, determined to look rebellious.
+  - id: 0131baca-b00a-440c-8b3b-01c5dade549a
+    pos: noun
+    definition: An expression or remark that shows contempt.
+    examples:
+      - A {{sneer}} crossed his face.
+      - She ignored the {{sneers}} of her former classmates.
+      - The review was a string of cheap {{sneers}} instead of a serious assessment of the work.

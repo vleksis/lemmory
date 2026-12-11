@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 10490755-02a8-4752-9562-675b094ce23a
+term: veranda
+pronunciation: /vəˈrændə/
+senses:
+  - id: 740406c2-5830-440d-8f1b-d4a7c8136ef9
+    pos: noun
+    definition: A roofed open platform attached to the outside of a building.
+    examples:
+      - They sat on the {{veranda}} watching the rain.
+      - A wooden {{veranda}} ran along the front of the house.
+      - Breakfast was served on the shaded {{veranda}}.

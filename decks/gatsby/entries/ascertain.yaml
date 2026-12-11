@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 09f73bc9-004a-4efe-a768-57674d48c3c2
+term: ascertain
+pronunciation: /ˌæsəˈteɪn/
+senses:
+  - id: c724518d-c413-4e3e-9ed0-37157d6dd9d1
+    pos: verb
+    definition: To find out a fact or establish that something is certain.
+    examples:
+      - We need to {{ascertain}} who last used the laboratory.
+      - The survey {{ascertained}} how many households lacked reliable internet access.
+      - Before booking, {{ascertain}} whether the room is accessible to wheelchair users.

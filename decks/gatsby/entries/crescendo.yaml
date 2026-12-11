@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 12b7906e-49d9-4650-980c-715cfab18401
+term: crescendo
+pronunciation: /krəˈʃendəʊ/
+senses:
+  - id: d4dcd8a9-8066-45bd-b65e-8d7657ce1224
+    pos: noun
+    definition: A gradual increase in the loudness of music.
+    examples:
+      - The strings began a slow {{crescendo}} beneath the solo voice.
+      - The conductor asked for a smoother {{crescendo}} in the final passage.
+      - The drummer built the {{crescendo}} with increasingly forceful strokes.
+  - id: 21370b4e-8e1d-4118-a4ee-e16ecf3f2c80
+    pos: noun
+    definition: An increase in noise, activity, or feeling that builds towards an intense peak.
+    examples:
+      - The crowd's cheers rose in a {{crescendo}} as the runners approached.
+      - A {{crescendo}} of complaints finally forced the company to respond.
+      - The argument reached a {{crescendo}} when the manager arrived.

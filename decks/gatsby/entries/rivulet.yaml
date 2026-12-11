@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 96e5debb-29b3-40fc-a21a-658ca4461a67
+term: rivulet
+pronunciation: /ˈrɪvjələt/
+senses:
+  - id: 521da8df-ccce-4eb9-ac2a-fb4df2103376
+    pos: noun
+    definition: A very small stream or narrow flow of liquid.
+    examples:
+      - A {{rivulet}} ran down the hillside after the rain.
+      - '{{Rivulets}} of water traced paths across the window.'
+      - A thin {{rivulet}} of blood marked his forehead.

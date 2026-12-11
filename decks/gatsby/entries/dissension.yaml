@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 783e4d6f-6d66-4cd4-9882-fc98da15aa2b
+term: dissension
+pronunciation: /dɪˈsenʃən/
+senses:
+  - id: e8b12a83-d9cb-4b5d-ae35-c12fc85278fe
+    pos: noun
+    definition: Serious disagreement within a group that creates tension or division.
+    examples:
+      - The proposed cuts caused {{dissension}} among the committee members.
+      - Years of internal {{dissension}} had weakened the organisation.
+      - The captain tolerated no {{dissension}} once a course had been agreed.

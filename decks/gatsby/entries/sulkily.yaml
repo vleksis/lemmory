@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: df424a70-3aa1-4a6a-b7ee-bf0bf50f10b9
+term: sulkily
+pronunciation: /ˈsʌlkɪli/
+senses:
+  - id: 1f81e5b4-673f-4867-89e8-d74de4f6f738
+    pos: adverb
+    definition: In a silent, bad-tempered way that shows annoyance or disappointment.
+    examples:
+      - He stared {{sulkily}} out of the window after losing the game.
+      - She {{sulkily}} pushed her plate away and refused to answer.
+      - After being told to tidy up, he worked {{sulkily}}, slamming every cupboard door.

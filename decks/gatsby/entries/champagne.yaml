@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b56bc002-9c68-48f7-8e26-26fc8f9a281d
+term: champagne
+pronunciation: /ʃæmˈpeɪn/
+senses:
+  - id: 489b645a-0d39-41c3-a800-a288d1dd300a
+    pos: noun
+    definition: A sparkling white wine traditionally made in the Champagne region of France.
+    examples:
+      - They opened a bottle of {{champagne}} to celebrate.
+      - The waiter poured {{champagne}} into the tall glasses.
+      - The sauce gets its delicate flavour from a splash of {{champagne}}.

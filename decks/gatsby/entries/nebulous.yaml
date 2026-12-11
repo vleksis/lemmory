@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6689577b-67bf-40dc-b856-e1ac4ff316b7
+term: nebulous
+pronunciation: /ˈnebjələs/
+senses:
+  - id: 0bbf1646-9910-4b2c-8ae4-03d1622b54dc
+    pos: adjective
+    definition: Not clearly formed, expressed, or understood.
+    examples:
+      - Their plans for expanding the business remained {{nebulous}}.
+      - She had only a {{nebulous}} idea of what the job involved.
+      - Their promises remained too {{nebulous}} to form the basis of an agreement.

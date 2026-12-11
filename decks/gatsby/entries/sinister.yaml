@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9839cec6-3109-47ea-9fc7-fb6c4f975da9
+term: sinister
+pronunciation: /ˈsɪnɪstə/
+senses:
+  - id: d6fa28a2-f62b-4688-aa6b-315756ff83de
+    pos: adjective
+    definition: Suggesting something evil, threatening, or harmful.
+    examples:
+      - There was a {{sinister}} note in his friendly invitation.
+      - The abandoned house looked {{sinister}} after dark.
+      - The investigation revealed a more {{sinister}} purpose behind the scheme.

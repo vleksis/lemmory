@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b9efb92f-9568-44c9-9053-482a0241b3ab
+term: effeminate
+pronunciation: /ɪˈfemɪnət/
+senses:
+  - id: 1f8238d6-86f5-4933-a09c-01fec794011c
+    pos: adjective
+    definition: Having a manner or appearance considered feminine, when describing a man or boy; often disapproving.
+    examples:
+      - The critic described the male lead's gestures as {{effeminate}}.
+      - He was unfairly mocked as {{effeminate}} because of his soft voice.
+      - He rejected the old assumption that an interest in fashion made a man {{effeminate}}.

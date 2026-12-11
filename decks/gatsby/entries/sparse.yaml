@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4bc9a00a-bd98-4ab8-9e34-c55c1624073c
+term: sparse
+pronunciation: /spɑːs/
+senses:
+  - id: 0d0e98e1-ac06-4042-8dfa-9b8652069c67
+    pos: adjective
+    definition: Present in small numbers or amounts, with wide spaces between individual things.
+    examples:
+      - Only {{sparse}} vegetation grows on the exposed hillside.
+      - The speech received {{sparse}} applause from the tired audience.
+      - The room's {{sparse}} furnishings consisted of a bed, a chair, and a narrow desk.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d190eb62-4077-4239-a5fc-7b5333e55380
+term: senile
+pronunciation: /ˈsiːnaɪl/
+senses:
+  - id: 9fc94d5f-98e7-4762-8c65-9236ad9a8ad1
+    pos: adjective
+    definition: Showing serious loss of memory or mental ability associated with old age.
+    examples:
+      - The novel portrays an ageing ruler who has become {{senile}}.
+      - Her neighbours wrongly assumed that being forgetful meant she was {{senile}}.
+      - By the time the will was read, the witness was too {{senile}} to recall signing it.

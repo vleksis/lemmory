@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5db0801a-1403-47f1-b1e7-859ac79b9a98
+term: roadhouse
+pronunciation: /ˈrəʊdhaʊs/
+senses:
+  - id: 32225229-21d9-48fb-9317-a72833397a94
+    pos: noun
+    definition: A restaurant, bar, or inn beside a main road, especially outside a town.
+    examples:
+      - They stopped at a {{roadhouse}} for supper.
+      - The old {{roadhouse}} was famous for live music.
+      - A neon sign flickered above the deserted {{roadhouse}}.

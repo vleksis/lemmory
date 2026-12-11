@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 54ece1ed-8592-41fc-90b5-cc82ab6d9064
+term: vigil
+pronunciation: /ˈvɪdʒɪl/
+senses:
+  - id: 73046ccb-4301-4101-8026-8b7fe41ecbee
+    pos: noun
+    definition: A period of staying awake to watch over someone or something.
+    examples:
+      - His family kept a {{vigil}} beside his hospital bed.
+      - The guards began their nightly {{vigil}} at the entrance to the camp.
+      - The photographer's patient {{vigil}} was rewarded when an owl finally emerged from the hollow tree.
+  - id: 32162f05-f1e5-4e8e-a012-f2ee74bf60fd
+    pos: noun
+    definition: A quiet gathering held to pray, remember someone, or express support for a cause.
+    examples:
+      - Hundreds attended a candlelit {{vigil}} for the victims.
+      - The students organised a peaceful {{vigil}} outside the embassy.
+      - The {{vigil}} ended with a minute's silence and a shared prayer.

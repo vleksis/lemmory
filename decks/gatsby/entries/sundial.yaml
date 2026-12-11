@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9831b0e9-1467-4517-8140-024eba8b9a23
+term: sundial
+pronunciation: /ˈsʌndaɪəl/
+senses:
+  - id: a746a2a6-138c-49b4-86d2-d8a6a9e21ea9
+    pos: noun
+    definition: A device that shows the time by the position of a shadow cast by the sun.
+    examples:
+      - A stone {{sundial}} stood in the centre of the garden.
+      - The {{sundial}} was useless beneath the cloudy sky.
+      - The guide explained how to read the {{sundial}}.

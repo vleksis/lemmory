@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5d438b7c-a971-47b5-910b-a5a6563f0a12
+term: feverish
+pronunciation: /ˈfiːvərɪʃ/
+senses:
+  - id: 030f272e-8306-438b-83a6-547fafcaebc7
+    pos: adjective
+    definition: Having or showing an unusually high body temperature.
+    examples:
+      - The child felt hot and {{feverish}}.
+      - She spent a {{feverish}} night sleeping restlessly.
+      - He was too {{feverish}} to follow the plot of the film.
+  - id: f532b6d4-78a2-4554-be6b-a3c3e277c22e
+    pos: adjective
+    definition: Extremely excited or busy, often in an anxious way.
+    examples:
+      - The announcement caused {{feverish}} speculation in the newspapers.
+      - They worked at a {{feverish}} pace to meet the deadline.
+      - The final preparations took place in an atmosphere of {{feverish}} excitement.

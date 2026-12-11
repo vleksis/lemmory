@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: c636ac34-9163-457f-8157-4a0fb434ced6
+term: crimson
+pronunciation: /ˈkrɪmzən/
+senses:
+  - id: e2ba9437-15cf-477f-af48-39e6056d0e14
+    pos: adjective
+    definition: Having a deep, rich red colour.
+    examples:
+      - She tied a {{crimson}} ribbon around the parcel.
+      - His face went {{crimson}} when he realised his mistake.
+      - The map uses {{crimson}} shading to show areas at greatest risk of flooding.
+  - id: ce41c34f-9dcf-47d2-aa35-f34a08a2694c
+    pos: noun
+    definition: A deep, rich shade of red.
+    examples:
+      - The sunset painted the clouds in bands of gold and {{crimson}}.
+      - A touch of {{crimson}} brightened the otherwise grey painting.
+      - By October, the maple leaves had turned a brilliant {{crimson}}.

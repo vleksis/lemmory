@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9fdb8985-0e32-42ba-bbe0-eb403d2a1bf5
+term: inconsequence
+pronunciation: /ɪnˈkɒnsɪkwəns/
+senses:
+  - id: 9ba142b4-25a3-4a72-986c-08f6c8699b95
+    pos: noun
+    definition: A lack of importance or seriousness, especially in speech or behaviour.
+    examples:
+      - The cheerful {{inconsequence}} of their conversation helped her relax.
+      - He mistook her playful {{inconsequence}} for a lack of intelligence.
+      - The vastness of the landscape made him aware of the {{inconsequence}} of his own troubles.

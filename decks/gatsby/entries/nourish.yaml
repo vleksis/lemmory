@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 8ce9ba50-e298-49b2-bee9-75ddbd2f4030
+term: nourish
+pronunciation: /ˈnʌrɪʃ/
+senses:
+  - id: 605d591e-8c0f-44a5-80f8-eacf6fb084a7
+    pos: verb
+    definition: To supply the nutrients needed for health and growth.
+    cue: physical growth
+    examples:
+      - The young birds depend on their parents to {{nourish}} them.
+      - Compost {{nourishes}} the soil as well as improving its texture.
+      - Her meals were simple but sufficient to {{nourish}} a growing child.
+  - id: 5a396e94-7e11-49fd-8389-912e44c1049b
+    pos: verb
+    definition: To sustain or encourage the development of a feeling, idea, or ability.
+    cue: ideas or feelings
+    examples:
+      - Long visits to the library {{nourished}} his love of history.
+      - For years, she {{nourished}} the hope that her brother would return.
+      - A lively exchange of views can {{nourish}} a writer's imagination.

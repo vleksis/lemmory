@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: f5f39cf8-1a1f-4e01-981d-00449ea9fcfc
+term: shiver
+pronunciation: /ˈʃɪvə/
+senses:
+  - id: a69a1ab2-56fd-40d6-978f-848a231017b5
+    pos: verb
+    definition: To shake slightly because of cold, fear, or strong emotion.
+    examples:
+      - She {{shivered}} in her wet clothes.
+      - He {{shivered}} at the thought of returning to the house.
+      - She {{shivered}} with pleasure as the orchestra reached the final movement.
+  - id: 5722db09-3784-469d-b6f7-4be6c063c5f1
+    pos: noun
+    definition: A slight shaking movement caused by cold, fear, or emotion.
+    examples:
+      - A {{shiver}} ran down her back.
+      - He felt a {{shiver}} of excitement.
+      - The sudden draught gave me the {{shivers}}.

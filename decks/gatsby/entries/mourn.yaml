@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b37b9719-089e-4bb1-9a3a-fea54372789c
+term: mourn
+pronunciation: /mɔːn/
+senses:
+  - id: ef107e39-09e9-425b-863a-77ce28548fc9
+    pos: verb
+    definition: To feel or express deep sadness over a death or serious loss.
+    examples:
+      - The village {{mourned}} the death of its oldest resident.
+      - Thousands gathered in the square to {{mourn}} together after the disaster.
+      - They {{mourned}} the loss of a way of life that would never return.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1994f7c2-781c-4af3-8421-1463812dd29f
+term: presumptuous
+pronunciation: /prɪˈzʌmptʃuəs/
+senses:
+  - id: 1fd6f98a-ab2b-4b0f-8901-888eee5fc09b
+    pos: adjective
+    definition: Acting as though you have a right or permission that you have not been given.
+    examples:
+      - It would be {{presumptuous}} to assume that they will pay for everyone.
+      - She thought it {{presumptuous}} of him to rearrange her office without asking.
+      - Forgive me if this sounds {{presumptuous}}, but I think I can improve your design.

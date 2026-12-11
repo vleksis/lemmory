@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 64ec4c26-e959-452b-a439-eb7115d45282
+term: jingle
+pronunciation: /ˈdʒɪŋɡəl/
+senses:
+  - id: 3ca5d84f-2a73-49c4-ac69-fccd8cb3f421
+    pos: verb
+    definition: To make light ringing sounds as small metal objects touch.
+    examples:
+      - His keys {{jingled}} in his pocket.
+      - The horse's harness {{jingled}} as it moved.
+      - She {{jingled}} the coins in her hand.
+  - id: 50e32416-547c-4f5b-8ce8-5b3fbf63456a
+    pos: noun
+    definition: A light ringing sound made by small metal objects.
+    examples:
+      - The {{jingle}} of keys announced his arrival.
+      - We heard a faint {{jingle}} of bells.
+      - The dog shook its collar with a cheerful {{jingle}}.
+  - id: c4705942-5d22-41bc-a8e8-810d8b8338c5
+    pos: noun
+    definition: A short, catchy song or tune, especially in an advertisement.
+    examples:
+      - The radio {{jingle}} stayed in her head all morning.
+      - He wrote a memorable {{jingle}} for the bakery.
+      - The company bought the rights to the {{jingle}} after customers began singing it in the street.

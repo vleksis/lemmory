@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 93c4060f-b473-407f-a176-d0bb5ff8a28b
+term: murmur
+pronunciation: /ˈmɜːmə/
+senses:
+  - id: 9a3f45fb-76b6-4736-ad0f-fc89da8600b4
+    pos: verb
+    definition: To speak or make a sound quietly and softly.
+    examples:
+      - She {{murmured}} a few reassuring words.
+      - He {{murmured}} his thanks without looking up.
+      - Water {{murmured}} beneath the narrow bridge.
+  - id: c56ed880-3aad-45a3-941d-874381bd9f78
+    pos: noun
+    definition: A soft, low sound, especially quiet speech.
+    examples:
+      - A {{murmur}} of conversation filled the waiting room.
+      - We could hear the distant {{murmur}} of the sea.
+      - His announcement caused a surprised {{murmur}} among the guests.

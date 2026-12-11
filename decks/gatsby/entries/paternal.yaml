@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 80183345-dd7c-4e87-9898-68ee37378db5
+term: paternal
+pronunciation: /pəˈtɜːnəl/
+senses:
+  - id: 17cf4024-acd5-43ab-b36c-7a499e020091
+    pos: adjective
+    definition: Relating to a father or showing care and authority associated with a father.
+    examples:
+      - He took a {{paternal}} interest in the young apprentice's progress.
+      - The report examines the effects of {{paternal}} involvement in childcare.
+      - The letter was signed with an affectionate promise of {{paternal}} protection.
+  - id: fa7cba10-af22-4192-901f-cd1c19f3376c
+    pos: adjective
+    definition: Related through someone's father rather than their mother.
+    examples:
+      - Her {{paternal}} grandparents came from a village in Wales.
+      - There is a history of red hair on his {{paternal}} side.
+      - Tracing his {{paternal}} ancestry led him to parish records in a coastal town.

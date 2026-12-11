@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ee48707f-2e92-46da-b5e0-b1b7bc0b3495
+term: regal
+pronunciation: /ˈriːɡəl/
+senses:
+  - id: 0b73e61b-ea71-4d42-a807-7b7a08f23ecf
+    pos: adjective
+    definition: Resembling or suitable for a king or queen in dignity, appearance, or splendour.
+    examples:
+      - She entered the room with a {{regal}} bearing.
+      - The peacock spread its tail in a {{regal}} display.
+      - The suite's marble bathroom and enormous bed promised {{regal}} comfort.

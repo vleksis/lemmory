@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 74dd068b-8371-4add-abac-cfb0925b0b6a
+term: fortuitously
+pronunciation: /fɔːˈtʃuːɪtəsli/
+senses:
+  - id: 59030aae-a6a3-4a07-93ee-bd71f2f1be3a
+    pos: adverb
+    definition: By chance rather than through planning, often with a fortunate result.
+    examples:
+      - We {{fortuitously}} met an old neighbour who knew the way.
+      - The two research teams had {{fortuitously}} chosen the same method.
+      - A neighbour {{fortuitously}} noticed the leak before serious damage occurred.

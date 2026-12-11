@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e2277057-c22c-46a1-b4af-8e9746324e50
+term: feign
+pronunciation: /feɪn/
+senses:
+  - id: 33cd0627-2153-4b50-9c9e-5c60048a0e97
+    pos: verb
+    definition: To pretend to have a feeling or condition, or to pretend that something is true.
+    examples:
+      - He {{feigned}} surprise when they announced the party.
+      - She tried to {{feign}} interest in the conversation while watching the door.
+      - The goalkeeper lay still, {{feigning}} an injury to waste time.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: bb6906cf-9e6d-4350-9b5e-cf47adfe3865
+term: throb
+pronunciation: /θrɒb/
+senses:
+  - id: bb186336-80a1-42d0-b32f-d776320bb167
+    pos: verb
+    definition: To beat or pulse strongly and repeatedly, often with pain.
+    examples:
+      - Her injured ankle began to {{throb}}.
+      - His heart {{throbbed}} with excitement.
+      - The engine {{throbbed}} steadily beneath the deck.
+  - id: 0dffd2f7-a8d2-4497-abb1-e84595328b19
+    pos: noun
+    definition: A strong, repeated beat or pulse.
+    examples:
+      - She felt a dull {{throb}} behind her eyes.
+      - The {{throb}} of the machinery travelled through the floor.
+      - The bass line sent a rhythmic {{throb}} through the crowded dance floor.

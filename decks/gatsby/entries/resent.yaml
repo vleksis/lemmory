@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: aee96a3b-95c5-49af-85a5-d461bd668842
+term: resent
+pronunciation: /rɪˈzent/
+senses:
+  - id: 98a61d05-9a9f-45ff-b017-8d6faba315e8
+    pos: verb
+    definition: To feel angry or hurt about something you consider unfair or insulting.
+    examples:
+      - She {{resented}} being expected to work late without extra pay.
+      - I do not {{resent}} his success, but I wish he would stop boasting about it.
+      - The villagers deeply {{resent}} the company's refusal to repair the road.

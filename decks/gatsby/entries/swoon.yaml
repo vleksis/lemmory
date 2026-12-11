@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: bac63e5c-df5f-4132-b3a6-868908cdabd2
+term: swoon
+pronunciation: /swuːn/
+senses:
+  - id: b0303a45-9503-4db3-9894-4cddeaf2f1a1
+    pos: verb
+    definition: To faint; a literary or old-fashioned use.
+    examples:
+      - The heroine {{swooned}} when she heard the dreadful news.
+      - He thought she might {{swoon}} from the heat.
+      - The actor caught her as she {{swooned}}.
+  - id: 33d659da-dbb0-484e-8021-d6f14daa4d88
+    pos: verb
+    definition: To show overwhelming admiration or romantic excitement.
+    examples:
+      - Fans {{swooned}} over the singer's latest photographs.
+      - She used to {{swoon}} at the sound of his voice.
+      - The critics {{swooned}} over the young chef's inventive desserts.

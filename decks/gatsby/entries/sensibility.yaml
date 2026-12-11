@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 284fa12c-12bb-457f-81fa-141ee9f7280d
+term: sensibility
+pronunciation: /ˌsensəˈbɪləti/
+senses:
+  - id: af668128-607a-4ad4-bcac-867c6aeaaeec
+    pos: noun
+    definition: A capacity for sensitive emotional or artistic responses, or the feelings and tastes it produces.
+    examples:
+      - Her musical {{sensibility}} developed at an early age.
+      - The novel reflects the artistic {{sensibilities}} of its period.
+      - He worried that the joke might offend her {{sensibilities}}.

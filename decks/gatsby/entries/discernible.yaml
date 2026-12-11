@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 24aaf98a-2f15-4906-8da3-4b5b3f86403b
+term: discernible
+pronunciation: /dɪˈsɜːnəbəl/
+senses:
+  - id: a200deb7-f172-4386-93ad-5d447fc645cc
+    pos: adjective
+    definition: Possible to notice or recognise, sometimes only with careful attention.
+    examples:
+      - A narrow track was just {{discernible}} beneath the snow.
+      - There was a {{discernible}} change in his tone when she mentioned the debt.
+      - The new policy has had no {{discernible}} effect on waiting times.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 151ed475-ecfa-4aa6-a21f-6c0fb7bfe26f
+term: caterwaul
+pronunciation: /ˈkætəwɔːl/
+senses:
+  - id: 0a83bc7c-c61e-48e1-9a32-79363d329cff
+    pos: verb
+    definition: To make a long, loud, unpleasant crying or singing noise.
+    examples:
+      - Two cats were {{caterwauling}} beneath the bedroom window.
+      - Someone was {{caterwauling}} the chorus from the back of the bus.
+      - The toddler began to {{caterwaul}} when his balloon burst.

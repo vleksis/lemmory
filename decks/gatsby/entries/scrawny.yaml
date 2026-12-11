@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bb59fd1d-db74-4f96-8637-395630745030
+term: scrawny
+pronunciation: /ˈskrɔːni/
+senses:
+  - id: c72296fd-4ea7-4a22-ba5b-b2123e76bc0f
+    pos: adjective
+    definition: So thin that the bones show, giving an unhealthy or unattractive appearance.
+    examples:
+      - A {{scrawny}} stray cat was searching the bins behind the cafe.
+      - His {{scrawny}} arms seemed far too weak to lift the sack.
+      - The chickens looked {{scrawny}} when they arrived, but soon gained weight on the farm.

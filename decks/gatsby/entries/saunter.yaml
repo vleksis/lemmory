@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 58997fa1-8931-4e76-a750-c30c78325045
+term: saunter
+pronunciation: /ˈsɔːntə/
+senses:
+  - id: ebaa172a-1a67-43ee-8dc9-c6f8fe0f5e25
+    pos: verb
+    definition: To walk slowly in a relaxed, unhurried way.
+    examples:
+      - They {{sauntered}} along the waterfront after lunch.
+      - He {{sauntered}} into the meeting ten minutes late.
+      - She {{sauntered}} through the market, stopping at every stall.
+  - id: 97df95c3-8321-41db-b628-1b9117c7aa31
+    pos: noun
+    definition: A slow, relaxed walk.
+    examples:
+      - We went for a gentle {{saunter}} through the park.
+      - His easy {{saunter}} suggested that he had no urgent business.
+      - What should have been a ten-minute {{saunter}} became an hour-long struggle through the mud.

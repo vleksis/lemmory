@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2232e3d7-5586-4125-9aac-e566927440f8
+term: essential
+pronunciation: /ɪˈsenʃəl/
+senses:
+  - id: 4fba02e3-efba-4744-b86a-dfa818e47c3d
+    pos: adjective
+    definition: Necessary for something to exist, work properly, or succeed.
+    examples:
+      - Clean drinking water is {{essential}} to public health.
+      - She packed only the {{essential}} equipment for the climb.
+      - It is {{essential}} that every witness gives an independent account.

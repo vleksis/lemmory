@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9eccdbbf-b477-45ed-b27b-0c9edbffadf6
+term: conceivable
+pronunciation: /kənˈsiːvəbəl/
+senses:
+  - id: cb6f7bc1-82f1-4c25-b7c6-dbcb2e6ea086
+    pos: adjective
+    definition: Possible to imagine or believe.
+    examples:
+      - It is {{conceivable}} that the missing letter was never posted.
+      - The rescue team considered every {{conceivable}} route into the valley.
+      - A journey to the moon was once barely {{conceivable}} outside the pages of fiction.

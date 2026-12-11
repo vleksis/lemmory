@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 09da7325-f860-47c2-aff0-6e598d937f20
+term: vicinity
+pronunciation: /vɪˈsɪnəti/
+senses:
+  - id: 195f7a16-9c22-4224-a72d-50e197b20ac8
+    pos: noun
+    definition: The area near or surrounding a particular place.
+    examples:
+      - Several hotels are located in the {{vicinity}} of the station.
+      - We heard shouting somewhere in the {{vicinity}}.
+      - The police searched the immediate {{vicinity}} of the building.

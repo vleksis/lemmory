@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 52df26ce-e2cd-4786-bec6-426875feaaea
+term: grotesque
+pronunciation: /ɡrəʊˈtesk/
+senses:
+  - id: df6fb160-d240-4e42-a9d2-b3080bc5c69c
+    pos: adjective
+    definition: Strangely distorted or exaggerated in a way that is ugly, disturbing, or absurd.
+    examples:
+      - The shadows gave the trees {{grotesque}} shapes.
+      - Each dancer wore a {{grotesque}} mask with an enormous nose.
+      - The caricature stretched the politician's ears to {{grotesque}} proportions.
+  - id: 46facd9c-e0a8-48d4-afad-4e20cd39d66b
+    pos: adjective
+    definition: So wrong, excessive, or unfair that it is shocking.
+    examples:
+      - The report exposed a {{grotesque}} waste of public money.
+      - Punishing the witnesses instead of the thieves was a {{grotesque}} injustice.
+      - It seemed {{grotesque}} to hold a lavish banquet while the town was starving.
+  - id: 9584ad77-bf15-49aa-8afd-3e947292b165
+    pos: noun
+    definition: An artistic figure or image with strangely distorted or ugly features.
+    examples:
+      - A stone {{grotesque}} stared down from the corner of the tower.
+      - The exhibition included several {{grotesques}} drawn in dark ink.
+      - She moulded a grinning clay {{grotesque}} to serve as the handle of the jug.

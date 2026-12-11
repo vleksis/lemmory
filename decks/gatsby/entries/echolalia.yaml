@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c65f75e9-df15-4324-b17a-8dd68d820fd1
+term: echolalia
+pronunciation: /ˌekəʊˈleɪliə/
+senses:
+  - id: 9c86f5dc-45bd-46b7-a62f-4ecf912eac67
+    pos: noun
+    definition: The repetition of another person's words or phrases, often involuntarily.
+    examples:
+      - The therapist noted {{echolalia}} during the assessment.
+      - His {{echolalia}} involved repeating phrases he had heard earlier.
+      - The lecture distinguished immediate from delayed {{echolalia}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9e66b9b3-74b1-4d5b-83a5-694826522bee
+term: traverse
+pronunciation: /trəˈvɜːs/
+senses:
+  - id: 57d64353-2ef3-4eba-b4e1-0b6b708ee928
+    pos: verb
+    definition: To travel or extend across an area.
+    examples:
+      - The expedition {{traversed}} the desert in twelve days.
+      - A narrow railway {{traverses}} the valley.
+      - The spider {{traversed}} the gap between two branches on a single thread.

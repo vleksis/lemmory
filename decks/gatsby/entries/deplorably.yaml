@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3f5fa378-1e57-4df8-9a94-4a1837435560
+term: deplorably
+pronunciation: /dɪˈplɔːrəbli/
+senses:
+  - id: ae35c063-8d1b-4938-9153-f0c8906d5ca0
+    pos: adverb
+    definition: In a way that deserves strong criticism or causes regret because it is so bad.
+    examples:
+      - The emergency exits were {{deplorably}} maintained.
+      - He behaved {{deplorably}} towards the volunteers who had helped him.
+      - The article was {{deplorably}} inaccurate, even about the most basic facts.

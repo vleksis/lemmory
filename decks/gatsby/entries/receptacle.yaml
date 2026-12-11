@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6c07e3d8-647f-4dd6-979a-aa2c106c0b3c
+term: receptacle
+pronunciation: /rɪˈseptəkəl/
+senses:
+  - id: 59dd8e84-d792-4027-a312-4617dcf40153
+    pos: noun
+    definition: A container or other object intended to receive or hold something.
+    examples:
+      - Place used paper in the marked {{receptacle}}.
+      - The fountain's lower basin acts as a {{receptacle}} for the water.
+      - A metal {{receptacle}} stood beneath the leaking pipe.

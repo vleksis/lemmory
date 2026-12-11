@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 87586f12-d171-44f1-901a-a463c803698b
+term: bootlegger
+pronunciation: /ˈbuːtleɡə/
+senses:
+  - id: d3192c7f-adab-43b8-954f-c76bd1dca9d7
+    pos: noun
+    definition: Someone who illegally makes, sells, or transports alcohol or other goods.
+    examples:
+      - During Prohibition, the {{bootlegger}} supplied several private clubs.
+      - The police seized a shipment belonging to a local {{bootlegger}}.
+      - The documentary traces how {{bootleggers}} built their distribution networks.

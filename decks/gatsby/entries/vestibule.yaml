@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4b2fcf58-b50b-4b7a-9db9-7eb087f98e70
+term: vestibule
+pronunciation: /ˈvestɪbjuːl/
+senses:
+  - id: c7762045-a38f-4a9b-a200-094142ad75be
+    pos: noun
+    definition: A small entrance space between an outer door and the main part of a building.
+    examples:
+      - We left our wet umbrellas in the {{vestibule}}.
+      - A glass {{vestibule}} helps keep cold air out of the lobby.
+      - The narrow {{vestibule}} became a bottleneck as the audience arrived.

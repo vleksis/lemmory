@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: bd69c3d8-dee3-4b1a-bd83-d9e5dc39df2a
+term: quiver
+pronunciation: /ˈkwɪvə/
+senses:
+  - id: 6f66525e-377d-4d15-ab22-09c573682e3a
+    pos: verb
+    definition: To shake with small, rapid movements.
+    examples:
+      - The leaves {{quivered}} in the breeze.
+      - Her lower lip {{quivered}} as she tried not to cry.
+      - The dog stood {{quivering}} with excitement.
+  - id: bf2ddd7c-fec7-4adb-846f-20e50ee363c5
+    pos: noun
+    definition: A small, rapid shaking movement.
+    examples:
+      - A {{quiver}} passed through the horse's body.
+      - She felt a {{quiver}} of fear.
+      - The arrow came to rest with a final {{quiver}}.
+  - id: c8294abc-25cb-4e03-9c27-1129d58bf63c
+    pos: noun
+    definition: A case for carrying arrows.
+    examples:
+      - The archer reached into his {{quiver}}.
+      - A leather {{quiver}} hung across her back.
+      - The museum displayed a decorated {{quiver}} beside a hunting bow.

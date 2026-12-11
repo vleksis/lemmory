@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: c2f2235d-8a82-41bb-bcdf-d99cd43e4f1c
+term: contributory
+pronunciation: /kənˈtrɪbjʊtəri/
+senses:
+  - id: 239612f8-3a30-40e5-8ef1-6b1ebb4070ea
+    pos: adjective
+    definition: Helping to cause an event or result without being its only cause.
+    examples:
+      - Poor lighting was a {{contributory}} factor in the accident.
+      - The report identified several {{contributory}} causes of the delay.
+      - Low wages were a {{contributory}} cause of the strike.
+  - id: a91da28d-679d-41f2-946b-9fb351e53be2
+    pos: adjective
+    definition: Requiring regular payments from the people who benefit from it.
+    examples:
+      - Employees can join the company's {{contributory}} pension scheme.
+      - The fund changed from a non-contributory to a {{contributory}} arrangement.
+      - Her years of unpaid care did not count towards eligibility for a {{contributory}} benefit.

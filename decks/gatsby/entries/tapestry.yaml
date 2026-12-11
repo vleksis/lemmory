@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 54bf3009-21f4-4302-8e59-62947bfe3b87
+term: tapestry
+pronunciation: /ˈtæpəstri/
+senses:
+  - id: 6af59374-77ee-40fa-9d57-c775cb7d413d
+    pos: noun
+    definition: A thick decorative textile with pictures or patterns woven into it.
+    examples:
+      - A medieval {{tapestry}} covered one wall of the hall.
+      - The museum restored the faded {{tapestry}}.
+      - The {{tapestry}} depicts a hunting scene.
+  - id: ebef0e62-b402-45f6-94f7-21bfb7ee0dd5
+    pos: noun
+    definition: A rich, complex combination of different elements.
+    examples:
+      - The novel creates a vivid {{tapestry}} of city life.
+      - Many traditions contribute to the region's cultural {{tapestry}}.
+      - Her memories formed a {{tapestry}} of voices, places, and colours.

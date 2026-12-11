@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3eb33874-bc22-49cd-b8f4-c5ca337e63fe
+term: rancour
+pronunciation: /ˈræŋkə/
+senses:
+  - id: 7775aea2-20ac-4ba5-b867-6a9bb629243e
+    pos: noun
+    definition: Bitter, lasting resentment or hostility.
+    examples:
+      - They managed to discuss the divorce without {{rancour}}.
+      - Years of rivalry had left a deep {{rancour}} between them.
+      - The election campaign stirred up {{rancour}} that lingered long after the votes were counted.

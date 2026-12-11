@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6435002f-418f-4993-baf8-7513bb414c53
+term: wistful
+pronunciation: /ˈwɪstfəl/
+senses:
+  - id: 91fabee0-0b54-46bb-aba2-e5e8ae35874c
+    pos: adjective
+    definition: Showing quiet sadness and longing for something absent, lost, or unlikely to happen.
+    examples:
+      - She gave the departing train a {{wistful}} look.
+      - His voice became {{wistful}} when he spoke about his childhood home.
+      - The song has a {{wistful}} melody that lingers long after the final note.

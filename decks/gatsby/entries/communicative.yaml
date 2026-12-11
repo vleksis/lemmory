@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1daf953a-f7de-4a12-be46-2f36fbe56947
+term: communicative
+pronunciation: /kəˈmjuːnɪkətɪv/
+senses:
+  - id: 954320dc-0860-4e8f-abeb-d46f3ee572af
+    pos: adjective
+    definition: Willing and able to share information, thoughts, or feelings.
+    examples:
+      - He became more {{communicative}} once we were alone.
+      - The usually {{communicative}} manager offered no explanation.
+      - The therapist encouraged him to be more {{communicative}} about his fears.

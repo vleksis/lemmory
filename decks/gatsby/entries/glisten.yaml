@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1e09eafe-370a-43a5-9e08-885307cceea0
+term: glisten
+pronunciation: /ˈɡlɪsən/
+senses:
+  - id: c0f14bd2-a85c-48ee-b776-aafc8f091487
+    pos: verb
+    definition: To shine with a wet or polished appearance.
+    examples:
+      - Rain {{glistened}} on the dark pavement.
+      - Her forehead {{glistened}} with sweat.
+      - The freshly washed fruit {{glistened}} in the bowl.

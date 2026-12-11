@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 65ff2162-8672-45e1-8e55-12b114a0fa3d
+term: chafe
+pronunciation: /tʃeɪf/
+senses:
+  - id: 608f0286-3d44-4115-81eb-ef240cc10351
+    pos: verb
+    definition: To rub skin until it becomes sore or irritated.
+    examples:
+      - The new boots {{chafed}} her heels.
+      - A rough seam was {{chafing}} against his neck.
+      - His thighs {{chafed}} painfully during the long walk.
+  - id: 419cc7f2-8e48-41f6-b269-1f0620e69755
+    pos: verb
+    definition: To feel annoyed or impatient about a restriction or situation.
+    examples:
+      - She {{chafed}} at the constant supervision.
+      - The players were {{chafing}} under the coach's rigid rules.
+      - After six weeks in a cast, he was {{chafing}} at his enforced idleness.

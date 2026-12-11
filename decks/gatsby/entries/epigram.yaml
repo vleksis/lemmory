@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a937fd8b-2378-40e3-9ea6-ea9fd5f1d8b3
+term: epigram
+pronunciation: /ˈepɪɡræm/
+senses:
+  - id: ad9d7b76-834a-4e89-ab7a-b6a37bfd300d
+    pos: noun
+    definition: A short, clever saying or poem that expresses an idea in a witty or surprising way.
+    examples:
+      - She ended her speech with an {{epigram}} about the dangers of ambition.
+      - His notebook was full of {{epigrams}}, each no longer than two lines.
+      - The poet compressed his attack on the king into a sharp four-line {{epigram}}.

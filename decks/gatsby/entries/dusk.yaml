@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f6c3354a-ea02-4ba8-b4aa-1104b65fbc45
+term: dusk
+pronunciation: /dʌsk/
+senses:
+  - id: 67ac5100-63aa-4442-9d28-51e9be0a52dd
+    pos: noun
+    definition: The period in the evening when daylight is fading and darkness is beginning.
+    examples:
+      - Bats began circling the barn at {{dusk}}.
+      - We hurried to pitch the tent before {{dusk}} made it difficult to see.
+      - In the gathering {{dusk}}, the distant houses looked like dark shapes against the hill.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 49016098-06ea-43a3-a757-9b9db693a11b
+term: sentimental
+pronunciation: /ˌsentɪˈmentəl/
+senses:
+  - id: dea38344-f484-4d6f-9aa4-d5c3823b5649
+    pos: adjective
+    definition: Influenced by tender feelings or nostalgia, sometimes more than is reasonable.
+    examples:
+      - She kept the old watch for {{sentimental}} reasons.
+      - The film's {{sentimental}} ending divided the critics.
+      - He became {{sentimental}} whenever he spoke about his childhood.

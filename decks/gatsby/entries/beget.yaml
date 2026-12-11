@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5ef0c346-41e1-4db3-b975-ff584b649b17
+term: beget
+pronunciation: /bɪˈɡet/
+senses:
+  - id: 8e4cfda8-d74e-4539-ac48-5910e7f72c23
+    pos: verb
+    definition: To cause something to happen or develop.
+    examples:
+      - Distrust can {{beget}} further secrecy.
+      - The crisis {{begot}} a series of unexpected reforms.
+      - Their success has {{begotten}} an entirely new set of problems.
+  - id: 4488af2c-d985-4434-bbac-d1215f6e5d07
+    pos: verb
+    definition: To become the father of a child; an old-fashioned or literary use.
+    examples:
+      - The family chronicle records that the king {{begot}} three sons.
+      - The inscription names the man who {{begot}} the dynasty's founder.
+      - In the legend, the god {{begets}} a child with a mortal woman.

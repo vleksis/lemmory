@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 727e377a-fb01-4ff3-8bdb-eb51572ea27c
+term: succulent
+pronunciation: /ˈsʌkjʊlənt/
+senses:
+  - id: 8cf9b1e1-ccd3-4432-84f8-5b2c330e5384
+    pos: adjective
+    definition: Tender, juicy, and pleasant to eat.
+    examples:
+      - The restaurant served {{succulent}} roast lamb.
+      - We ate {{succulent}} peaches straight from the tree.
+      - The prawns should stay {{succulent}} if you take them off the heat as soon as they are cooked.
+  - id: 943672be-9922-4268-9daf-6cbfc2b9d8e6
+    pos: noun
+    definition: A plant with thick, fleshy parts that store water.
+    examples:
+      - She keeps a collection of {{succulents}} on the windowsill.
+      - The {{succulent}} has thick leaves covered in a waxy layer.
+      - Many {{succulents}} can survive long periods without rain.

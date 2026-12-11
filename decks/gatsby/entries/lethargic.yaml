@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8c764588-8c92-4911-87b0-f604ed10457a
+term: lethargic
+pronunciation: /ləˈθɑːdʒɪk/
+senses:
+  - id: e1b1ec45-68ff-4b16-8801-b89f73528d52
+    pos: adjective
+    definition: Lacking energy and feeling unwilling or unable to be active.
+    examples:
+      - The heat made everyone feel {{lethargic}}.
+      - He seemed unusually {{lethargic}} after lunch.
+      - The team gave a slow, {{lethargic}} performance.

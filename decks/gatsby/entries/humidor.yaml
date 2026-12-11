@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 423d1b66-f796-4a9f-baff-7fdf60f06c53
+term: humidor
+pronunciation: /ˈhjuːmɪˌdɔː/
+senses:
+  - id: fbcfa89a-0f39-4cd7-9f19-e9f57c9513d8
+    pos: noun
+    definition: A box or room that controls moisture in the air to keep cigars or tobacco from drying out.
+    examples:
+      - He placed the unopened cigars in a cedar {{humidor}}.
+      - The shopkeeper checked the humidity gauge inside the {{humidor}}.
+      - A faulty seal meant that the expensive {{humidor}} could no longer retain moisture.

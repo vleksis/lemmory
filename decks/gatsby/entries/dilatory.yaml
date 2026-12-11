@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 04f59114-312d-4cd3-96a5-0b1b10f3adef
+term: dilatory
+pronunciation: /ˈdɪlətəri/
+senses:
+  - id: b1843317-3530-43ab-8715-d2f84f819055
+    pos: adjective
+    definition: Slow to act or intended to cause delay.
+    examples:
+      - The committee's {{dilatory}} response allowed the problem to grow.
+      - The opposition used {{dilatory}} tactics to postpone the vote.
+      - The landlord's {{dilatory}} habits meant that bills were paid months late.

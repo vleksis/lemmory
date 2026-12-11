@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ac1eb550-81c1-4600-9b92-769fdaee5f0f
+term: proprietor
+pronunciation: /prəˈpraɪətə/
+senses:
+  - id: 8a6680c5-2a09-4c4b-a399-43a2375db923
+    pos: noun
+    definition: The owner of a business, hotel, or other property.
+    examples:
+      - The {{proprietor}} greeted regular customers by name.
+      - She became the sole {{proprietor}} of the shop.
+      - We asked the hotel's {{proprietor}} about the building's history.

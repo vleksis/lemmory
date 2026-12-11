@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b6cfd315-9b01-40ec-8f81-548f321e5020
+term: deranged
+pronunciation: /dɪˈreɪndʒd/
+senses:
+  - id: e108e4eb-77d1-4ac1-b989-44cb0fa1a47a
+    pos: adjective
+    definition: Behaving or thinking in a severely irrational or disturbed way.
+    examples:
+      - The villain's {{deranged}} plan frightened even his allies.
+      - He sounded {{deranged}}, insisting that everyone was plotting against him.
+      - She stared at the wrecked room, trying to understand the {{deranged}} fury that had caused it.

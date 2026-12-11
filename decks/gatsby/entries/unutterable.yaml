@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 315f83d1-1ccf-43e9-8807-c1a7d2a1441e
+term: unutterable
+pronunciation: /ʌnˈʌtərəbəl/
+senses:
+  - id: d2186d9a-da25-4cd2-a59d-dbc39b60cf15
+    pos: adjective
+    definition: So intense or extreme that it cannot be adequately expressed in words.
+    examples:
+      - She felt {{unutterable}} relief when she heard that he was safe.
+      - The letter brought him {{unutterable}} sorrow.
+      - The endless speeches filled him with {{unutterable}} boredom.

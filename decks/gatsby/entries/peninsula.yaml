@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 29cd749c-1f6f-47e3-9f07-434ddc59b674
+term: peninsula
+pronunciation: /pəˈnɪnsjələ/
+senses:
+  - id: 51c4a8c0-9757-4a0d-9c88-7f22d9b33c86
+    pos: noun
+    definition: An area of land almost surrounded by water but joined to a larger landmass.
+    examples:
+      - The village lies at the tip of a narrow {{peninsula}}.
+      - A coastal path runs around the {{peninsula}}.
+      - They sailed past the rocky {{peninsula}} before sunset.

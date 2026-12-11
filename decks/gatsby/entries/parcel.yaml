@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: 3d4e1d52-91e8-4953-83b0-ae18d12b4b09
+term: parcel
+pronunciation: /ˈpɑːsəl/
+senses:
+  - id: d593e91f-d122-4482-a9d0-1232da5712b4
+    pos: noun
+    definition: An object or group of objects wrapped for delivery or carrying.
+    cue: post
+    examples:
+      - A {{parcel}} too large for the letterbox was waiting on the doorstep.
+      - She shook the birthday {{parcel}}, trying to guess what was inside.
+      - Please collect your {{parcel}} from the post office before Saturday.
+  - id: ea1d9958-4da4-46b8-aea6-5b8f205f68f5
+    pos: noun
+    definition: An area of land treated as a single unit of ownership or sale.
+    cue: land
+    examples:
+      - The council bought a narrow {{parcel}} of land beside the railway.
+      - Each {{parcel}} has a separate boundary marked on the estate map.
+      - The farm was divided into smaller {{parcels}} when its owner retired.
+  - id: 698638b4-fa76-40f2-9ac7-98935a0e5a6c
+    pos: verb
+    definition: To divide something into portions and distribute them, usually with out.
+    examples:
+      - The team {{parcelled}} the remaining jobs {{out}} among the volunteers.
+      - Grandfather's estate was {{parcelled out}} between his three children.
+      - She {{parcels out}} information carefully, telling each colleague only what they need to know.

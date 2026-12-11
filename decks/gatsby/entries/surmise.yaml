@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 0de5eab8-86d9-42ed-8440-3db46ffeeb1b
+term: surmise
+pronunciation: /səˈmaɪz/
+senses:
+  - id: 2b40783e-bd48-42aa-923f-5c5e5b44709e
+    pos: verb
+    definition: To form an opinion or explanation without definite evidence.
+    examples:
+      - We {{surmised}} that the meeting had been cancelled.
+      - She {{surmised}} his age from the photograph.
+      - From the silence, he {{surmised}} that something was wrong.
+  - id: 4b979d7c-1e74-482f-89e1-d0f45ac4eebf
+    pos: noun
+    definition: An opinion or explanation formed without definite evidence.
+    examples:
+      - Her account rested on {{surmise}} rather than proof.
+      - His {{surmise}} later turned out to be correct.
+      - The missing pages left room for considerable {{surmise}}.

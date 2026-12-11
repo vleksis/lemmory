@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5eedcea0-ea38-4171-8e35-12ba6469ce47
+term: majestic
+pronunciation: /məˈdʒestɪk/
+senses:
+  - id: c1efa38b-a166-4ba6-81c0-d918fb33ceeb
+    pos: adjective
+    definition: Impressive through great beauty, size, dignity, or power.
+    examples:
+      - The castle looked {{majestic}} against the mountains.
+      - A {{majestic}} eagle circled above the valley.
+      - The procession moved at a slow, {{majestic}} pace.

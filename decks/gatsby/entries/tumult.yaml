@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e9efc68d-1bb7-41ae-a20c-9864f48b2989
+term: tumult
+pronunciation: /ˈtjuːmʌlt/
+senses:
+  - id: 7d727e9e-bbf3-4e4c-a095-ebd6848326e5
+    pos: noun
+    definition: A state of loud confusion, disorder, or intense emotional disturbance.
+    examples:
+      - The announcement caused a {{tumult}} in the hall.
+      - Her calm voice could barely be heard above the {{tumult}}.
+      - He struggled to understand the {{tumult}} of his feelings.

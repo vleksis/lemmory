@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: dff2f8d2-9f3c-456a-b513-46de47bbd28a
+term: flutter
+pronunciation: /ˈflʌtə/
+senses:
+  - id: f416dbc8-28b5-4eea-8ff4-312fb132fbd5
+    pos: verb
+    definition: To move with quick, light movements, especially through the air.
+    examples:
+      - A moth {{fluttered}} against the window.
+      - Her scarf {{fluttered}} in the breeze.
+      - His eyelids {{fluttered}} before he fell asleep.
+  - id: b51b4568-d243-42af-a342-ee2a95c946d0
+    pos: noun
+    definition: A quick, light movement or a brief feeling of nervous excitement.
+    examples:
+      - A {{flutter}} of wings disturbed the silence.
+      - She felt a {{flutter}} of excitement as the curtain rose.
+      - A sudden {{flutter}} in her chest made her pause halfway up the stairs.

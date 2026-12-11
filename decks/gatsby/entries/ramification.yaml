@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3cd151f1-28fe-49a8-89b1-64e6d8230bc9
+term: ramification
+pronunciation: /ˌræmɪfɪˈkeɪʃən/
+senses:
+  - id: ccb7eb46-aff5-4838-862b-c25a5d396859
+    pos: noun
+    definition: A consequence or complication of an action or decision, usually discussed in the plural.
+    examples:
+      - The legal {{ramifications}} of the agreement were not immediately clear.
+      - Nobody had considered the wider social {{ramifications}} of closing the factory.
+      - A seemingly small change to the software had {{ramifications}} throughout the entire network.

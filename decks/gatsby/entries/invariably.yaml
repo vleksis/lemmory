@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bc4c95ac-d8ba-43ba-a9d2-37065627b6b3
+term: invariably
+pronunciation: /ɪnˈveəriəbli/
+senses:
+  - id: 43c2eb3f-5aaf-4dca-8e9c-65f50c0dd51e
+    pos: adverb
+    definition: Always, or on every relevant occasion.
+    examples:
+      - He {{invariably}} checks the locks before going to bed.
+      - Our conversations about gardening {{invariably}} end with an exchange of seeds.
+      - The narrow lane is {{invariably}} flooded after heavy rain.

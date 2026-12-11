@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: df6a5592-034e-4297-9e99-e33a6497e43e
+term: silhouette
+pronunciation: /ˌsɪluˈet/
+senses:
+  - id: 83d5db8b-3738-4865-97f2-75dc1f8964de
+    pos: noun
+    definition: The dark outline of a person or object seen against a lighter background.
+    examples:
+      - We could see the {{silhouette}} of a windmill against the evening sky.
+      - Only her {{silhouette}} was visible through the frosted glass.
+      - The designer reduced the bird to a simple {{silhouette}} for the logo.
+  - id: cee29914-3290-48b1-8e28-544d439f057c
+    pos: verb
+    definition: To show the dark outline of someone or something against a lighter background.
+    examples:
+      - The setting sun {{silhouetted}} the trees along the ridge.
+      - A lone rider was {{silhouetted}} against the pale horizon.
+      - Light from the projector {{silhouetted}} a raised hand against the screen.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 086cae13-b171-4bd3-9829-3bcb474b21f6
+term: exasperated
+pronunciation: /ɪɡˈzɑːspəreɪtɪd/
+senses:
+  - id: b04f5347-23d3-494d-9de2-01978db57c22
+    pos: adjective
+    definition: Very annoyed because a problem or irritating behaviour has continued for too long.
+    examples:
+      - An {{exasperated}} passenger asked why the train had stopped again.
+      - She grew {{exasperated}} with his refusal to give a straight answer.
+      - The teacher gave an {{exasperated}} sigh and explained the rule again.

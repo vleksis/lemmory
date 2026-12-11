@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c2472a8b-51a0-48fa-abd5-29a7a0a9a64f
+term: mischief
+pronunciation: /ˈmɪstʃɪf/
+senses:
+  - id: 3c6f53f8-47ab-478e-b20b-686b0f884bfa
+    pos: noun
+    definition: Playful or troublesome behaviour that causes annoyance or minor harm.
+    examples:
+      - The children were always getting into {{mischief}}.
+      - There was a hint of {{mischief}} in her smile.
+      - The puppy caused considerable {{mischief}} while we were out.

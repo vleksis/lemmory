@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7de35f85-5c99-49ab-908b-1b433e5ca229
+term: armistice
+pronunciation: /ˈɑːmɪstɪs/
+senses:
+  - id: 35dda66e-0c2a-4a13-a954-c51d437e7ae6
+    pos: noun
+    definition: An official agreement between opposing sides to stop fighting.
+    examples:
+      - Both armies withdrew from the valley after the {{armistice}} was signed.
+      - Negotiators hoped the temporary {{armistice}} would lead to a lasting peace.
+      - The {{armistice}} allowed families to cross the border safely.

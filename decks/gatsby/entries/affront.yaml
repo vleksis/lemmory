@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a47b03ba-bb52-40dd-9d77-693fa06d3c1d
+term: affront
+pronunciation: /əˈfrʌnt/
+senses:
+  - id: b4cb7fc8-1e28-47f9-bd24-a6e244a61f30
+    pos: noun
+    definition: An action or remark that shows disrespect and causes offence.
+    examples:
+      - She regarded the public accusation as an {{affront}} to her honesty.
+      - Leaving the host out of the photograph was an unintended {{affront}}.
+      - The council's refusal to consult residents was an {{affront}} to local democracy.
+  - id: f14b4ef2-12b4-4f90-a8d7-baf6e1b6bd14
+    pos: verb
+    definition: To offend someone by treating them without proper respect.
+    examples:
+      - The suggestion that she had cheated deeply {{affronted}} her.
+      - He did not mean to {{affront}} his hosts by refusing the meal.
+      - The gallery's decision to reject the painting {{affronted}} the artist's pride.

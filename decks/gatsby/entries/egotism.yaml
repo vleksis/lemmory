@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 200db892-4edc-4e8a-8cbc-c97a5b538fc4
+term: egotism
+pronunciation: /ˈiːɡətɪzəm/
+senses:
+  - id: 21d7324b-2eb5-4f33-ad8d-34c6025a5b0b
+    pos: noun
+    definition: An exaggerated sense of your own importance, often shown by talking mainly about yourself.
+    examples:
+      - His constant boasting revealed an {{egotism}} that exhausted his friends.
+      - She mistook quiet confidence for {{egotism}}.
+      - His refusal to acknowledge anyone else's contribution revealed his {{egotism}}.

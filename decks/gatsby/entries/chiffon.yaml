@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d108e23c-c09c-402a-8770-d3f2a7dbc9a6
+term: chiffon
+pronunciation: /ˈʃɪfɒn/
+senses:
+  - id: 31c3b046-b89d-4b6c-8645-4fc48a311776
+    pos: noun
+    definition: A very light, thin fabric that is partly transparent and hangs in soft folds.
+    examples:
+      - A pale {{chiffon}} scarf floated behind her in the breeze.
+      - The dress had loose sleeves made of {{chiffon}}.
+      - The tailor lined the {{chiffon}} skirt so that it would no longer be transparent.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 741023ef-1b7b-44c8-b5d0-fec810533643
+term: homogeneity
+pronunciation: /ˌhɒmədʒəˈneɪəti/
+senses:
+  - id: 344451af-e5d0-454b-9672-7be5a205ef55
+    pos: noun
+    definition: The quality of having parts or members that are alike in their main characteristics.
+    examples:
+      - The apparent {{homogeneity}} of the neighbourhood concealed many different family histories.
+      - The laboratory checked the {{homogeneity}} of the mixture before taking a sample.
+      - The chain's visual {{homogeneity}} makes its shops instantly recognisable in any city.

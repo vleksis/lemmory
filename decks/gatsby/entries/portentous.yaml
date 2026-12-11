@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: b0fec861-9034-4678-bbb9-ebf303835893
+term: portentous
+pronunciation: /pɔːˈtentəs/
+senses:
+  - id: 588b0613-d6d3-46c9-ac97-4ab441bd703f
+    pos: adjective
+    definition: Seeming to warn of something important or threatening that is about to happen.
+    examples:
+      - A {{portentous}} silence followed the announcement.
+      - The gathering storm gave the evening a {{portentous}} atmosphere.
+      - He took the repeated failure of the lights as a {{portentous}} sign that they should turn back.
+  - id: a708f2db-fd32-4d04-a72c-13da497b2928
+    pos: adjective
+    definition: Trying to seem more serious, impressive, or important than is justified.
+    examples:
+      - His {{portentous}} speech turned a minor decision into a historic event.
+      - She found the film's {{portentous}} dialogue difficult to take seriously.
+      - The catalogue gave each ordinary household object a {{portentous}} title.

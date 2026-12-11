@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4129003a-4b06-4584-ba55-5c7f5d281659
+term: valour
+pronunciation: /ˈvælə/
+senses:
+  - id: 4c68b5f4-3736-41f2-a3c2-73dc2d688b97
+    pos: noun
+    definition: Great courage, especially in battle or danger.
+    examples:
+      - The medal recognised his exceptional {{valour}}.
+      - The monument honours acts of {{valour}} during the war.
+      - Their {{valour}} became the subject of songs and stories.

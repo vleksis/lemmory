@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: eab1a54e-d857-4508-a962-555ea0606043
+term: temperament
+pronunciation: /ˈtemprəmənt/
+senses:
+  - id: c4cddc9d-903e-483a-aefd-0be30bb59ccb
+    pos: noun
+    definition: A person's usual emotional nature and way of responding to situations.
+    examples:
+      - The job requires someone with a calm {{temperament}}.
+      - The twins have very different {{temperaments}}.
+      - The breeder warned us that this dog had a nervous {{temperament}}.

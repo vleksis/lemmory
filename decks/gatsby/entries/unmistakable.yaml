@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 13e48a06-de03-42fd-9c24-afc243b0985b
+term: unmistakable
+pronunciation: /ˌʌnmɪˈsteɪkəbəl/
+senses:
+  - id: e5a6edfd-0be6-4232-8e18-8b0ac5b2ee48
+    pos: adjective
+    definition: So clear or distinctive that it cannot be confused with something else.
+    examples:
+      - There was an {{unmistakable}} note of anger in her voice.
+      - The handwriting was {{unmistakable}}.
+      - We heard the {{unmistakable}} sound of breaking glass.

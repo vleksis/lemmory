@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 121a0578-eebc-457b-ae99-bbe74755841c
+term: insistent
+pronunciation: /ɪnˈsɪstənt/
+senses:
+  - id: 9a225911-71d7-4fff-a9e5-c950276fd249
+    pos: adjective
+    definition: Continuing firmly or repeatedly in a demand, claim, or sound.
+    examples:
+      - She was {{insistent}} that the figures should be checked again.
+      - An {{insistent}} knocking came from the front door.
+      - His {{insistent}} questions made the witness uncomfortable.

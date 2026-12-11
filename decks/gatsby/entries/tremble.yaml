@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f8944c47-2ca3-42da-81dc-1784a10b021a
+term: tremble
+pronunciation: /ˈtrembəl/
+senses:
+  - id: c4be5fb5-0e97-41c3-8025-fd0dbcbb6381
+    pos: verb
+    definition: To shake slightly because of fear, cold, emotion, or physical movement.
+    examples:
+      - Her hands {{trembled}} as she opened the letter.
+      - The windows {{trembled}} when the train passed.
+      - He was {{trembling}} with cold after the swim.

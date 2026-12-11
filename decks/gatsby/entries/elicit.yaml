@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 382695b6-8c7d-4dea-91c8-bd0188260efa
+term: elicit
+pronunciation: /ɪˈlɪsɪt/
+senses:
+  - id: 8f328e78-bdac-4379-b8d1-e04abedebe26
+    pos: verb
+    definition: To bring out a response, information, or a reaction.
+    examples:
+      - The question {{elicited}} an unexpectedly honest answer.
+      - Her performance {{elicited}} warm applause.
+      - A tap below the kneecap {{elicited}} a reflex movement.

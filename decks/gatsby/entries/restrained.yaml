@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7b424d02-8bf1-428a-9897-a7b2c313fd09
+term: restrained
+pronunciation: /rɪˈstreɪnd/
+senses:
+  - id: 08e60689-931b-4a88-8e33-b840a12baf23
+    pos: adjective
+    definition: Showing control and avoiding excessive emotion, force, or decoration.
+    examples:
+      - Her {{restrained}} reply gave little indication of how angry she was.
+      - The room was decorated in a {{restrained}} palette of grey and cream.
+      - The actor gave a {{restrained}} performance, conveying grief through small gestures.

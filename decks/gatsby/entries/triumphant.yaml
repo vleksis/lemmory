@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6babb3d1-4649-4378-9a2d-893777c777ea
+term: triumphant
+pronunciation: /traɪˈʌmfənt/
+senses:
+  - id: aaa8d94e-0d9d-4a3e-8961-f17d6fc3ca2a
+    pos: adjective
+    definition: Successful or showing great joy and pride after a victory.
+    examples:
+      - The team made a {{triumphant}} return to the city.
+      - She gave him a {{triumphant}} smile.
+      - The campaign ended with a {{triumphant}} final performance.

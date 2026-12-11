@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: 689e5bf1-f4ec-4711-bd5f-83c831275c31
+term: fling
+pronunciation: /flɪŋ/
+senses:
+  - id: afcc2e9f-0130-4bb8-abc2-754499e8ae3a
+    pos: verb
+    definition: To throw or move something suddenly and with force, often carelessly.
+    examples:
+      - He {{flung}} his muddy boots into the corner.
+      - The child {{flung}} her arms around her father's neck.
+      - A sudden gust {{flung}} the shutters open.
+  - id: abcc7cdc-10e7-4f33-a2ec-c68c467cee4b
+    pos: noun
+    definition: A brief romantic or sexual relationship that is not intended to be serious.
+    cue: romance
+    examples:
+      - What began as a summer {{fling}} developed into a lasting relationship.
+      - She admitted that she had had a {{fling}} with a colleague.
+      - Neither of them expected their holiday {{fling}} to survive the journey home.
+  - id: 59131502-e811-4638-a5a7-8e4e66c243c2
+    pos: noun
+    definition: A short period of freely enjoying yourself or trying an activity.
+    cue: enjoyment
+    examples:
+      - The festival was our last {{fling}} before the examination season.
+      - After a brief {{fling}} with amateur theatre, he returned to painting.
+      - They spent their remaining holiday money on one final {{fling}} in the capital.

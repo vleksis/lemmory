@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 679e8ef0-ea66-49be-b6f5-c07422da11f0
+term: obscure
+pronunciation: /əbˈskjʊə/
+senses:
+  - id: a569c81e-58e4-47bb-9c3c-c09cc02fb995
+    pos: adjective
+    definition: Not widely known or recognised.
+    examples:
+      - The reference was to an {{obscure}} poet from the seventeenth century.
+      - They discovered the recording in an {{obscure}} corner of the archive.
+      - The manuscript refers to an {{obscure}} medieval custom.
+  - id: 3bf1f45c-c08f-4fb2-9876-bc5448427d98
+    pos: adjective
+    definition: Difficult to understand because the meaning or details are unclear.
+    examples:
+      - The instructions were written in {{obscure}} technical language.
+      - His reasons for leaving remain {{obscure}}.
+      - The ending of the poem is deliberately {{obscure}}, leaving the reader to decide what happened.
+  - id: 6ff699bf-687d-43db-bb1f-f46ec09fd90d
+    pos: verb
+    definition: To make something difficult to see, understand, or recognise.
+    examples:
+      - Low cloud {{obscured}} the mountain peaks.
+      - The long explanation only {{obscured}} the real issue.
+      - A thick layer of paint {{obscured}} the date carved into the door.

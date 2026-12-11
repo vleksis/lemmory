@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8e3ee16a-9c48-4050-a2df-24f7e5a8cfa5
+term: disconcerting
+pronunciation: /ˌdɪskənˈsɜːtɪŋ/
+senses:
+  - id: 8208f9b8-b1ef-4e88-9c97-03973c53f175
+    pos: adjective
+    definition: Making someone feel uncertain, embarrassed, or less confident.
+    examples:
+      - Her ability to predict my next question was {{disconcerting}}.
+      - There was a {{disconcerting}} pause before anyone answered.
+      - Walking across the glass floor was a {{disconcerting}} experience, even though we knew it was safe.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1a0eb1ed-ba7f-4805-ae46-8c53e6c90fba
+term: jonquil
+pronunciation: /ˈdʒɒŋkwɪl/
+senses:
+  - id: a05c0151-826e-43be-a18a-17c4d915459a
+    pos: noun
+    definition: A type of narcissus with fragrant yellow or white flowers.
+    examples:
+      - A vase of {{jonquils}} brightened the windowsill.
+      - The {{jonquils}} flowered beside the garden path.
+      - She planted {{jonquil}} bulbs beneath the apple tree.

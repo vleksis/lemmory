@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 56b646c6-964e-42bf-96b5-1bf6e987fbe7
+term: pander
+pronunciation: /ˈpændə/
+senses:
+  - id: 789a5d99-eabb-4ba8-b89a-d9b8c0a3c4cc
+    pos: verb
+    definition: To satisfy or encourage desires or prejudices that deserve criticism, usually followed by to.
+    examples:
+      - The newspaper was accused of {{pandering}} to its readers' worst prejudices.
+      - The director refused to {{pander}} to audiences who wanted a simple happy ending.
+      - By excusing every tantrum, they were {{pandering}} to the child's demand for constant attention.

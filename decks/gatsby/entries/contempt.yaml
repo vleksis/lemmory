@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 40c89f3d-d81c-4ed6-a176-79e0e3ee5c80
+term: contempt
+pronunciation: /kənˈtempt/
+senses:
+  - id: 93af29d5-68fc-4545-8b33-4fda1af28a17
+    pos: noun
+    definition: A strong feeling that someone or something deserves no respect.
+    cue: attitude
+    examples:
+      - She made no attempt to hide her {{contempt}} for the dishonest salesman.
+      - His proposal was met with {{contempt}}, although nobody offered a better one.
+      - Dumping waste in the river shows {{contempt}} for the people who live downstream.
+  - id: f832780b-8882-4d78-8333-082936dd67d6
+    pos: noun
+    definition: Behaviour that defies a court's authority or interferes with its work.
+    cue: law
+    examples:
+      - The witness was held in {{contempt}} after repeatedly refusing to answer the judge's questions.
+      - Publishing the jurors' names could amount to {{contempt}} of court.
+      - The company faced {{contempt}} proceedings for ignoring an order to release the documents.

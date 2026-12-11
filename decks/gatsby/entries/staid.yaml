@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9f6d8397-bb8c-41ef-b49e-8d40de7daa0d
+term: staid
+pronunciation: /steɪd/
+senses:
+  - id: 0c9dc663-33d8-459d-9bc3-a1288e463836
+    pos: adjective
+    definition: Serious, conventional, and rather dull or unadventurous.
+    examples:
+      - The festival brought new life to the {{staid}} seaside town.
+      - His colourful clothes surprised his {{staid}} colleagues.
+      - The hotel had a comfortable but {{staid}} atmosphere.

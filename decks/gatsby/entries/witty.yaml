@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d7b3c980-8686-4f68-b9b5-a7632448b518
+term: witty
+pronunciation: /ˈwɪti/
+senses:
+  - id: a8c8181a-bbb3-43e1-b08c-3858bf4443b8
+    pos: adjective
+    definition: Clever and amusing in the way thoughts are expressed.
+    examples:
+      - Her {{witty}} reply made even the interviewer laugh.
+      - The novel offers a {{witty}} account of life in a small seaside town.
+      - I wish I could be that {{witty}} without having an hour to prepare my remarks.

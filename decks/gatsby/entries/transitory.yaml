@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1e93c478-7516-432b-9ea9-e7ec9ebe1b6f
+term: transitory
+pronunciation: /ˈtrænzɪtəri/
+senses:
+  - id: 0ddf0f57-dee7-48a0-96a2-19951cc9a340
+    pos: adjective
+    definition: Lasting for only a short time.
+    examples:
+      - The discomfort is usually {{transitory}} and soon disappears.
+      - The photograph captures a {{transitory}} moment of happiness.
+      - Seasonal workers formed a {{transitory}} community around the harvest.

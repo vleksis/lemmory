@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3b89fe60-282b-4416-a73c-5b784ebaa1b1
+term: uncommunicable
+pronunciation: /ˌʌnkəˈmjuːnɪkəbəl/
+senses:
+  - id: 03557de9-11ed-4da5-904e-8a7a6d0a4128
+    pos: adjective
+    definition: Impossible to express fully or convey to another person.
+    examples:
+      - There was something {{uncommunicable}} about the grief she felt.
+      - He struggled to describe a private and seemingly {{uncommunicable}} experience.
+      - The music stirred an almost {{uncommunicable}} sense of longing.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: eeed6f42-ba1a-4647-ad5c-98208591c44f
+term: delicatessen
+pronunciation: /ˌdelɪkəˈtesən/
+senses:
+  - id: 6c405604-ce1f-47fd-bb53-6b12bf5ac9b5
+    pos: noun
+    definition: A shop selling prepared foods, cheeses, and other speciality products.
+    examples:
+      - We bought olives and cheese at the {{delicatessen}}.
+      - The corner {{delicatessen}} makes sandwiches to order.
+      - A new Italian {{delicatessen}} has opened near the station.

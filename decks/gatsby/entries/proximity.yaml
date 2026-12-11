@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 84e5f5de-eaf4-4481-b4b9-663410ea1dea
+term: proximity
+pronunciation: /prɒkˈsɪməti/
+senses:
+  - id: 7022b0e4-18cf-4212-b2c7-22c9658aae6f
+    pos: noun
+    definition: Nearness in space, time, or relationship.
+    examples:
+      - We chose the hotel for its {{proximity}} to the station.
+      - The two discoveries were made in close {{proximity}} to one another.
+      - Working in such close {{proximity}} made it hard for the two colleagues to avoid each other.

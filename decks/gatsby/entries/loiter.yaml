@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0dd04033-78ab-4970-9c61-262e0fb7b00a
+term: loiter
+pronunciation: /ˈlɔɪtə/
+senses:
+  - id: ab428e85-3222-43d9-9d48-46d20660f714
+    pos: verb
+    definition: To remain somewhere without a clear purpose or move slowly while lingering.
+    examples:
+      - Several teenagers were {{loitering}} outside the shop.
+      - He {{loitered}} near the entrance, hoping to see her.
+      - Instead of going straight home, they {{loitered}} along the riverbank.

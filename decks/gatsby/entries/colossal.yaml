@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c5e58ed9-a570-496e-bad7-066a26955aaa
+term: colossal
+pronunciation: /kəˈlɒsəl/
+senses:
+  - id: a3c3c0d4-9ee2-485e-9ce2-cde170023b28
+    pos: adjective
+    definition: Extremely large in size, amount, or importance.
+    examples:
+      - A {{colossal}} statue guarded the entrance to the museum.
+      - Restoring the damaged archive required a {{colossal}} amount of work.
+      - Investing all their savings in that scheme proved a {{colossal}} mistake.

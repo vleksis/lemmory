@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 09bd9960-ea42-4270-ab72-2a3d1506b6b8
+term: contiguous
+pronunciation: /kənˈtɪɡjuəs/
+senses:
+  - id: a3f40861-183f-44c7-a232-8b1d7d42ea93
+    pos: adjective
+    definition: Touching or sharing a boundary, with no gap between.
+    examples:
+      - The council purchased two {{contiguous}} plots for the new school.
+      - The nature reserve protects a {{contiguous}} area of woodland along the river.
+      - The program needs a {{contiguous}} block of memory to store the image.

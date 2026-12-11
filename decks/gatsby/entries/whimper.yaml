@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 7529fcef-957f-43e6-a8b4-60716f4acddc
+term: whimper
+pronunciation: /ˈwɪmpə/
+senses:
+  - id: 9561babd-117e-4171-8c15-e2b3375df14e
+    pos: verb
+    definition: To make small, weak crying sounds because of fear, pain, or distress.
+    examples:
+      - The puppy {{whimpered}} outside the closed door.
+      - She heard the child {{whimpering}} in his sleep.
+      - He {{whimpered}} that he wanted to go home.
+  - id: 42e1ac84-f9db-42d0-9b58-c0dd5f1ff54c
+    pos: noun
+    definition: A small, weak crying sound.
+    examples:
+      - A frightened {{whimper}} came from the basket.
+      - The injured dog gave a soft {{whimper}}.
+      - She answered in a barely audible {{whimper}}.

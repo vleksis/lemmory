@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5247d854-820b-4cb6-a76b-ff9823b64e23
+term: roadster
+pronunciation: /ˈrəʊdstə/
+senses:
+  - id: b8bfe4b3-4d5e-4cc2-b351-1d5939a22ba5
+    pos: noun
+    definition: A small open car, usually with two seats.
+    examples:
+      - He drove a red {{roadster}} along the coast.
+      - They lowered the {{roadster}}'s roof before setting off.
+      - The restored {{roadster}} attracted a crowd at the exhibition.

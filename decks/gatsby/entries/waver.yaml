@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 3d76d942-e436-48bc-87c2-5c491de4b900
+term: waver
+pronunciation: /ˈweɪvə/
+senses:
+  - id: 5fe996a3-d057-48c4-9743-5ee73dabbe3b
+    pos: verb
+    definition: To shake, move, or vary unsteadily.
+    examples:
+      - The candle flame {{wavered}} in the draught.
+      - His voice {{wavered}} as he described what had happened.
+      - The reflection {{wavered}} as ripples spread across the pond.
+  - id: 9d1adf06-0a95-48e2-b897-0c0ca9eb8463
+    pos: verb
+    definition: To become uncertain about a decision, belief, or commitment.
+    examples:
+      - She began to {{waver}} when she learned how much the journey would cost.
+      - His determination never {{wavered}}, even after several setbacks.
+      - Voters who had long supported the party began to {{waver}} over its new policies.

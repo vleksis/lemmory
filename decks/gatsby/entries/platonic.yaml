@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8bfb3e8d-ba9f-4aef-a6fe-a5b47e40f517
+term: platonic
+pronunciation: /pləˈtɒnɪk/
+senses:
+  - id: b42378f0-57fb-4761-ab71-ff6def249e9a
+    pos: adjective
+    definition: Close and affectionate without involving sexual activity or desire.
+    examples:
+      - They insisted that their relationship was entirely {{platonic}}.
+      - A strong {{platonic}} friendship developed between the two colleagues.
+      - She hoped their {{platonic}} affection might eventually develop into romance.
+  - id: 1e95c73c-0377-43b2-bb06-bd3cbc936e23
+    pos: adjective
+    definition: Relating to the ancient Greek philosopher Plato or his ideas.
+    examples:
+      - The lecturer introduced the {{Platonic}} theory of forms.
+      - His account of beauty draws on {{Platonic}} philosophy.
+      - The essay contrasts {{Platonic}} idealism with a more material view of the world.

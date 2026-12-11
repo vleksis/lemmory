@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 91345f9b-1aca-49c5-8ce3-8578489f83b2
+term: poise
+pronunciation: /pɔɪz/
+senses:
+  - id: ab5d84ef-b164-4d56-b137-b3ebc956a68f
+    pos: noun
+    definition: Calm confidence and controlled behaviour, especially under pressure.
+    examples:
+      - She answered the difficult questions with remarkable {{poise}}.
+      - He admired the dancer's elegance and {{poise}}.
+      - It took considerable {{poise}} to greet the uninvited guests as though nothing were wrong.
+  - id: 7a0b32f7-6b64-4daa-8bba-30d16ee1cb6c
+    pos: verb
+    definition: To hold or balance something carefully, ready for movement or action.
+    examples:
+      - She {{poised}} her pen above the blank page.
+      - The bird {{poised}} itself on the narrow branch.
+      - The acrobat {{poised}} a glass on her forehead and slowly stood up.

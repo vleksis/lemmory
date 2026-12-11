@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a2a1f12f-3f13-463b-b5a3-afadb1c76ad4
+term: inky
+pronunciation: /ˈɪŋki/
+senses:
+  - id: 4ba5015f-b2f0-4c86-b18d-0deeb8b47a17
+    pos: adjective
+    definition: Very dark or black, or stained with ink.
+    examples:
+      - The boat disappeared into the {{inky}} darkness.
+      - She left {{inky}} fingerprints on the envelope.
+      - An {{inky}} cloud spread across the water.

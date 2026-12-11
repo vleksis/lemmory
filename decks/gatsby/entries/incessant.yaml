@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2562aff7-87a2-4b9e-afd9-a3659d31495b
+term: incessant
+pronunciation: /ɪnˈsesənt/
+senses:
+  - id: fb41cdd1-e043-41d5-836c-c354ac9bd6b9
+    pos: adjective
+    definition: Continuing without a break, often in an annoying or tiring way.
+    examples:
+      - The {{incessant}} ringing of the telephone made it impossible to concentrate.
+      - After three days of {{incessant}} rain, the paths were flooded.
+      - The {{incessant}} demands of caring for three small children left her exhausted.

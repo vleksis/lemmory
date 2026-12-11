@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 52ab01a2-3f7b-44a9-b15d-a95f8c98cb98
+term: incalculable
+pronunciation: /ɪnˈkælkjələbəl/
+senses:
+  - id: 0f57c4d8-670f-43b1-9282-81f218cdc540
+    pos: adjective
+    definition: Too great or too uncertain to measure or calculate accurately.
+    examples:
+      - The destruction of the archive was an {{incalculable}} loss to historians.
+      - Changing the river's course could have {{incalculable}} consequences.
+      - The volunteers' local knowledge proved of {{incalculable}} value during the search.

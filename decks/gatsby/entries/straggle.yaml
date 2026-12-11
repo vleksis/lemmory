@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b60829c1-b579-4fcf-b795-a566042a3bf6
+term: straggle
+pronunciation: /ˈstræɡəl/
+senses:
+  - id: 9f2a6beb-0525-46ef-9334-9526cd12c911
+    pos: verb
+    definition: To move, grow, or extend in a scattered and irregular way.
+    examples:
+      - The last walkers {{straggled}} into camp after sunset.
+      - Untidy strands of hair {{straggled}} across his forehead.
+      - A few cottages {{straggled}} along the hillside.

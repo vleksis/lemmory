@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 04ad5e2c-9803-45e5-8f1c-eff291bd25ff
+term: brooding
+pronunciation: /ˈbruːdɪŋ/
+senses:
+  - id: fb7f270c-f347-46d3-88b5-7466849b2cd4
+    pos: adjective
+    definition: Quietly absorbed in unhappy or troubled thoughts.
+    examples:
+      - He sat by the window in a {{brooding}} silence.
+      - The actor gave the character a restless, {{brooding}} intensity.
+      - Her {{brooding}} expression made me hesitate to ask what had happened.
+  - id: a39eca90-22d7-4dba-b595-5f5792d61aea
+    pos: adjective
+    definition: Creating a dark, heavy, or threatening atmosphere.
+    examples:
+      - The castle rose above the village like a {{brooding}} presence.
+      - Low clouds gave the hills a {{brooding}} appearance.
+      - Deep cello notes gave the opening scene a {{brooding}} mood.

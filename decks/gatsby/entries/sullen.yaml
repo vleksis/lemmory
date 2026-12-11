@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5dbc50bd-c541-4b34-9e18-79b20a3bd3b3
+term: sullen
+pronunciation: /ˈsʌlən/
+senses:
+  - id: 51100a9f-f31d-40f3-8daa-7a9771dca2ce
+    pos: adjective
+    definition: Silently bad-tempered and unwilling to be friendly or cooperative.
+    examples:
+      - He answered with a {{sullen}} shrug.
+      - The children became {{sullen}} after the argument.
+      - She sat in {{sullen}} silence throughout dinner.

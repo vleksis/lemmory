@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: b2518221-de67-4243-99b7-127c9a84684f
+term: discordant
+pronunciation: /dɪˈskɔːdənt/
+senses:
+  - id: 6f85bfaa-59c1-4a76-b5d6-a4663bb73872
+    pos: adjective
+    definition: Harsh and unpleasant in sound, especially because notes do not fit together.
+    examples:
+      - A {{discordant}} chord interrupted the gentle melody.
+      - The badly tuned instruments produced a {{discordant}} noise.
+      - The {{discordant}} ringing of several alarms sent everyone hurrying outside.
+  - id: 8a51b758-cfc2-48b5-ae89-0dbbd7662553
+    pos: adjective
+    definition: In disagreement or not fitting harmoniously with something else.
+    examples:
+      - The report brought together several {{discordant}} accounts.
+      - Her cheerful remark struck a {{discordant}} note at the funeral.
+      - The design combines rather {{discordant}} styles.

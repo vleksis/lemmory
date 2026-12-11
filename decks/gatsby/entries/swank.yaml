@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: d3c05cb7-b88e-449d-b40a-7ef8c9c86a0f
+term: swank
+pronunciation: /swæŋk/
+senses:
+  - id: 0fe4bd21-1993-42da-8139-5c17c8f29618
+    pos: noun
+    definition: A showy display of style, wealth, or importance.
+    examples:
+      - The gold taps added a touch of {{swank}} to the tiny bathroom.
+      - For all his {{swank}}, he still needed someone else to pay the bill.
+      - She preferred the practical uniform to the {{swank}} of his silk riding clothes.
+  - id: 2178ad69-cc09-4457-9edf-dbd4a2f760a5
+    pos: verb
+    definition: To try to impress people by displaying your possessions or importance.
+    examples:
+      - He spent the entire lunch {{swanking}} about his connections in the film industry.
+      - There is no need to {{swank}} just because you have been promoted.
+      - The boys {{swanked}} around the village in their borrowed sports car.
+  - id: a34eaef5-e688-46d3-9065-95270eb9f3e8
+    pos: adjective
+    definition: Fashionable and expensive in a way that attracts attention, especially in American usage.
+    examples:
+      - The visitors were staying at a {{swank}} hotel overlooking the harbour.
+      - His {{swank}} new suit looked out of place at the muddy building site.
+      - The warehouse has been turned into {{swank}} apartments with private lifts.

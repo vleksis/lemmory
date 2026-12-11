@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0507305d-04b8-4377-a18c-a9e7e69daeee
+term: irritable
+pronunciation: /ˈɪrɪtəbəl/
+senses:
+  - id: 6c25c48d-751c-48d7-bc41-d63f117bf637
+    pos: adjective
+    definition: Easily annoyed or made impatient.
+    examples:
+      - Lack of sleep made him unusually {{irritable}}.
+      - She became {{irritable}} during the long wait.
+      - The usually gentle cat grew {{irritable}} whenever another animal approached its food.

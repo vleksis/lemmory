@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1a50180c-4464-4738-8e91-b92838218f6c
+term: decipherable
+pronunciation: /dɪˈsaɪfərəbəl/
+senses:
+  - id: 8ba77b2f-7fa7-4890-b061-80dca3f4a4b4
+    pos: adjective
+    definition: Possible to read or understand, sometimes only with effort.
+    examples:
+      - Only the date remained {{decipherable}} on the rain-soaked envelope.
+      - With the correct key, the coded message became {{decipherable}}.
+      - Her words were barely {{decipherable}} above the crackle of the radio.

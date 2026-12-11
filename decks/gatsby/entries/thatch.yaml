@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d26f2352-0ee5-48de-bdcd-f4e9ea30dde7
+term: thatch
+pronunciation: /θætʃ/
+senses:
+  - id: 4741b887-ace6-4c5e-99a7-6bd29f180acc
+    pos: noun
+    definition: Dried plant material used as a roof covering.
+    examples:
+      - The cottage had a roof of thick {{thatch}}.
+      - Sparks from the chimney could set the {{thatch}} alight.
+      - The old {{thatch}} needed replacing before winter.
+  - id: 021c05f0-8206-4ef0-8135-613ad61eaf49
+    pos: verb
+    definition: To cover a roof with dried plant material.
+    examples:
+      - Local craftsmen {{thatched}} the cottage with reed.
+      - The barn was {{thatched}} in the traditional way.
+      - He learned to {{thatch}} roofs from his father.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 5eee0aae-7230-4f46-b12a-04ec7e27c8f8
+term: melancholy
+pronunciation: /ˈmelənkəli/
+senses:
+  - id: 83ef1490-4a8c-4f05-8308-4b51208bc68c
+    pos: noun
+    definition: A quiet, lasting feeling of sadness, sometimes without a clear cause.
+    examples:
+      - A mood of {{melancholy}} settled over him as autumn approached.
+      - The old photographs filled her with {{melancholy}}.
+      - His dry humour kept the diary's {{melancholy}} from becoming oppressive.
+  - id: 51e1698a-702b-4824-80ef-326e31b01367
+    pos: adjective
+    definition: Feeling or expressing a gentle, thoughtful sadness.
+    examples:
+      - A {{melancholy}} tune drifted from the empty house.
+      - He gave the departing guests a {{melancholy}} smile.
+      - A {{melancholy}} landscape of empty fields and distant ruins fills the canvas.

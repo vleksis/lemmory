@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 713d5462-4213-4fb9-aae4-a61b15bac6a3
+term: contemptuous
+pronunciation: /kənˈtemptʃuəs/
+senses:
+  - id: cc2dc954-7e4d-409f-8546-c5f56308012b
+    pos: adjective
+    definition: Showing that you think someone or something deserves little respect.
+    examples:
+      - He gave the flimsy excuse a {{contemptuous}} laugh.
+      - Her {{contemptuous}} tone made further discussion impossible.
+      - The critic was openly {{contemptuous}} of the film's sentimental ending.

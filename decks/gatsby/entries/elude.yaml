@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 51395afa-fdac-4df5-a04d-d7d3121a2f8e
+term: elude
+pronunciation: /ɪˈluːd/
+senses:
+  - id: 3197cc07-3735-404b-a81a-f142418f2e28
+    pos: verb
+    definition: To escape or avoid someone or something, often skilfully.
+    examples:
+      - The fugitive managed to {{elude}} the police for weeks.
+      - The mouse {{eluded}} every trap we set.
+      - He tried to {{elude}} an awkward question by changing the subject.
+  - id: 864b9154-d5bf-45ec-865a-73fd7d8272d7
+    pos: verb
+    definition: To remain beyond someone's understanding, memory, or achievement.
+    examples:
+      - The solution continued to {{elude}} the researchers.
+      - Her name {{eluded}} me for a moment.
+      - Victory has {{eluded}} the team all season.

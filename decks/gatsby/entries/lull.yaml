@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4577e85c-3ef5-4b54-8318-8a9e7ded305f
+term: lull
+pronunciation: /lʌl/
+senses:
+  - id: bb1106fb-283b-4844-93a3-e3882430d844
+    pos: noun
+    definition: A temporary period of calm or reduced activity.
+    examples:
+      - There was a brief {{lull}} in the fighting.
+      - We took advantage of a {{lull}} in the rain.
+      - The shop was quiet during the afternoon {{lull}}.
+  - id: d47967a7-5d29-4e09-b8f7-7a1ac0ea1914
+    pos: verb
+    definition: To make someone calm, sleepy, or less alert.
+    examples:
+      - The rocking boat {{lulled}} the child to sleep.
+      - The quiet music {{lulled}} her into a peaceful mood.
+      - The early success {{lulled}} them into a false sense of security.

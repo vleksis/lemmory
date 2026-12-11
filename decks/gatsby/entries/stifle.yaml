@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 18ca571b-3bd4-486f-9516-ad4e8c47819c
+term: stifle
+pronunciation: /ˈstaɪfəl/
+senses:
+  - id: 7362231f-dc84-4e90-a256-9c55e7a1f02f
+    pos: verb
+    definition: To prevent a feeling, sound, or activity from being expressed or developing.
+    examples:
+      - She tried to {{stifle}} a laugh.
+      - The strict rules {{stifled}} creative discussion.
+      - He {{stifled}} his irritation and answered politely.
+  - id: cc9d600c-e739-4aff-893f-66073ff5463f
+    pos: verb
+    definition: To prevent comfortable breathing by blocking air or creating excessive heat.
+    examples:
+      - The thick smoke nearly {{stifled}} the people inside.
+      - She felt {{stifled}} in the airless room.
+      - Heavy blankets left him feeling hot and {{stifled}}.

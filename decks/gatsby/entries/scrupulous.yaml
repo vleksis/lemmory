@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 01d2cb24-f94e-40e2-a68a-baf69f8670c4
+term: scrupulous
+pronunciation: /ˈskruːpjələs/
+senses:
+  - id: 559221b1-c28f-4934-8d89-92022cd3c507
+    pos: adjective
+    definition: Extremely careful to do something accurately and thoroughly.
+    examples:
+      - The editor carried out a {{scrupulous}} check of every reference.
+      - The laboratory maintains {{scrupulous}} standards of cleanliness.
+      - The restorer took {{scrupulous}} care to preserve the painting's original colours.
+  - id: 2fa2dd9b-d14d-4dc4-84cc-76adb83c167e
+    pos: adjective
+    definition: Careful to behave honestly and follow moral principles.
+    examples:
+      - She is {{scrupulous}} about declaring any potential conflict of interest.
+      - Even his opponents regarded him as a {{scrupulous}} public servant.
+      - A {{scrupulous}} employer would never conceal such a risk from staff.

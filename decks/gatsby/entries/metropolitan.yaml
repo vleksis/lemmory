@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f177a254-6bb6-4b49-ad99-245451b60793
+term: metropolitan
+pronunciation: /ˌmetrəˈpɒlɪtən/
+senses:
+  - id: a548d79f-7262-4199-81cd-be2f30338674
+    pos: adjective
+    definition: Relating to a large city and the surrounding area.
+    examples:
+      - The new railway serves the entire {{metropolitan}} area.
+      - She preferred {{metropolitan}} life to the quiet countryside.
+      - The festival attracts a diverse {{metropolitan}} audience.

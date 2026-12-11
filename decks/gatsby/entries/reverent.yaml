@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9713117f-1f8d-4314-8c78-75be37443437
+term: reverent
+pronunciation: /ˈrevərənt/
+senses:
+  - id: d0984656-dc32-42ec-9c95-aad9fb640708
+    pos: adjective
+    definition: Showing deep respect, especially for something sacred or greatly admired.
+    examples:
+      - The visitors stood in {{reverent}} silence before the memorial.
+      - She spoke of her first teacher in an almost {{reverent}} tone.
+      - He turned the pages of the rare manuscript with {{reverent}} care.

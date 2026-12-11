@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 73e67ec2-cb5c-4b89-a161-974c93cf2284
+term: flounce
+pronunciation: /flaʊns/
+senses:
+  - id: 44c6b701-37d7-4ff1-bbee-1f1b4db65dc4
+    pos: verb
+    definition: To move with exaggerated, impatient movements, often to show anger or attract attention.
+    examples:
+      - She {{flounced}} out of the meeting when her proposal was rejected.
+      - He {{flounced}} past the waiting photographers without answering a question.
+      - The child {{flounced}} back to her chair and sat with her arms tightly folded.
+  - id: 9a8ec95b-db27-46ef-ab16-a06b97d646c2
+    pos: noun
+    definition: A wide, loose strip of fabric attached to clothing or furnishing as a decorative frill.
+    examples:
+      - A lace {{flounce}} edged the hem of her skirt.
+      - The dress's layered {{flounces}} swayed as she danced.
+      - Removing the faded {{flounce}} gave the old curtain a simpler appearance.

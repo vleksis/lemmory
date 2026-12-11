@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f53bc0da-15e0-4bde-99bd-ad955527e220
+term: combustion
+pronunciation: /kəmˈbʌstʃən/
+senses:
+  - id: 1dcbeef7-12ab-4d02-9c95-07bb53e361f4
+    pos: noun
+    definition: The chemical process of burning, which releases heat and often light.
+    examples:
+      - The engine converts heat from {{combustion}} into movement.
+      - Poor ventilation can prevent complete {{combustion}} of the fuel.
+      - The investigator attributed the warehouse fire to spontaneous {{combustion}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f304dc4b-4746-4f7b-b67d-2c00068b798d
+term: wanly
+pronunciation: /ˈwɒnli/
+senses:
+  - id: d0b167a0-3214-4928-a0ff-37959e9247b1
+    pos: adverb
+    definition: In a weak or tired way that shows little enthusiasm.
+    examples:
+      - She smiled {{wanly}} when we asked how she was feeling.
+      - '''I''m sure it will be fine,'' he said {{wanly}}, without sounding convinced.'
+      - He laughed {{wanly}} at the suggestion that another holiday would solve his problems.

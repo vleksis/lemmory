@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 66db6d7d-719c-4cec-a297-961ab4b1133f
+term: imperative
+pronunciation: /ɪmˈperətɪv/
+senses:
+  - id: 1db6c906-fe57-45d5-8412-af14d287299a
+    pos: adjective
+    definition: Extremely important or necessary.
+    examples:
+      - It is {{imperative}} that everyone leaves the building now.
+      - Immediate action became {{imperative}} after the second failure.
+      - It is {{imperative}} to obtain the author's permission before reproducing the illustration.
+  - id: a4e16e3f-be4a-4380-b5ae-6c50b89ff6e8
+    pos: noun
+    definition: Something that must be done or a powerful reason for acting.
+    examples:
+      - Protecting the children was the first {{imperative}}.
+      - The company faced a commercial {{imperative}} to reduce costs.
+      - She regarded honesty as a moral {{imperative}}.
+  - id: 65556636-6b89-4940-8ab8-0a30b5dd01fe
+    pos: noun
+    definition: The grammatical form used to give commands or instructions.
+    examples:
+      - The recipe uses the {{imperative}} throughout.
+      - '''Wait'' is an example of the {{imperative}}.'
+      - The lesson explains how to form a negative {{imperative}}.

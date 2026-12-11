@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9d61d677-7ba6-4434-bb83-ea26254df1a1
+term: piccolo
+pronunciation: /ˈpɪkələʊ/
+senses:
+  - id: d7a754a3-94f0-4abf-ae58-6de5bb8e323e
+    pos: noun
+    definition: A small flute that produces notes an octave higher than an ordinary flute.
+    examples:
+      - The {{piccolo}} could be heard above the brass instruments.
+      - She switched from flute to {{piccolo}} for the final movement.
+      - He took the {{piccolo}} apart and carefully dried each section after the rehearsal.

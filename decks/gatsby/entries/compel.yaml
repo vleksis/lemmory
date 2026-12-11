@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 09a8f2b4-e4d4-4514-ba40-86185c4b3192
+term: compel
+pronunciation: /kəmˈpel/
+senses:
+  - id: 72bd8e08-7a5b-4bd1-a45a-ea313e5aa92f
+    pos: verb
+    definition: To make someone do something through force, authority, or strong pressure.
+    cue: action
+    examples:
+      - The court can {{compel}} a witness to attend the hearing.
+      - Rising costs {{compelled}} the family to sell their second car.
+      - After hearing her account, I felt {{compelled}} to offer my help.
+  - id: 8a98492c-9452-45f9-80aa-a72635e0ba8f
+    pos: verb
+    definition: To arouse a strong response, such as attention, respect, or admiration.
+    cue: reaction
+    examples:
+      - Her quiet authority {{compelled}} respect even from her opponents.
+      - The sheer scale of the sculpture {{compels}} attention.
+      - His courage in admitting the mistake {{compelled}} my admiration.

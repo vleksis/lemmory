@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8a393281-489a-443e-9d29-a9dd17e6f48b
+term: coverlet
+pronunciation: /ˈkʌvələt/
+senses:
+  - id: 03575ede-28e3-46b0-955d-82f5c01cee3f
+    pos: noun
+    definition: A decorative cover spread over a bed.
+    examples:
+      - A faded quilted {{coverlet}} lay across the bed.
+      - She folded the {{coverlet}} before changing the sheets.
+      - The embroidered {{coverlet}} had belonged to her grandmother.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5d63dcec-3501-475f-aa8e-a3cee25920e0
+term: permeate
+pronunciation: /ˈpɜːmieɪt/
+senses:
+  - id: 0bdfd951-57fa-4c77-a6b2-b4016e1354f0
+    pos: verb
+    definition: To spread into or throughout something and become present in every part.
+    examples:
+      - The smell of coffee {{permeated}} the small apartment.
+      - A sense of unease began to {{permeate}} the discussion.
+      - Rainwater had {{permeated}} the brickwork, leaving damp patches on the inside wall.

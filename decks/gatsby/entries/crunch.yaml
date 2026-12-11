@@ -1,0 +1,40 @@
+schema: vocabulary/v1
+id: a8997847-8e53-4ceb-9abc-ffd3b3974b4e
+term: crunch
+pronunciation: /krʌntʃ/
+senses:
+  - id: c4b770de-7e1b-410b-9143-c3d0f282e7d8
+    pos: verb
+    definition: To crush or chew something with a hard, crackling sound.
+    examples:
+      - She {{crunched}} an apple while reading the report.
+      - The tyres {{crunched}} over the frozen snow.
+      - The machine {{crunches}} discarded bottles into small fragments.
+  - id: fa2c64cd-18a6-406c-bb0d-8bd61081c2b1
+    pos: noun
+    definition: A hard, crackling sound made by crushing or stepping on something.
+    examples:
+      - The {{crunch}} of gravel announced the car's arrival.
+      - We heard a sharp {{crunch}} as the glass broke.
+      - The first bite of the toasted sandwich gave a satisfying {{crunch}}.
+  - id: d4bd2233-0a93-4167-95c0-7b2f9a1e9a74
+    pos: noun
+    definition: A difficult situation caused by a serious shortage or pressure.
+    examples:
+      - The hospital faced a severe funding {{crunch}}.
+      - A shortage of drivers created a supply {{crunch}}.
+      - With three essays due on Friday, she was facing a serious time {{crunch}}.
+  - id: 87bfbeb3-daea-4144-9dcd-90071fd6f55d
+    pos: noun
+    definition: An exercise in which you lift your shoulders while lying on your back.
+    examples:
+      - The instructor demonstrated a controlled abdominal {{crunch}}.
+      - She finished the session with ten slow {{crunches}}.
+      - He kept his lower back on the mat throughout each {{crunch}}.
+  - id: 86918b05-ee52-4efb-9c73-ee39b5a7e93d
+    pos: verb
+    definition: To process large amounts of numerical information.
+    examples:
+      - Weather models {{crunch}} vast quantities of atmospheric data to predict a storm's path.
+      - Analysts are still {{crunching}} the survey data.
+      - We need to {{crunch}} the numbers before approving the budget.

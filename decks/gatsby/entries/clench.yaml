@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1c619454-49dd-456e-ac74-e00df7995d9f
+term: clench
+pronunciation: /klentʃ/
+senses:
+  - id: 948845f5-287e-4f1e-af4b-982f08bc1c86
+    pos: verb
+    definition: To close or tighten something firmly, especially a fist or the jaw.
+    examples:
+      - She {{clenched}} her fists to control her anger.
+      - He lay awake with his teeth {{clenched}}.
+      - She ran with the relay baton {{clenched}} in her hand.

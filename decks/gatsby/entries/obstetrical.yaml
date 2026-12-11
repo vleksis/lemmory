@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1eab2843-d843-4d13-aa15-3704602c9d7c
+term: obstetrical
+pronunciation: /əbˈstetrɪkəl/
+senses:
+  - id: 19753d0a-8c97-4c58-a622-2cb933089a51
+    pos: adjective
+    definition: Relating to pregnancy, childbirth, and the medical care associated with them.
+    examples:
+      - The hospital expanded its {{obstetrical}} services.
+      - She specialised in {{obstetrical}} nursing.
+      - The researchers reviewed records of {{obstetrical}} care.

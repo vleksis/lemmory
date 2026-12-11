@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 6a805081-76aa-4702-828b-ab48ab8a885c
+term: stagnant
+pronunciation: /ˈstæɡnənt/
+senses:
+  - id: 3aa16e2e-0fac-4fc0-9a6b-e13db4e90ef5
+    pos: adjective
+    definition: Not flowing or circulating, often becoming stale or dirty.
+    examples:
+      - Mosquitoes gathered over the {{stagnant}} water.
+      - The room smelled of {{stagnant}} air.
+      - Clearing the blocked drain got rid of the {{stagnant}} pool beside the shed.
+  - id: e3339a70-43f7-4975-bb37-12bb297dfc50
+    pos: adjective
+    definition: Showing little activity, growth, or development.
+    examples:
+      - The town's economy had remained {{stagnant}} for years.
+      - Without fresh ideas, even a successful organisation can become {{stagnant}}.
+      - She wanted to revive the department's {{stagnant}} research programme.

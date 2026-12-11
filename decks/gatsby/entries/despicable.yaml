@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f0e090d0-7af0-4af7-b511-7b2979ec9ced
+term: despicable
+pronunciation: /dɪˈspɪkəbəl/
+senses:
+  - id: 262f086f-45a9-4ea3-bf45-12e456b35ac4
+    pos: adjective
+    definition: So morally bad that it deserves strong dislike and condemnation.
+    examples:
+      - Taking advantage of her trust was {{despicable}}.
+      - The victims described the attack as a {{despicable}} act.
+      - The mayor's {{despicable}} remarks about disabled residents prompted demands for his resignation.

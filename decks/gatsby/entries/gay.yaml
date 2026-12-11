@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 52f01fa9-b322-4fdc-81f2-4cf593d7b08c
+term: gay
+pronunciation: /ɡeɪ/
+senses:
+  - id: c103e9fe-6dc9-4c2e-9789-1473ebe987dd
+    pos: adjective
+    definition: Full of happiness, lively enjoyment, or cheerful excitement.
+    cue: older usage
+    examples:
+      - The children made a {{gay}} little procession through the orchard.
+      - In her letters, she remembered the {{gay}} evenings of music before the war.
+      - A {{gay}} laugh rang out from the open window.
+  - id: 24991757-2a93-4c14-b3b6-35d9f065294b
+    pos: adjective
+    definition: Attracted romantically or sexually to people of the same sex, especially describing men.
+    cue: sexuality
+    examples:
+      - He told his parents he was {{gay}} shortly after leaving school.
+      - The survey asked {{gay}} and straight couples the same questions about housing.
+      - The exhibition celebrates the work of {{gay}} artists from several generations.

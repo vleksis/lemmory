@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 30b37d2d-80ee-4a73-bc48-ab3456415c65
+term: penitentiary
+pronunciation: /ˌpenɪˈtenʃəri/
+senses:
+  - id: 84f04947-923f-4de1-93ef-eb76ac3bf361
+    pos: noun
+    definition: A prison, especially a large one for people serving long sentences.
+    examples:
+      - He spent several years in a federal {{penitentiary}}.
+      - The old {{penitentiary}} has been converted into a museum.
+      - The prisoners were transferred to a remote {{penitentiary}}.

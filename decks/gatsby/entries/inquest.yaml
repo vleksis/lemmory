@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 74505447-b747-4ff1-b400-9a8034c96d4a
+term: inquest
+pronunciation: /ˈɪŋkwest/
+senses:
+  - id: 47d8ef59-839f-4a13-b503-f6e98b451053
+    pos: noun
+    definition: An official investigation, usually led by a coroner, into how and why someone died.
+    examples:
+      - The coroner opened an {{inquest}} into the climber's death.
+      - Several witnesses were called to give evidence at the {{inquest}}.
+      - The family requested an {{inquest}} after rejecting the initial explanation of the death.
+  - id: a48d07e6-2977-4baf-8751-d37743cd9580
+    pos: noun
+    definition: A detailed examination of why something went wrong or ended in failure.
+    examples:
+      - The defeat prompted a lengthy {{inquest}} into the team's tactics.
+      - After the launch failed, the company began an internal {{inquest}}.
+      - The party began a bitter {{inquest}} into its election defeat.

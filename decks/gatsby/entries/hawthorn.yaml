@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1bba039a-dd9b-47ac-9344-68c153dff79a
+term: hawthorn
+pronunciation: /ˈhɔːθɔːn/
+senses:
+  - id: ee929b54-1fc5-4d07-9296-52e89db0483c
+    pos: noun
+    definition: A thorny tree or shrub with white or pink flowers and small red fruits.
+    examples:
+      - A {{hawthorn}} hedge bordered the lane.
+      - The {{hawthorn}} was covered in white blossom.
+      - Birds fed on the {{hawthorn}} berries throughout the winter.

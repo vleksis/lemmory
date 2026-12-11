@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 68bcc961-ee27-484b-bdbe-c24e5c256349
+term: grudging
+pronunciation: /ˈɡrʌdʒɪŋ/
+senses:
+  - id: d5096983-afaf-40b5-8f04-f01a558c67e5
+    pos: adjective
+    definition: Given unwillingly or with resentment.
+    examples:
+      - He offered a {{grudging}} apology.
+      - Her performance won even her rival's {{grudging}} respect.
+      - The committee gave its {{grudging}} approval.

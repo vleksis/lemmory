@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3f199712-b557-4d3e-961e-cde932cc6a76
+term: defiant
+pronunciation: /dɪˈfaɪənt/
+senses:
+  - id: 19663b48-e3a6-42c8-a111-1dffa2836924
+    pos: adjective
+    definition: Openly refusing to obey or accept someone else's authority or demands.
+    examples:
+      - The child folded her arms and gave him a {{defiant}} stare.
+      - Despite the threat of arrest, the protesters remained {{defiant}}.
+      - His refusal to remove the flag was a {{defiant}} gesture towards the new authorities.

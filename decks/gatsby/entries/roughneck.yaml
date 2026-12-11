@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 80bf2044-23dd-403e-9f0f-e20d711b1d1b
+term: roughneck
+pronunciation: /ˈrʌfnek/
+senses:
+  - id: 376c6390-394c-4539-9243-55586182f13c
+    pos: noun
+    definition: A person who behaves in a rough, aggressive, or violent way.
+    examples:
+      - A group of drunken {{roughnecks}} started a fight outside.
+      - The film's hero is a good-hearted {{roughneck}}.
+      - The landlord refused to serve the troublesome {{roughnecks}}.
+  - id: 656a0d02-2319-4655-8c5f-6830fd9bfa4c
+    pos: noun
+    definition: A worker who does heavy physical work on an oil-drilling rig.
+    examples:
+      - He worked as a {{roughneck}} before becoming a supervisor.
+      - The {{roughnecks}} prepared the drilling equipment.
+      - Life on the rig was demanding for the young {{roughneck}}.

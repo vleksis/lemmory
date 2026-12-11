@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: b83f8d29-3d7a-4fec-945b-e1d136f9f2e6
+term: domesticated
+pronunciation: /dəˈmestɪkeɪtɪd/
+senses:
+  - id: 42def59f-83dc-4e9f-81ca-b084e5240be3
+    pos: adjective
+    definition: Adapted to living with people or being kept and bred by them.
+    examples:
+      - Dogs were among the earliest {{domesticated}} animals.
+      - The island had no {{domesticated}} livestock before settlement.
+      - A {{domesticated}} rabbit cannot simply be released into the wild.
+  - id: 5784cc36-3b2b-4d9f-9179-adaffc40b35b
+    pos: adjective
+    definition: Comfortable with home life and household tasks.
+    examples:
+      - He became surprisingly {{domesticated}} after moving into his own flat.
+      - Of the two flatmates, she was the more {{domesticated}}, always baking bread and mending clothes.
+      - Despite his adventurous past, he enjoyed a thoroughly {{domesticated}} life.

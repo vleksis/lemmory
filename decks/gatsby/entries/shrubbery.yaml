@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 26d2767f-f34f-45e8-9fdb-81519091b77d
+term: shrubbery
+pronunciation: /ˈʃrʌbəri/
+senses:
+  - id: f9aa818d-e2a0-4197-9e41-20fcc7cd4793
+    pos: noun
+    definition: An area planted with shrubs, or shrubs considered together.
+    examples:
+      - A narrow path led through the {{shrubbery}}.
+      - Birds nested in the dense {{shrubbery}} beside the house.
+      - The gardener cleared the overgrown {{shrubbery}}.

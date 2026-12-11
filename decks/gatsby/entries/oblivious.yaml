@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1fc85193-9eec-4284-bd48-0df7edb43b5d
+term: oblivious
+pronunciation: /əˈblɪviəs/
+senses:
+  - id: 3099e49c-7bd3-4b62-a0ef-af22b5e7d372
+    pos: adjective
+    definition: Not noticing or being aware of something happening around you.
+    examples:
+      - He continued reading, {{oblivious}} to the argument behind him.
+      - She seemed {{oblivious}} of the impression her remarks had made.
+      - The children splashed in the shallows, {{oblivious}} to the approaching storm.

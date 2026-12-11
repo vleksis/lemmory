@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4417fe68-31c2-48e6-b96c-bec7c007012f
+term: facade
+pronunciation: /fəˈsɑːd/
+senses:
+  - id: 09095ad3-d070-405b-bb83-a67da0e4a9fb
+    pos: noun
+    definition: The outside face of a building, especially the front that faces a street.
+    examples:
+      - Workers carefully cleaned the stone {{facade}} of the theatre.
+      - Behind its narrow {{facade}}, the house opened into a large courtyard.
+      - The architect angled the {{facade}} to catch the afternoon light.
+  - id: bb3ddbd7-32c5-430d-9eb5-63bc657ab64e
+    pos: noun
+    definition: An outward appearance that hides a different, often less pleasant reality.
+    examples:
+      - His cheerful manner was a {{facade}} that concealed deep anxiety.
+      - The company maintained a {{facade}} of success while its debts grew.
+      - They kept up a {{facade}} of friendship in front of the children.

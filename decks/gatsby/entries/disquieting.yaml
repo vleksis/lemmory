@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b6086568-7a5c-4ee5-98db-eba236009092
+term: disquieting
+pronunciation: /dɪsˈkwaɪətɪŋ/
+senses:
+  - id: 2acf57e0-55f0-4125-b127-9356a7d7e813
+    pos: adjective
+    definition: Causing worry or an uncomfortable sense that something is wrong.
+    examples:
+      - The report revealed a {{disquieting}} rise in unexplained errors.
+      - There was something {{disquieting}} about the empty house and its open front door.
+      - For the first time, she had the {{disquieting}} feeling that she was being followed.

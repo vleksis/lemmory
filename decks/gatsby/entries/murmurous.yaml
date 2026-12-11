@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 56fae696-adeb-4a78-b723-2704b55c08e7
+term: murmurous
+pronunciation: /ˈmɜːmərəs/
+senses:
+  - id: c3df6e3c-bc0e-451b-9143-a1e72a43a7d9
+    pos: adjective
+    definition: Filled with or producing soft, low, continuous sounds.
+    examples:
+      - The {{murmurous}} voices of the audience faded as the lights dimmed.
+      - We rested beside a {{murmurous}} stream beneath the trees.
+      - She fell asleep to the {{murmurous}} rustle of leaves outside her window.

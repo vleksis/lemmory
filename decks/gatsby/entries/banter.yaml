@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 13f8f238-f956-4cc5-88fa-48875e6e7a4c
+term: banter
+pronunciation: /ˈbæntə/
+senses:
+  - id: 8f47013f-1995-4db3-947e-88675abd431d
+    pos: noun
+    definition: Friendly conversation involving playful jokes and teasing.
+    examples:
+      - Their cheerful {{banter}} helped everyone relax before the match.
+      - She enjoyed the easy {{banter}} between the two presenters.
+      - The teasing was intended as harmless {{banter}}.
+  - id: 96c2337d-f272-4a80-a4c6-8f8d7dbdb8b8
+    pos: verb
+    definition: To exchange friendly jokes or teasing remarks.
+    examples:
+      - The drivers {{bantered}} while waiting for their passengers.
+      - He {{bantered}} with the audience between songs.
+      - The sisters {{bantered}} over who would win the race.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: dc50470d-0635-42a2-8466-c4a868687cab
+term: rickey
+pronunciation: /ˈrɪki/
+senses:
+  - id: cdbf1599-f163-457f-b3dc-61741d31ee4a
+    pos: noun
+    definition: A drink made with lime juice, soda water, and usually a spirit such as gin.
+    examples:
+      - He ordered a gin {{rickey}} at the hotel bar.
+      - The waiter brought two chilled {{rickeys}} to the terrace.
+      - For a sharper {{rickey}}, squeeze in a little more lime juice before adding the soda.

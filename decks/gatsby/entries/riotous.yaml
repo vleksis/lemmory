@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 1a997ee2-7ccf-474b-9f62-d848c8dcf1fb
+term: riotous
+pronunciation: /ˈraɪətəs/
+senses:
+  - id: 3bc2025b-f789-4ca7-b8ae-2384456b6c6c
+    pos: adjective
+    definition: Violent, disorderly, and difficult to control.
+    examples:
+      - The police struggled to contain the {{riotous}} crowd outside the stadium.
+      - The meeting ended in {{riotous}} scenes when rival groups began fighting.
+      - The sailors were confined to their ship after a night of {{riotous}} behaviour ashore.
+  - id: 50056539-a056-4259-8c47-2fb3c12bbd68
+    pos: adjective
+    definition: Extremely lively, noisy, and full of enjoyment.
+    examples:
+      - Her story was greeted with {{riotous}} laughter.
+      - The wedding turned into a {{riotous}} celebration that lasted until dawn.
+      - The play is a {{riotous}} comedy of mistaken identities and disastrous dinner parties.

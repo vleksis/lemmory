@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 3d1c6fea-a14d-475a-9d10-b378dd362b44
+term: lavender
+pronunciation: /ˈlævɪndə/
+senses:
+  - id: e3c867b1-c614-45b2-a32f-0b31febc0b1d
+    pos: noun
+    definition: A fragrant plant with narrow leaves and small purple flowers, often used in perfumes or dried arrangements.
+    examples:
+      - Bees hovered over the {{lavender}} beside the path.
+      - She tucked a small bag of dried {{lavender}} into the drawer.
+      - The perfumer distilled oil from freshly harvested {{lavender}}.
+  - id: 52c69685-ae87-4490-91a8-eeed74d75bf4
+    pos: noun
+    definition: A pale purple colour.
+    examples:
+      - She chose {{lavender}} for the bedroom walls.
+      - The sky faded from rose pink to {{lavender}} as evening approached.
+      - Mixing a little white into the violet produced a delicate {{lavender}}.
+  - id: 9c1ded03-07e6-405b-ad61-fdef4f98a6dc
+    pos: adjective
+    definition: Pale purple in colour.
+    examples:
+      - A {{lavender}} ribbon held the letters together.
+      - He wore a grey suit with a {{lavender}} shirt.
+      - A {{lavender}} glow lit the snow-covered mountains just before sunrise.

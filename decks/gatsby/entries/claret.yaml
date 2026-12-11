@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: aec91f07-5a64-44b0-8de0-40d7c0164bb7
+term: claret
+pronunciation: /ˈklærət/
+senses:
+  - id: 862167ec-776d-41d2-9837-2a9b4fa57bfc
+    pos: noun
+    definition: A red wine from the Bordeaux region of France.
+    examples:
+      - He ordered a bottle of {{claret}} with the roast beef.
+      - A dark stain of {{claret}} spread across the tablecloth.
+      - The cellar held several cases of mature {{claret}}.

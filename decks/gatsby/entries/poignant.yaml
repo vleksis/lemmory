@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2f356119-ef4e-4471-84d9-dc0f026342aa
+term: poignant
+pronunciation: /ˈpɔɪnjənt/
+senses:
+  - id: 53ebd63f-3c01-4922-a853-12a86325b54f
+    pos: adjective
+    definition: Causing deep emotion, especially sadness or regret.
+    examples:
+      - The photograph was a {{poignant}} reminder of their childhood.
+      - Her final letter was especially {{poignant}}.
+      - The film ends with a quiet, {{poignant}} farewell.

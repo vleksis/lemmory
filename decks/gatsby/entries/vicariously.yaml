@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f2b3cd0a-f080-462a-a917-4ed66b41acd3
+term: vicariously
+pronunciation: /vɪˈkeəriəsli/
+senses:
+  - id: c60017dc-7c6e-40f3-b9f4-392e6fe036e7
+    pos: adverb
+    definition: Through someone else's experiences rather than through your own direct participation.
+    examples:
+      - She experienced the excitement of the expedition {{vicariously}} through her sister's letters.
+      - Some parents try to live {{vicariously}} through their children's achievements.
+      - Through the novel, readers can live {{vicariously}} as smugglers on a remote coast.

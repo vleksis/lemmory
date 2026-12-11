@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d9ebe724-966b-44c8-a76b-01747c0d47e3
+term: harlequin
+pronunciation: /ˈhɑːlɪkwɪn/
+senses:
+  - id: 479c6814-1c41-4afa-9f4e-ef8e85c7f8c5
+    pos: noun
+    definition: A comic theatrical character traditionally wearing a mask and colourful diamond-patterned clothes.
+    examples:
+      - The {{harlequin}} entered with an exaggerated bow.
+      - His costume resembled that of a traditional {{harlequin}}.
+      - A painted {{harlequin}} decorated the theatre poster.
+  - id: a6b11b51-2635-49f7-a893-65cbbe7a85d7
+    pos: adjective
+    definition: Having a pattern of brightly coloured diamonds or patches.
+    examples:
+      - The dancer wore {{harlequin}} trousers.
+      - Bright {{harlequin}} tiles covered the entrance hall.
+      - She chose a {{harlequin}} design for the stage curtains.

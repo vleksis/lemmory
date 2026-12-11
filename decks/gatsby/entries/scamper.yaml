@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8f0611d7-bdfe-49d6-af38-5c202127538e
+term: scamper
+pronunciation: /ˈskæmpə/
+senses:
+  - id: 61aa9363-a502-4698-9db6-1b98f406dc70
+    pos: verb
+    definition: To run with quick, light steps, often playfully.
+    examples:
+      - The children {{scampered}} across the lawn.
+      - A squirrel {{scampered}} up the tree.
+      - The puppy {{scampered}} after the rolling ball.

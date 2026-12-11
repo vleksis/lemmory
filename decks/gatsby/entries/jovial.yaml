@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 56842a86-be1b-4a51-815d-d893f0e86ec6
+term: jovial
+pronunciation: /ˈdʒəʊviəl/
+senses:
+  - id: 5c224377-d6ce-4f77-be3c-642a2daa800b
+    pos: adjective
+    definition: Cheerful, friendly, and fond of enjoying yourself with other people.
+    examples:
+      - The {{jovial}} host greeted every guest with a joke.
+      - After the good news, everyone was in a {{jovial}} mood.
+      - Even the tedious paperwork could not spoil her {{jovial}} spirits that morning.

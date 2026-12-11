@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 58aad158-7413-4774-81bc-cbf485b6fa7e
+term: erroneous
+pronunciation: /ɪˈrəʊniəs/
+senses:
+  - id: 32d89e7e-942c-461b-aa1f-863b6a258565
+    pos: adjective
+    definition: Incorrect or based on a mistake.
+    examples:
+      - The calculation relied on an {{erroneous}} assumption.
+      - An {{erroneous}} report caused unnecessary alarm.
+      - An {{erroneous}} entry in the shipping records sent the parcel to the wrong country.

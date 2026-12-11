@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5dd26b57-6ffd-4c5d-9efd-b7396a2b786b
+term: pomp
+pronunciation: /pɒmp/
+senses:
+  - id: d2a79b86-a8f4-41aa-99e0-da4abf871958
+    pos: noun
+    definition: Impressive and elaborate ceremony, especially associated with wealth, power, or official occasions.
+    examples:
+      - The monarch arrived amid all the {{pomp}} of a state visit.
+      - They chose a simple wedding without ceremonial {{pomp}}.
+      - The general disliked the {{pomp}} of office and usually travelled without an escort.

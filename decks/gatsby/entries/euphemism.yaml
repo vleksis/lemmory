@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: fc5ceb8a-4267-4e4b-90a3-33e9bf4bfdba
+term: euphemism
+pronunciation: /ˈjuːfəmɪzəm/
+senses:
+  - id: 59c62bb0-11dd-4ab4-9a4e-d8a10fe3f54b
+    pos: noun
+    definition: A mild or indirect expression used instead of one considered unpleasant or embarrassing.
+    examples:
+      - '''Passed away'' is a common {{euphemism}} for ''died''.'
+      - The report used a {{euphemism}} to avoid mentioning job losses.
+      - The estate agent's phrase 'compact living' was a {{euphemism}} for cramped rooms.

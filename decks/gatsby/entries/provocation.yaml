@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 230b1c59-ec5c-4c11-b875-f5be14112e43
+term: provocation
+pronunciation: /ˌprɒvəˈkeɪʃən/
+senses:
+  - id: ae54bfc7-1381-43ac-bc58-781aee60e83a
+    pos: noun
+    definition: Something said or done to cause anger, a strong reaction, or conflict.
+    examples:
+      - He remained calm despite repeated {{provocation}} from the crowd.
+      - The border patrol regarded the low-flying aircraft as a deliberate {{provocation}}.
+      - The artist intended the exhibition as a {{provocation}}, challenging visitors' ideas about beauty.

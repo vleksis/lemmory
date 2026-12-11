@@ -1,0 +1,35 @@
+schema: vocabulary/v1
+id: eadc1d53-0fad-4857-a563-5d754c16a96e
+term: damp
+pronunciation: /dæmp/
+senses:
+  - id: dfbb2439-902e-41c1-ac41-2131ab223852
+    pos: adjective
+    definition: Slightly wet, often in an unpleasant way.
+    examples:
+      - The towels were still {{damp}} when I took them off the line.
+      - Her palms felt {{damp}} as she waited to give her speech.
+      - A {{damp}} wind blew in from the sea.
+  - id: 47670f58-4b16-4788-8eee-804730cde6cd
+    pos: noun
+    definition: Unwanted moisture in the air or in a building's walls and other surfaces.
+    examples:
+      - '{{Damp}} had spread across the ceiling below the leaking roof.'
+      - We stored the documents in sealed boxes to protect them from {{damp}}.
+      - The surveyor found signs of rising {{damp}} behind the wallpaper.
+  - id: 2285c534-6ff8-40ac-ad96-c6365c9a3427
+    pos: verb
+    definition: To make something slightly wet.
+    cue: moisture
+    examples:
+      - '{{Damp}} the cloth before using it to wipe the shelves.'
+      - A fine spray {{damped}} the dust before the workers began sweeping.
+      - She {{damped}} the linen to make it easier to iron.
+  - id: afe0b36f-13ee-40db-b906-d5dc080d88e0
+    pos: verb
+    definition: To reduce the strength or activity of something, sometimes with down.
+    cue: reduction
+    examples:
+      - Rubber pads {{damp}} the vibration from the washing machine.
+      - Higher borrowing costs could {{damp}} demand for new homes.
+      - He {{damped down}} the fire before leaving the room.

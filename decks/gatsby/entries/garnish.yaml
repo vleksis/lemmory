@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 5acf1da9-92eb-410a-8746-7650abf30543
+term: garnish
+pronunciation: /ˈɡɑːnɪʃ/
+senses:
+  - id: 06733c0b-641c-45fd-8d74-78c846bf570b
+    pos: verb
+    definition: To decorate food with a small attractive addition.
+    examples:
+      - She {{garnished}} the soup with fresh herbs.
+      - The chef {{garnished}} the fish with lemon slices.
+      - He {{garnished}} each cocktail with a curl of orange peel.
+  - id: 0a348f2d-98a2-46f2-a51c-bc53ba7b8e96
+    pos: noun
+    definition: A small decorative addition served with food or drink.
+    examples:
+      - A sprig of mint made a simple {{garnish}} for the iced tea.
+      - The salad arrived with a {{garnish}} of edible flowers.
+      - The elaborate chocolate {{garnish}} snapped before it reached the dessert plate.
+  - id: b9e0e60b-87c0-4804-8ac2-61cb68622d11
+    pos: verb
+    definition: To legally take money from someone's pay or account to settle a debt.
+    examples:
+      - The court ordered the employer to {{garnish}} his wages.
+      - After the debt was repaid, the order to {{garnish}} her earnings was lifted.
+      - The creditor applied to have the bank account {{garnished}}.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 7bbb7085-7edc-421d-85e2-5443c3d66a28
+term: prodigality
+pronunciation: /ˌprɒdɪˈɡæləti/
+senses:
+  - id: ac332d76-d044-4a82-bdcd-62e83d7aa45a
+    pos: noun
+    definition: The habit of spending or using resources extravagantly and wastefully.
+    examples:
+      - His {{prodigality}} soon exhausted the fortune he had inherited.
+      - The extravagant banquet became a symbol of the court's {{prodigality}}.
+      - She contrasted the town's {{prodigality}} in using water with the drought in the surrounding villages.
+  - id: 8f359f0b-e0d8-4ad3-b589-c934f65bcd3a
+    pos: noun
+    definition: An exceptionally rich or abundant supply of something.
+    examples:
+      - The garden displayed a dazzling {{prodigality}} of colour.
+      - Readers admired the {{prodigality}} of invention in her early novels.
+      - The festival offered such a {{prodigality}} of performances that choosing between them was difficult.

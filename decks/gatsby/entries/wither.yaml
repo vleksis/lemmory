@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: bf68342d-f6c7-4f97-968d-0836a48e0a3f
+term: wither
+pronunciation: /ˈwɪðə/
+senses:
+  - id: f97cf74a-dc3a-4bb6-9136-cba9ae17c99c
+    pos: verb
+    definition: To become dry and shrivelled, especially from lack of water.
+    examples:
+      - The plants {{withered}} during the drought.
+      - The cut flowers had begun to {{wither}}.
+      - Frost {{withered}} the tender leaves.
+  - id: b4bdbb2f-7b1b-48cd-87d9-019c347fe82e
+    pos: verb
+    definition: To lose strength, confidence, or importance.
+    examples:
+      - His enthusiasm {{withered}} under constant criticism.
+      - The community's hopes {{withered}} as the factory closed.
+      - Their friendship gradually {{withered}} through neglect.

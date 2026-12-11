@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 21a9ffe3-6314-4493-8b1c-fff90d27c2ac
+term: totter
+pronunciation: /ˈtɒtə/
+senses:
+  - id: b20c0c57-c50e-4148-99e0-501e7c4c56bc
+    pos: verb
+    definition: To move or stand unsteadily, as if about to fall.
+    examples:
+      - The toddler {{tottered}} across the room.
+      - He {{tottered}} under the weight of the boxes.
+      - The old wall looked ready to {{totter}} and collapse.

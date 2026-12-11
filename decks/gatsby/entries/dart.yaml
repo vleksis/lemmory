@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 746609cf-32f5-4ae0-b073-389783797173
+term: dart
+pronunciation: /dɑːt/
+senses:
+  - id: 42132f3a-af3b-46a8-a6e9-690409d0f300
+    pos: verb
+    definition: To move suddenly and quickly in a particular direction.
+    examples:
+      - A squirrel {{darted}} across the path.
+      - Her eyes {{darted}} towards the open door.
+      - He {{darted}} between the parked cars.
+  - id: f2e46f09-7d9f-4345-b4b5-6ad4c7348d4d
+    pos: noun
+    definition: A small pointed object designed to be thrown or fired.
+    examples:
+      - The {{dart}} struck the centre of the board.
+      - The vet used a tranquilliser {{dart}} to sedate the animal.
+      - The museum displayed a bamboo {{dart}} once used with a blowpipe.

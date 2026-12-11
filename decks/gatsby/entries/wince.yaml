@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: cdf2224e-d885-4ffa-a9cc-3831efa6cf69
+term: wince
+pronunciation: /wɪns/
+senses:
+  - id: 8b68e13f-2fdf-4960-91a9-7d3b7c4234b5
+    pos: verb
+    definition: To make a small involuntary movement or facial expression because of pain or embarrassment.
+    examples:
+      - He {{winced}} as the nurse touched the bruise.
+      - She {{winced}} at the memory of her tactless remark.
+      - I could not help {{wincing}} when I saw the bill.
+  - id: 0b42dfe2-bb25-49e8-9ee1-b7a9e5241022
+    pos: noun
+    definition: A small movement or facial expression showing pain or embarrassment.
+    examples:
+      - He hid his discomfort behind a brief {{wince}}.
+      - Her {{wince}} told me that I had pressed too hard.
+      - The question produced a visible {{wince}} from the speaker.

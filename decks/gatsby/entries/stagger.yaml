@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: d1a458d2-9b6e-44d4-95cb-901d13b4edfd
+term: stagger
+pronunciation: /ˈstæɡə/
+senses:
+  - id: 59994f09-c25e-4cf7-ba9d-9106dac84f9d
+    pos: verb
+    definition: To walk or move unsteadily, as if about to fall.
+    examples:
+      - He {{staggered}} out of the smoky room.
+      - She {{staggered}} under the weight of the suitcase.
+      - The exhausted runner {{staggered}} across the finish line.
+  - id: 832ffc4f-a03e-40f3-9d8c-2335b3cd8718
+    pos: verb
+    definition: To shock or astonish someone greatly.
+    examples:
+      - The cost of the repairs {{staggered}} us.
+      - She was {{staggered}} by the scale of the deception.
+      - His calm response {{staggered}} everyone present.
+  - id: ef40a688-9801-4fe2-ae04-0a2b3a2ca88b
+    pos: verb
+    definition: To arrange events or positions at different times or intervals.
+    examples:
+      - The school {{staggered}} the lunch breaks.
+      - We {{staggered}} the deliveries to avoid congestion.
+      - The chairs were {{staggered}} so that everyone could see.

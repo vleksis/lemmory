@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: f8c3a183-016a-4b76-977a-4c77eeb77936
+term: indifferent
+pronunciation: /ɪnˈdɪfərənt/
+senses:
+  - id: d861a213-6ce0-443c-8a3d-591d80bd461c
+    pos: adjective
+    definition: Not interested in or concerned about someone or something.
+    examples:
+      - He seemed {{indifferent}} to the praise that delighted his colleagues.
+      - The committee cannot remain {{indifferent}} to these complaints.
+      - Given a choice between the two destinations, she was completely {{indifferent}}.
+  - id: fd517d9e-7bc4-4921-875e-0ecca3f1bb0d
+    pos: adjective
+    definition: Only moderately good, or worse than expected.
+    examples:
+      - Despite the famous chef, the hotel served a rather {{indifferent}} dinner.
+      - The team recovered from an {{indifferent}} start to win the final.
+      - The orchestra gave an {{indifferent}} performance of a normally thrilling piece.

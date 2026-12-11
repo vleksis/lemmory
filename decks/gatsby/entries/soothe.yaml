@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 14b9ee48-8d26-4801-817d-ea05d2f2806a
+term: soothe
+pronunciation: /suːð/
+senses:
+  - id: f7b007e1-718e-4235-8fde-206dbd5f172e
+    pos: verb
+    definition: To make someone calmer or less distressed.
+    examples:
+      - She spoke softly to {{soothe}} the frightened child.
+      - The music helped {{soothe}} his anxiety.
+      - Stroking the horse's neck helped to {{soothe}} it before the journey.
+  - id: 373cf93b-7b78-449a-a1fb-ea69ec035181
+    pos: verb
+    definition: To reduce physical pain or irritation.
+    examples:
+      - The cool water {{soothed}} her burning skin.
+      - The lotion is intended to {{soothe}} dry hands.
+      - She used a warm compress to {{soothe}} the aching muscle.

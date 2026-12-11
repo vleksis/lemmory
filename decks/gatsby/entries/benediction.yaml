@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ed352447-e045-4c2d-a2fc-0d9d291701cc
+term: benediction
+pronunciation: /ˌbenɪˈdɪkʃən/
+senses:
+  - id: d57b0768-6764-46fb-bedc-869aaff41224
+    pos: noun
+    definition: A spoken blessing, often a prayer asking for divine protection or favour.
+    examples:
+      - The minister ended the service with a brief {{benediction}}.
+      - Before the journey, her grandfather raised his hand in {{benediction}}.
+      - The newlyweds bowed their heads to receive the {{benediction}}.

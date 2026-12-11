@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 880fed92-d3e9-47ee-95f2-4d0d2b81f66f
+term: mistress
+pronunciation: /ˈmɪstrəs/
+senses:
+  - id: 2b85ac70-bd64-4f62-8fa6-013d6d0131d6
+    pos: noun
+    definition: A woman having an ongoing sexual relationship with a man married to someone else.
+    examples:
+      - The letter revealed that he had a {{mistress}} abroad.
+      - The novel follows the secret life of a politician's {{mistress}}.
+      - He had supported his {{mistress}} for several years.
+  - id: 95270263-5cbb-421a-a5ed-9309341a1f32
+    pos: noun
+    definition: A woman with authority, ownership, or control over something.
+    examples:
+      - She was determined to be {{mistress}} of her own affairs.
+      - The servants waited for the {{mistress}} of the house.
+      - After years of practice, she was finally {{mistress}} of the instrument.

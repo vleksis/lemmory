@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 602bdf9a-63d7-4f20-8b02-2f2c6f2e8906
+term: turbulent
+pronunciation: /ˈtɜːbjələnt/
+senses:
+  - id: fcde6c8d-991c-4121-a653-1994582bdb24
+    pos: adjective
+    definition: Marked by conflict, disorder, or sudden difficult changes.
+    examples:
+      - The country entered a {{turbulent}} period after the election.
+      - Their {{turbulent}} relationship was never free from arguments.
+      - The airline survived a {{turbulent}} decade of strikes, mergers, and sudden changes in ownership.
+  - id: f52e6de5-cab3-4602-9bb5-c95d19d0bc24
+    pos: adjective
+    definition: Moving violently or irregularly, especially when describing air or water.
+    examples:
+      - The aircraft passed through {{turbulent}} air above the mountains.
+      - The rescuers could not launch their boat into the {{turbulent}} river.
+      - Engineers watched the dye swirl in the {{turbulent}} flow around the model hull.

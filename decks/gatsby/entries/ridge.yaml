@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 1eeade30-d122-4652-9f36-fa86f081f2b7
+term: ridge
+pronunciation: /rɪdʒ/
+senses:
+  - id: 18d736cd-31ad-4620-8581-cb6f4439f571
+    pos: noun
+    definition: A long, narrow area of high ground, often along the top of a mountain.
+    cue: landscape
+    examples:
+      - The path follows the {{ridge}} before descending into the valley.
+      - From the village, we could see snow along the distant {{ridges}}.
+      - The mountain {{ridge}} forms a natural boundary between the two provinces.
+  - id: c38d4b9b-299d-4aee-9a1f-92e706bef9f0
+    pos: noun
+    definition: A long, narrow raised line on a surface.
+    cue: surface
+    examples:
+      - The tyre's deep {{ridges}} help it grip wet roads.
+      - Run your finger over the seam and you will feel a slight {{ridge}}.
+      - The roof tiles meet at a {{ridge}} along the top of the house.

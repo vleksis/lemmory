@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 6a1ea884-026a-4c93-a39e-b154f62d5bbb
+term: conservatory
+pronunciation: /kənˈsɜːvətəri/
+senses:
+  - id: 4c02d93a-4b37-4eee-8237-edfa193ffbe7
+    pos: noun
+    definition: A room or building with extensive glass walls and a glass roof.
+    examples:
+      - They grew citrus trees in the heated {{conservatory}}.
+      - Breakfast was served in the sunny {{conservatory}}.
+      - The old {{conservatory}} overlooked a formal rose garden.
+  - id: 79bc9828-154b-4f5b-b1e8-4b7e8a49678d
+    pos: noun
+    definition: A school providing advanced training in music or other performing arts.
+    examples:
+      - She studied violin at a prestigious {{conservatory}}.
+      - The {{conservatory}} accepts only a small number of singers each year.
+      - Students from the {{conservatory}} performed at the festival.

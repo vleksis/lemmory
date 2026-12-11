@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ae2ded5a-6df1-4086-a0f0-af766638431d
+term: obliterate
+pronunciation: /əˈblɪtəreɪt/
+senses:
+  - id: 0b37e530-63e1-4bdb-ad55-09358ca7081c
+    pos: verb
+    definition: To destroy or remove something completely, leaving little or no trace.
+    examples:
+      - The explosion {{obliterated}} several buildings near the harbour.
+      - She drew a thick line through the name to {{obliterate}} it.
+      - Years of neglect had almost {{obliterated}} the path through the woods.

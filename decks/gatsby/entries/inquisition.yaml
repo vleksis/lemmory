@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: d7984199-e4e8-43c1-8b25-a935971cf30a
+term: inquisition
+pronunciation: /ˌɪŋkwɪˈzɪʃən/
+senses:
+  - id: 89130d92-d180-47a1-89f9-4d548fa94e92
+    pos: noun
+    definition: A prolonged and severe series of questions or an investigation.
+    examples:
+      - The interview felt more like an {{inquisition}} than a conversation.
+      - She resented the family's {{inquisition}} about her private life.
+      - He faced a lengthy {{inquisition}} over the missing receipts.
+  - id: 84921f56-ad1a-41a6-9401-29cdd8ddebd2
+    pos: noun
+    definition: Historical Catholic courts that investigated and punished heresy, usually written the Inquisition.
+    examples:
+      - The museum displays documents from the Spanish {{Inquisition}}.
+      - The historian studied the procedures of the {{Inquisition}}.
+      - The novel follows a scholar summoned before the {{Inquisition}}.

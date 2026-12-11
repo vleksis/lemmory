@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 76f9eab8-a96e-493c-b83b-2bc380f70d14
+term: septic
+pronunciation: /ˈseptɪk/
+senses:
+  - id: 2ee004be-54e3-4669-93ab-5558b1185eae
+    pos: adjective
+    definition: Infected with harmful bacteria, often producing pus.
+    examples:
+      - The neglected wound became {{septic}}.
+      - A {{septic}} toe made every step painful.
+      - Her {{septic}} finger kept her from playing the violin.

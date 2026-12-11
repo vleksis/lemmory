@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0bebe25c-2934-4f31-afc2-1ac222a85f25
+term: infinitesimal
+pronunciation: /ˌɪnfɪnɪˈtesɪməl/
+senses:
+  - id: 2573f9ad-2107-425d-b3de-a2dd85e8817c
+    pos: adjective
+    definition: Extremely small in size, amount, or importance.
+    examples:
+      - The adjustment changed the angle by an {{infinitesimal}} amount.
+      - Their village occupies an {{infinitesimal}} part of the enormous map.
+      - Her chance of winning the election was {{infinitesimal}}, but she stood anyway.

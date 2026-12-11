@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 81e71dc1-da87-4bbd-a202-52f2f23af11a
+term: convivial
+pronunciation: /kənˈvɪviəl/
+senses:
+  - id: dd644256-95c8-40d5-9c63-89bca49d1e1d
+    pos: adjective
+    definition: Friendly and enjoyable, especially when people eat or drink together.
+    examples:
+      - The restaurant had a warm, {{convivial}} atmosphere.
+      - Our {{convivial}} host made everyone feel welcome.
+      - The discussion continued over a {{convivial}} dinner.

@@ -1,0 +1,33 @@
+schema: vocabulary/v1
+id: 1255cdb9-29d7-4d2f-9f78-e7432c1f6ec6
+term: partition
+pronunciation: /pɑːˈtɪʃən/
+senses:
+  - id: 4d023f08-8935-4ec8-be74-e240bb84bf88
+    pos: noun
+    definition: A wall or screen that divides a larger space into smaller areas.
+    examples:
+      - A glass {{partition}} separates the kitchen from the dining room.
+      - The office was divided by thin {{partitions}} that did little to reduce noise.
+      - They knocked down the {{partition}} to let more daylight into the studio.
+  - id: 941b22c7-4fd6-4f79-ac99-75b9d688fa6d
+    pos: noun
+    definition: The division of an area, especially a country, into separate parts.
+    examples:
+      - The {{partition}} of the territory forced many families to move.
+      - Negotiations focused on whether {{partition}} could prevent further conflict.
+      - The historian traced the origins of the border to the country's {{partition}} a century earlier.
+  - id: b52b2500-0e12-4e7c-a195-6a711d9bf5bb
+    pos: noun
+    definition: A section of a computer storage device treated as a separate unit.
+    examples:
+      - She installed the operating system on a separate {{partition}}.
+      - The drive has one {{partition}} for software and another for personal files.
+      - Back up your files before resizing a {{partition}}.
+  - id: b9e8749a-0b4f-4998-abde-31d52f0e3d2e
+    pos: verb
+    definition: To divide a space or area into separate parts.
+    examples:
+      - They {{partitioned}} the room to create two small offices.
+      - A curtain was used to {{partition}} off a sleeping area.
+      - The treaty {{partitioned}} the disputed region between the two neighbouring states.

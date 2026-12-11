@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 05ac7947-8fed-4d0a-9c58-b6de9e5acab1
+term: octave
+pronunciation: /ˈɒktɪv/
+senses:
+  - id: ba868616-a5d9-4bee-a322-c228f286512b
+    pos: noun
+    definition: The interval between two musical notes of the same name, eight notes apart in a major or minor scale.
+    examples:
+      - The singer repeated the melody an {{octave}} higher.
+      - The opening leap spans a full {{octave}}, from one C to the next.
+      - His small hands could barely stretch an {{octave}} on the piano.

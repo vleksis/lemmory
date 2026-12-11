@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 70de279e-1fdc-436d-a73e-c87adb2f1074
+term: upholstery
+pronunciation: /ʌpˈhəʊlstəri/
+senses:
+  - id: 56948c1c-8f26-4000-8128-26a4341cb936
+    pos: noun
+    definition: The fabric, padding, and other soft materials covering furniture.
+    examples:
+      - The chair's {{upholstery}} was worn at the edges.
+      - They replaced the faded {{upholstery}} with blue velvet.
+      - The car still had its original leather {{upholstery}}.

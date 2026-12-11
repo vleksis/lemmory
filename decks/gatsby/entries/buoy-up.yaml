@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 26c576c2-017d-4e20-bd99-71948f95f5d2
+term: buoy up
+pronunciation: /ˌbɔɪ ˈʌp/
+senses:
+  - id: 31102a3d-3873-458f-9477-1cd3c9428642
+    pos: verb
+    definition: To keep someone or something floating or supported from below.
+    cue: physical support
+    examples:
+      - The life jacket {{buoyed}} the child {{up}} until the rescuers arrived.
+      - Warm air {{buoyed up}} the balloon as it rose above the fields.
+      - In the salty water, I felt {{buoyed up}} without having to move my arms.
+  - id: 2a8e17d5-6440-47a2-b6eb-612f79a85b93
+    pos: verb
+    definition: To give someone hope, confidence, or renewed energy.
+    cue: encouragement
+    examples:
+      - The crowd's applause {{buoyed up}} the nervous performer.
+      - Letters from home {{buoyed}} her {{up}} during the long winter abroad.
+      - Despite the setback, the researchers were {{buoyed up}} by their early results.

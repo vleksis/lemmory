@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1f284601-9efa-4d7a-87a3-b19d1ea362b5
+term: ectoplasm
+pronunciation: /ˈektəʊplæzəm/
+senses:
+  - id: 09c7b993-8f79-45ab-8056-092bdf430d71
+    pos: noun
+    definition: A substance supposedly produced by spirits or mediums during supernatural events.
+    examples:
+      - The photograph supposedly showed a trail of {{ectoplasm}}.
+      - The medium claimed that the pale material was {{ectoplasm}}.
+      - In the ghost story, {{ectoplasm}} dripped from the ceiling.

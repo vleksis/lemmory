@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: bfeffde0-030c-451c-960d-412d35db18f9
+term: sedative
+pronunciation: /ˈsedətɪv/
+senses:
+  - id: 67bbb8d3-dac0-4b8d-9988-9161c94ee5fb
+    pos: noun
+    definition: A medicine used to make someone calmer or help them sleep.
+    examples:
+      - The nurse explained that the {{sedative}} might make him drowsy.
+      - She had been given a {{sedative}} before the procedure.
+      - A shortage of {{sedatives}} forced the clinic to postpone several planned treatments.
+  - id: 0535edb5-9f29-4465-870d-87665e9835ea
+    pos: adjective
+    definition: Having a calming effect or making someone feel sleepy.
+    examples:
+      - The drug has a mild {{sedative}} effect.
+      - He found the steady rhythm of the train almost {{sedative}}.
+      - She wondered whether the herb's supposed {{sedative}} properties had ever been properly tested.

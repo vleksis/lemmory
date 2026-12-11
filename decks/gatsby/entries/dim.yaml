@@ -1,0 +1,36 @@
+schema: vocabulary/v1
+id: 6a4e71ac-ad2d-47d4-8918-f03d6b710182
+term: dim
+pronunciation: /dɪm/
+senses:
+  - id: 899eb6b8-1857-435d-91b7-9cee7bb09db1
+    pos: adjective
+    definition: Giving little light or having little light available.
+    cue: light
+    examples:
+      - A {{dim}} lamp glowed at the far end of the corridor.
+      - The cellar was too {{dim}} for us to read the labels on the bottles.
+      - As her eyes adjusted, she could make out furniture in the {{dim}} interior.
+  - id: 36da4aa2-53fd-4de2-bf80-abc29bc1875d
+    pos: adjective
+    definition: Not clearly remembered, understood, or perceived.
+    cue: awareness
+    examples:
+      - I have only a {{dim}} memory of the house where we first lived.
+      - He had a {{dim}} awareness that someone was calling his name.
+      - He had only the {{dimmest}} idea of what the job involved.
+  - id: 9878f3d9-203f-4454-93bd-7b383f72aff4
+    pos: adjective
+    definition: Slow to understand things, used informally and unkindly.
+    cue: intelligence
+    examples:
+      - The comedy relies on a {{dim}} policeman who never understands the clues.
+      - She is not {{dim}}; she simply has not been shown how the system works.
+      - He made a {{dim}} remark and immediately wished he had kept quiet.
+  - id: dd169d1d-544e-449e-a0e9-cfb743f8b2e3
+    pos: verb
+    definition: To become or make something less bright, clear, or strong.
+    examples:
+      - The lights {{dimmed}} as the performance began.
+      - Years of neglect had {{dimmed}} the colours in the painting.
+      - Even the bad weather could not {{dim}} her enthusiasm for the trip.

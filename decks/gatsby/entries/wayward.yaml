@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 393e9214-bf21-41b5-b980-35df98198ebb
+term: wayward
+pronunciation: /ˈweɪwəd/
+senses:
+  - id: b6de2f89-104f-4b0f-97aa-8f7db09161c4
+    pos: adjective
+    definition: Difficult to control because of unpredictable behaviour or a refusal to follow rules.
+    examples:
+      - The teacher struggled with the {{wayward}} pupil.
+      - He brushed a {{wayward}} lock of hair from his eyes.
+      - The story follows the adventures of a {{wayward}} young musician.

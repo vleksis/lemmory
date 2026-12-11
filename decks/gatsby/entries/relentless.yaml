@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bfd9a3fb-4830-4cb9-a9c7-2d7ce164379d
+term: relentless
+pronunciation: /rɪˈlentləs/
+senses:
+  - id: 370c006c-41d5-4746-8285-f2457083e3d0
+    pos: adjective
+    definition: Continuing with the same intensity or determination without stopping or becoming less severe.
+    examples:
+      - The {{relentless}} heat left the fields dry and cracked.
+      - Her {{relentless}} pursuit of the truth eventually exposed the fraud.
+      - The team faced {{relentless}} pressure in the final minutes.

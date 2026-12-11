@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: bed98ac0-5d94-40f2-9d0e-9a1c827bd9ec
+term: oppressive
+pronunciation: /əˈpresɪv/
+senses:
+  - id: dcbac2d3-26f6-420c-aa53-0c5794c3a3e3
+    pos: adjective
+    definition: Using authority in a harsh and unfair way that restricts people's freedom.
+    examples:
+      - The population lived under an {{oppressive}} regime.
+      - Workers protested against the factory's {{oppressive}} rules.
+      - She found the atmosphere at home increasingly {{oppressive}}.
+  - id: d9edac6a-f796-48fc-96b9-564667701f6c
+    pos: adjective
+    definition: Uncomfortably heavy, hot, or difficult to bear.
+    examples:
+      - The afternoon heat was {{oppressive}}.
+      - An {{oppressive}} silence settled over the room.
+      - The prospect of another winter alone filled him with an {{oppressive}} dread.

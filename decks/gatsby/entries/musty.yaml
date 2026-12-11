@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8daa7425-222d-42e6-9519-6bac49b96e36
+term: musty
+pronunciation: /ˈmʌsti/
+senses:
+  - id: 365f3f0c-6d6f-4e25-9392-66138e7d189f
+    pos: adjective
+    definition: Having a stale, unpleasant smell associated with damp or lack of fresh air.
+    examples:
+      - The cellar smelled {{musty}} after months without ventilation.
+      - She opened a trunk full of {{musty}} blankets.
+      - Leave the washing in the machine overnight and it will soon become {{musty}}.
+  - id: d26aa392-250b-4c93-ba74-8cbd61ff929c
+    pos: adjective
+    definition: Old-fashioned and no longer interesting or relevant.
+    examples:
+      - The course challenged the {{musty}} assumptions of an earlier generation.
+      - He wanted to replace the club's {{musty}} traditions with a more welcoming atmosphere.
+      - The new translation brings fresh energy to a play that once seemed {{musty}}.

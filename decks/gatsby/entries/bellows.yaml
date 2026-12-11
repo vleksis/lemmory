@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2ac9810c-d621-486d-9d1a-669109d8fcc3
+term: bellows
+pronunciation: /ˈbeləʊz/
+senses:
+  - id: 2977313b-7e05-4369-81c7-f14c97eba1c7
+    pos: noun
+    definition: A device that blows air through a nozzle when its sides are pressed together.
+    examples:
+      - She used the {{bellows}} to revive the fading fire.
+      - The blacksmith's assistant worked the large leather {{bellows}}.
+      - A pair of old {{bellows}} hung beside the fireplace.

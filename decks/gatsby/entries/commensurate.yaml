@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 85d8dab9-3988-4f7e-af8e-4ee4cf9255d7
+term: commensurate
+pronunciation: /kəˈmensjərət/
+senses:
+  - id: efb89e32-c1f4-4680-a98c-8760b038ecee
+    pos: adjective
+    definition: Matching something else appropriately in size, amount, or degree.
+    examples:
+      - The team needs funding {{commensurate}} with the scale of the project.
+      - Her new responsibilities brought a {{commensurate}} increase in pay.
+      - The penalty must be {{commensurate}} with the seriousness of the offence.

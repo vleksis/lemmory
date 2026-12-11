@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: f1284ec1-1d56-4594-8ec5-6a90ea6e237c
+term: feeble
+pronunciation: /ˈfiːbəl/
+senses:
+  - id: 0c3ce3d8-6871-433d-bbae-f56dcd23d801
+    pos: adjective
+    definition: Having very little strength, energy, or force.
+    cue: physical strength
+    examples:
+      - The injured bird made a {{feeble}} attempt to lift its wing.
+      - Only a {{feeble}} trickle of water came from the tap.
+      - His voice was so {{feeble}} that we had to lean close to hear him.
+  - id: 91d43ad3-fcad-447a-ad03-11aab59d785f
+    pos: adjective
+    definition: Unconvincing or too weak to achieve its purpose.
+    cue: effectiveness
+    examples:
+      - She offered a {{feeble}} excuse for missing the deadline.
+      - The committee's {{feeble}} response did little to reassure residents.
+      - He tried to lighten the mood with a {{feeble}} joke that nobody laughed at.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 768289e1-e399-49a7-9472-b5fc010b0dab
+term: abortive
+pronunciation: /əˈbɔːtɪv/
+senses:
+  - id: 797439d7-399f-4a00-9470-9cd000b07055
+    pos: adjective
+    definition: Ending without achieving the intended result, often before completion.
+    examples:
+      - After an {{abortive}} attempt to repair the engine, we called a mechanic.
+      - The two companies resumed talks following an {{abortive}} merger the previous year.
+      - An {{abortive}} coup forced several army officers into exile.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 964b0067-7948-4eea-beb2-b4fca22365ac
+term: slander
+pronunciation: /ˈslɑːndə/
+senses:
+  - id: 4c967cb1-49f4-4cd5-930a-5634651b799f
+    pos: noun
+    definition: A false spoken statement that harms someone's reputation, or the act of making one.
+    examples:
+      - She accused him of {{slander}} after he called her a thief in public.
+      - The broadcaster apologised for repeating a malicious {{slander}} about the actor.
+      - Years later, the {{slander}} still followed her wherever she tried to find work.
+  - id: 2159a4a7-0e1e-419a-a849-3c362e902c9e
+    pos: verb
+    definition: To damage someone's reputation by making false spoken statements about them.
+    examples:
+      - He claimed that his former employer had {{slandered}} him.
+      - You cannot {{slander}} a colleague and expect there to be no consequences.
+      - In his radio address, the candidate {{slandered}} his opponent by falsely calling her a criminal.

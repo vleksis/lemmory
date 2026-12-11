@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a6453ba9-b560-4cd1-821a-a1dbf689e38f
+term: ferocious
+pronunciation: /fəˈrəʊʃəs/
+senses:
+  - id: 0d32a8e1-282f-4363-a14c-209bc90f37ca
+    pos: adjective
+    definition: Extremely fierce, violent, or intense.
+    examples:
+      - A {{ferocious}} dog guarded the entrance.
+      - The proposal met with {{ferocious}} criticism.
+      - A {{ferocious}} storm battered the coast overnight.

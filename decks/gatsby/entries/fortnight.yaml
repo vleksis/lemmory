@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b52e0494-2449-406f-af9d-8e2b3ecffa9d
+term: fortnight
+pronunciation: /ˈfɔːtnaɪt/
+senses:
+  - id: 8f6acd26-5375-4109-a027-6eecf912409c
+    pos: noun
+    definition: A period of two weeks.
+    examples:
+      - They spent a {{fortnight}} exploring the islands.
+      - The repairs should be finished within a {{fortnight}}.
+      - We meet every {{fortnight}} to discuss our progress.

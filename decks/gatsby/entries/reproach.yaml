@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 86904e98-2f1f-40ae-a459-4b9a7fe432b7
+term: reproach
+pronunciation: /rɪˈprəʊtʃ/
+senses:
+  - id: 3ac01e5d-8d55-4a1f-95b9-ff969ab9ad95
+    pos: noun
+    definition: An expression or feeling of disappointment or blame for someone's behaviour.
+    examples:
+      - There was quiet {{reproach}} in her voice.
+      - His only {{reproach}} was that they had failed to keep him informed.
+      - Her conduct throughout the investigation was beyond {{reproach}}.
+  - id: 191b3d83-ccf1-4dab-b1b8-1ed168fa6e19
+    pos: verb
+    definition: To express disappointment in or blame someone for something they have done.
+    examples:
+      - She {{reproached}} him for leaving without saying goodbye.
+      - He still {{reproaches}} himself for not visiting her sooner.
+      - '''You promised to listen,'' the child {{reproached}} her.'

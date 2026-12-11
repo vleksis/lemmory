@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: b4aeba53-e20e-4c5c-ba5e-5bea81dbb8db
+term: subdued
+pronunciation: /səbˈdjuːd/
+senses:
+  - id: 51854178-1cf5-41f8-af05-4a54257d372d
+    pos: adjective
+    definition: Quieter and less cheerful or lively than usual.
+    cue: mood
+    examples:
+      - The players were {{subdued}} on the journey home after their defeat.
+      - Even the children seemed {{subdued}} in the unfamiliar house.
+      - A {{subdued}} celebration marked the anniversary during the period of mourning.
+  - id: 9291fbb8-1369-4217-8db3-51cbe5e3a8f3
+    pos: adjective
+    definition: Soft or restrained rather than loud, bright, or intense.
+    cue: sound or appearance
+    examples:
+      - They discussed the diagnosis in {{subdued}} voices outside the ward.
+      - The restaurant's {{subdued}} lighting made the menu difficult to read.
+      - She chose {{subdued}} colours so that the paintings would stand out.

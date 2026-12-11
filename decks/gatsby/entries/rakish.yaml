@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a3b98ba9-4f5e-4f5d-8496-cc1e054cd148
+term: rakish
+pronunciation: /ˈreɪkɪʃ/
+senses:
+  - id: 26fa8920-a055-4e8c-a8d3-7ebce0abd22f
+    pos: adjective
+    definition: Stylish in a bold, carefree way that may suggest slightly disreputable behaviour.
+    examples:
+      - He wore his hat at a {{rakish}} angle over one eye.
+      - A {{rakish}} young officer arrived late and charmed everyone at the table.
+      - The loose scarf gave his otherwise formal outfit a {{rakish}} air.

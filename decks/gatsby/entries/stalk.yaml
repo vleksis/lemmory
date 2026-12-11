@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 9af361d9-f88c-4c9f-aaa2-07968f2f8ea9
+term: stalk
+pronunciation: /stɔːk/
+senses:
+  - id: e00c51a8-24b2-4b7f-bde8-7a008b968009
+    pos: noun
+    definition: The main supporting stem of a plant, flower, or leaf.
+    examples:
+      - She cut the flower's {{stalk}} at an angle.
+      - The tomato plants had strong, healthy {{stalks}}.
+      - Remove the tough {{stalks}} before cooking the leaves.
+  - id: b5661b3a-6de3-4179-b438-abb44d021db2
+    pos: verb
+    definition: To follow or approach someone or something secretly, often to hunt or harass.
+    examples:
+      - The cat {{stalked}} a bird across the lawn.
+      - The police discovered that he had been {{stalking}} his former partner.
+      - The photographer {{stalked}} the deer through the woodland.
+  - id: cdec4bb9-0548-4fdb-be27-c5370c352236
+    pos: verb
+    definition: To walk in a stiff, deliberate way, especially because of anger.
+    examples:
+      - She {{stalked}} out of the room without answering.
+      - He {{stalked}} past the waiting guests.
+      - The headmaster {{stalked}} between the rows of desks, glaring at anyone who whispered.

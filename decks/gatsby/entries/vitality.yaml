@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a90853ad-f9da-45ea-964e-35fa351eacd1
+term: vitality
+pronunciation: /vaɪˈtæləti/
+senses:
+  - id: 11963a5b-d274-4526-99fb-d96d36b0b2ee
+    pos: noun
+    definition: Energy, liveliness, and the capacity to grow or remain active.
+    examples:
+      - Her conversation sparkled with {{vitality}}.
+      - The festival brought fresh {{vitality}} to the town.
+      - The doctor was impressed by his renewed {{vitality}}.

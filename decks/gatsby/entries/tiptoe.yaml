@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 6791d5bb-0e7e-410c-89c3-6a0569165ef4
+term: tiptoe
+pronunciation: /ˈtɪptəʊ/
+senses:
+  - id: f08a534e-dcf6-4bb3-be5e-9b249c8355dc
+    pos: verb
+    definition: To walk quietly on the front part of your feet.
+    examples:
+      - She {{tiptoed}} past the sleeping child.
+      - He {{tiptoed}} up behind his friend and tapped her on the shoulder.
+      - We {{tiptoed}} towards the clearing, hoping to get a closer look at the deer.
+  - id: a117f0d8-bf27-4fd6-9a0a-ca9edf93dd19
+    pos: noun
+    definition: A position on the toes with the heels raised, usually in the expression on tiptoe.
+    examples:
+      - She stood on {{tiptoe}} to reach the shelf.
+      - He rose onto {{tiptoe}} to see over the crowd.
+      - The dancer balanced on {{tiptoe}} for a moment.

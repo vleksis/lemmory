@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8d164209-9488-46a1-ac61-77ef31dcaa98
+term: disheveled
+pronunciation: /dɪˈʃevəld/
+senses:
+  - id: 86a75d97-a729-47f1-9b18-ed4899ac3b55
+    pos: adjective
+    definition: Untidy in appearance, especially with messy hair or rumpled clothes.
+    examples:
+      - He arrived {{disheveled}} after sleeping on the overnight train.
+      - She ran her fingers through her {{disheveled}} hair before opening the door.
+      - The photographer asked for a deliberately {{disheveled}} look rather than a formal portrait.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8695f7ba-9e77-45c1-b15e-a375cc9e5c3e
+term: strident
+pronunciation: /ˈstraɪdənt/
+senses:
+  - id: a1c44e8b-c232-4274-8a48-5ee436930c23
+    pos: adjective
+    definition: Loud, harsh, and unpleasant to hear.
+    examples:
+      - A {{strident}} alarm sounded above the noise of the machinery.
+      - His {{strident}} voice carried across the courtyard.
+      - The violin's {{strident}} upper notes made several listeners wince.
+  - id: 9094c85a-bc82-4fb1-858e-bb4ace1c5718
+    pos: adjective
+    definition: Expressing an opinion or demand in a forceful and aggressive way.
+    examples:
+      - The newspaper became increasingly {{strident}} in its criticism of the government.
+      - Her {{strident}} demands left little room for compromise.
+      - Once a {{strident}} opponent of the project, he now speaks enthusiastically in its favour.

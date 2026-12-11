@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3fa5c1a9-9be5-421f-a15e-4c05d2e774bb
+term: ecstatic
+pronunciation: /ɪkˈstætɪk/
+senses:
+  - id: d972b626-cc81-4958-9918-c09b3c6b96ca
+    pos: adjective
+    definition: Feeling or showing overwhelming happiness and excitement.
+    examples:
+      - She was {{ecstatic}} when the acceptance letter arrived.
+      - The team received an {{ecstatic}} welcome from its supporters.
+      - The little boy was {{ecstatic}} to find his missing dog waiting at the gate.

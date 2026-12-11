@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5090cd83-04fe-4c03-988e-b9edaf1fd595
+term: erect carriage
+pronunciation: /ɪˌrekt ˈkærɪdʒ/
+senses:
+  - id: f652fc5f-a79c-4941-a542-0997639df930
+    pos: noun
+    definition: An upright way of holding the head and body when standing or walking.
+    examples:
+      - Years of military training were evident in his {{erect carriage}}.
+      - The dancer maintained an {{erect carriage}} even during the most demanding steps.
+      - Despite her age, my grandmother's {{erect carriage}} gave her a commanding presence.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a2e8686f-3fd3-4aa8-9f07-548070a4c2d9
+term: profusion
+pronunciation: /prəˈfjuːʒən/
+senses:
+  - id: aeaa69b2-3c82-42db-9975-e270d74cbb0b
+    pos: noun
+    definition: An unusually large or abundant amount of something.
+    examples:
+      - Flowers grew in {{profusion}} beside the river.
+      - The room contained a {{profusion}} of cushions and ornaments.
+      - We were overwhelmed by the {{profusion}} of information.

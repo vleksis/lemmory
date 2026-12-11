@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 83a1fad1-4192-4e2a-b7e5-07b72e8106fd
+term: retort
+pronunciation: /rɪˈtɔːt/
+senses:
+  - id: 5c745009-5a29-4622-8ae5-fcca55a4acb6
+    pos: verb
+    definition: To reply quickly in an angry, sharp, or witty way.
+    examples:
+      - '''You were late too,'' she {{retorted}}.'
+      - He {{retorted}} that the criticism was based on a misunderstanding.
+      - Unable to {{retort}} without making matters worse, he bit his tongue.
+  - id: 0c0097f5-adac-4bdc-bf9e-849651e53083
+    pos: noun
+    definition: A quick reply that is sharp, angry, or witty.
+    examples:
+      - She had a ready {{retort}} for every objection.
+      - He opened his mouth to speak, then thought better of the sarcastic {{retort}}.
+      - His sharp {{retort}} brought the conversation to an abrupt end.

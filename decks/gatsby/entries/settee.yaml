@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8bf5b09c-9a8c-4902-906c-d5e003315967
+term: settee
+pronunciation: /seˈtiː/
+senses:
+  - id: 7c2dda3c-6128-4433-b31b-8e753fd3626f
+    pos: noun
+    definition: A long comfortable seat with a back, designed for two or more people.
+    examples:
+      - They squeezed together on the small {{settee}} beside the fire.
+      - The cat was asleep on the arm of the {{settee}}.
+      - We had to remove the front door to get the {{settee}} into the house.

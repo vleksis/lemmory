@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 80f41732-23ec-43da-9caa-65944084e6ed
+term: subterfuge
+pronunciation: /ˈsʌbtəfjuːdʒ/
+senses:
+  - id: 6bbfadb8-11c1-49ba-9cca-ab42801c1e02
+    pos: noun
+    definition: A deceptive action or method used to hide a purpose or avoid a difficulty.
+    examples:
+      - They gained access to the records by {{subterfuge}}.
+      - Her claim that she had lost the letter was a {{subterfuge}} to buy more time.
+      - He used a complicated {{subterfuge}} to conceal the missing money.

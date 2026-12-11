@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e2ab2a9d-dd99-47f7-91ae-2bd55cf0b294
+term: relinquish
+pronunciation: /rɪˈlɪŋkwɪʃ/
+senses:
+  - id: 253cdd8b-2d0e-4a23-801f-17ac173a392b
+    pos: verb
+    definition: To give up possession, control, or a claim to something.
+    examples:
+      - He refused to {{relinquish}} his place on the committee.
+      - She eventually {{relinquished}} control of the business.
+      - The agreement required both sides to {{relinquish}} their claims.

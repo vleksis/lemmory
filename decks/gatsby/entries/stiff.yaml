@@ -1,0 +1,37 @@
+schema: vocabulary/v1
+id: e5a825f3-ff30-4638-a21e-a7325cbdae47
+term: stiff
+pronunciation: /stɪf/
+senses:
+  - id: 27b3b830-ee96-4652-b44e-daecc5ed22bc
+    pos: adjective
+    definition: Firm and difficult to bend or move.
+    cue: material
+    examples:
+      - The invitation was printed on {{stiff}} cream card.
+      - This door handle is so {{stiff}} that I need both hands to turn it.
+      - Beat the egg whites until they form {{stiff}} peaks.
+  - id: 9e41c748-7ece-43e1-8802-49fbf261451d
+    pos: adjective
+    definition: Painful or uncomfortable to move because the muscles or joints are tight.
+    cue: body
+    examples:
+      - My legs were {{stiff}} after the long climb.
+      - She turned her whole body because her neck was too {{stiff}} to move.
+      - A warm bath usually helps when I wake up feeling {{stiff}}.
+  - id: 3f0d25ec-795b-4608-b3a5-11332f37f663
+    pos: adjective
+    definition: Very formal and lacking ease or warmth.
+    cue: manner
+    examples:
+      - He greeted his former colleague with a {{stiff}} nod.
+      - The dialogue sounded {{stiff}} until the actors began to relax.
+      - Her first letters were rather {{stiff}}, but later she wrote more freely.
+  - id: 1faa8077-f094-4ad0-bedc-bf2b8f28990c
+    pos: adjective
+    definition: Severe or demanding enough to be difficult to face or overcome.
+    cue: difficulty
+    examples:
+      - The new bakery faces {{stiff}} competition from established shops.
+      - Drivers who ignore the restriction can expect a {{stiff}} fine.
+      - It is a {{stiff}} climb from the village to the ruined castle.

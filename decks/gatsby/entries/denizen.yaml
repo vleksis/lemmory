@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2d951495-1d1c-47a7-8056-d480db0876d1
+term: denizen
+pronunciation: /ˈdenɪzən/
+senses:
+  - id: fb8855d8-db3f-4b1d-a70f-826697a72145
+    pos: noun
+    definition: A person, animal, or plant that lives in or regularly visits a particular place.
+    examples:
+      - The fox is a familiar {{denizen}} of the city's quieter streets.
+      - By midnight, the usual {{denizens}} of the cafe had gathered around the back table.
+      - Mosses are hardy {{denizens}} of these damp stone walls.

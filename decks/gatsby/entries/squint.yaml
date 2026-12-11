@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: da9a21fb-d36c-4a56-9ba5-cba876284659
+term: squint
+pronunciation: /skwɪnt/
+senses:
+  - id: 000eff5a-f447-4e4e-8b71-9463797f2fcc
+    pos: verb
+    definition: To partly close your eyes in order to see more clearly.
+    examples:
+      - She {{squinted}} into the bright sunlight.
+      - He {{squinted}} at the tiny print on the label.
+      - We had to {{squint}} to make out the distant sign.
+  - id: 81c164db-76c1-4078-99a0-13b53ce400d9
+    pos: noun
+    definition: A condition in which the eyes do not look in exactly the same direction.
+    examples:
+      - The doctor noticed a slight {{squint}} during the examination.
+      - She had treatment for a {{squint}} as a child.
+      - The portrait captured his crooked smile and slight {{squint}}.

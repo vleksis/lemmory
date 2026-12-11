@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c5dedf42-976b-4ae3-9fab-946a2b7ef978
+term: sporadic
+pronunciation: /spəˈrædɪk/
+senses:
+  - id: 3de04b77-a1cb-4b20-a715-eb5ef695c281
+    pos: adjective
+    definition: Happening occasionally and irregularly rather than continuously.
+    examples:
+      - '{{Sporadic}} gunfire could be heard after dark.'
+      - The region experienced {{sporadic}} power cuts.
+      - Their contact became increasingly {{sporadic}} after graduation.

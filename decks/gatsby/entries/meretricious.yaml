@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 38bbdb2a-03ab-4737-baf1-e41fbe57d464
+term: meretricious
+pronunciation: /ˌmerɪˈtrɪʃəs/
+senses:
+  - id: b8045ec3-3ffb-4ada-b7c4-6026ca17054a
+    pos: adjective
+    definition: Attractive in a showy or misleading way but lacking real quality or worth.
+    examples:
+      - The critic dismissed the film's glossy effects as {{meretricious}} decoration.
+      - Behind its {{meretricious}} elegance, the hotel was badly built and poorly run.
+      - The advertisement used {{meretricious}} glamour to disguise a poor product.

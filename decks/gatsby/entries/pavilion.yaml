@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 58bb399b-44da-4c56-8635-bf9ac9b984ef
+term: pavilion
+pronunciation: /pəˈvɪljən/
+senses:
+  - id: f2523e89-1feb-42f7-9f1b-24398d60d0c9
+    pos: noun
+    definition: A small, often decorative building in a garden or park, used for shelter or relaxation.
+    examples:
+      - They took shelter from the rain in the lakeside {{pavilion}}.
+      - A wooden {{pavilion}} stood at the end of the formal garden.
+      - The restored {{pavilion}} will serve as a quiet place to read beside the rose garden.
+  - id: f7f997af-2093-4c6a-b8a5-0c16d1376f43
+    pos: noun
+    definition: A building beside a sports ground that provides changing rooms or facilities for spectators.
+    examples:
+      - The players returned to the {{pavilion}} during the rain break.
+      - The cricket club raised money to repair its ageing {{pavilion}}.
+      - From the balcony of the {{pavilion}}, spectators had a clear view of the pitch.
+  - id: 33b773d4-3055-4401-b302-fd8626fab5f1
+    pos: noun
+    definition: A large tent or separate building used for an exhibition or public event.
+    examples:
+      - The science {{pavilion}} housed demonstrations of new energy technologies.
+      - Visitors queued outside the food {{pavilion}} at the agricultural show.
+      - After the fair, workers dismantled the {{pavilion}} and loaded its panels onto lorries.

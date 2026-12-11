@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 11533e5c-aa7d-43d3-ac42-57e32944394c
+term: inexhaustible
+pronunciation: /ˌɪnɪɡˈzɔːstəbəl/
+senses:
+  - id: 5b3df94b-36e1-4461-a8ff-1d00dd8861fc
+    pos: adjective
+    definition: So plentiful or energetic that it seems impossible to use up.
+    examples:
+      - The children appeared to have {{inexhaustible}} energy.
+      - Her curiosity was an {{inexhaustible}} source of questions.
+      - They once believed the forest's resources were {{inexhaustible}}.

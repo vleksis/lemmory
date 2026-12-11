@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: e692c353-a064-4c2c-a446-c3ec4c9e5988
+term: impersonal
+pronunciation: /ɪmˈpɜːsənəl/
+senses:
+  - id: 94716585-a388-466b-bf7f-29951c378213
+    pos: adjective
+    definition: Showing little personal warmth, attention, or feeling.
+    examples:
+      - The automated reply felt cold and {{impersonal}}.
+      - She disliked the hotel's efficient but {{impersonal}} service.
+      - Their conversation remained formal and {{impersonal}}.
+  - id: fe6acd58-194c-4a7f-bb15-a33a6281c91a
+    pos: adjective
+    definition: Not directed at a particular person or based on personal feelings.
+    examples:
+      - The report takes an {{impersonal}} approach to the evidence.
+      - The decision followed an {{impersonal}} set of rules.
+      - An {{impersonal}} narrator describes the events from a distance.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 0ce4e91f-8aee-4ec4-999c-ffb2733fecfc
+term: vista
+pronunciation: /ˈvɪstə/
+senses:
+  - id: 8ce36847-9aa5-4529-a8a9-59b1528a9553
+    pos: noun
+    definition: A broad, attractive view seen from a particular position.
+    examples:
+      - The terrace offered a magnificent {{vista}} of the valley.
+      - A gap in the trees revealed a {{vista}} of distant hills.
+      - We paused to admire the coastal {{vista}}.
+  - id: 28df9749-0f8c-44de-be2a-b01e0a37a001
+    pos: noun
+    definition: An imagined range of future possibilities or experiences.
+    examples:
+      - The discovery opened a new {{vista}} of research.
+      - Her scholarship offered exciting {{vistas}} of travel and study.
+      - Retirement stretched before her as a {{vista}} of quiet mornings and long walks.

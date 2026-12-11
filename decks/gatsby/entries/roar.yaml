@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8dada36d-87ac-4590-b84a-668daa2353d8
+term: roar
+pronunciation: /rɔː/
+senses:
+  - id: 11654579-018a-4c05-9b83-964c7e838cf8
+    pos: verb
+    definition: To make a very loud, deep sound or speak in such a voice.
+    examples:
+      - The lion {{roared}} from its enclosure.
+      - Engines {{roared}} as the race began.
+      - He {{roared}} at the children to leave the building.
+  - id: 2a560b74-8657-4b60-8dc4-41dbf6b2a074
+    pos: noun
+    definition: A very loud, deep sound.
+    examples:
+      - A {{roar}} of applause filled the stadium.
+      - We could hear the distant {{roar}} of the waterfall.
+      - With a sudden {{roar}}, the old motorcycle sprang to life.

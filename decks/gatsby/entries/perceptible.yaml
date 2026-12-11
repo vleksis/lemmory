@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 92b533c2-8301-497b-b76c-a11276cb9559
+term: perceptible
+pronunciation: /pəˈseptəbəl/
+senses:
+  - id: 1d707321-b6b6-4800-bb26-f5f192335483
+    pos: adjective
+    definition: Able to be noticed or detected, even if only slightly.
+    examples:
+      - There was a {{perceptible}} pause before he answered.
+      - The improvement was barely {{perceptible}} to the naked eye.
+      - The vibration was {{perceptible}} through the soles of our shoes.

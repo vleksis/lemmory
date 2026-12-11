@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: e454ae60-e82c-4606-ac11-d00c04781717
+term: circumstantial
+pronunciation: /ˌsɜːkəmˈstænʃəl/
+senses:
+  - id: 1c4a41e8-f8c3-48e8-9069-8b47025909ed
+    pos: adjective
+    definition: Suggesting a conclusion indirectly rather than proving it directly.
+    examples:
+      - The accusation rested entirely on {{circumstantial}} evidence.
+      - The timing offered a {{circumstantial}} link between the two events.
+      - The detective acknowledged that the case was largely {{circumstantial}}.
+  - id: 85ca448b-c218-4675-8517-1be0d317a616
+    pos: adjective
+    definition: Containing many specific details about an event or situation.
+    examples:
+      - The witness gave a {{circumstantial}} account of the journey.
+      - The lawyer demanded a {{circumstantial}} report of the factory accident.
+      - His {{circumstantial}} explanation of the theft included the exact time each door was opened.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b149de78-1262-4476-9a79-331e3eb3a5d1
+term: impetuously
+pronunciation: /ɪmˈpetʃuəsli/
+senses:
+  - id: a017fedc-cb70-4d42-91ff-375771476956
+    pos: adverb
+    definition: Quickly and impulsively, without considering the likely consequences.
+    examples:
+      - She {{impetuously}} bought a train ticket and left that afternoon.
+      - He spoke {{impetuously}}, then wished he had chosen his words more carefully.
+      - He {{impetuously}} tore up the letter before reading its final paragraph.

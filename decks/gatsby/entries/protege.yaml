@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e6e63eb5-1411-4842-bf7b-781f5589d950
+term: protege
+pronunciation: /ˈprɒtəʒeɪ/
+senses:
+  - id: 870beff4-1b50-47ab-9e72-3076a75fda11
+    pos: noun
+    definition: Someone whose career or development is supported and guided by a more experienced or influential person.
+    examples:
+      - The young painter became the {{protege}} of a respected local artist.
+      - He recommended his {{protege}} for the vacant research post.
+      - Her former {{protege}} now ran a successful studio of his own.

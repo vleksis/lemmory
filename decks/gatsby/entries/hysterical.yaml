@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 8632a910-ec67-40e8-8b6b-b2adb06d6656
+term: hysterical
+pronunciation: /hɪˈsterɪkəl/
+senses:
+  - id: badf3a6a-451b-4bd2-8d5c-0bff979e947e
+    pos: adjective
+    definition: Extremely upset or excited and unable to control your emotions.
+    examples:
+      - The frightened child became {{hysterical}}.
+      - She received a {{hysterical}} telephone call from her sister.
+      - The fans became {{hysterical}} when the singer appeared on the balcony.
+  - id: 42defeea-ffda-4db4-b432-73c2b16b0ab8
+    pos: adjective
+    definition: Extremely funny.
+    examples:
+      - The comedian told a {{hysterical}} story about his first job.
+      - Her imitation of the headmaster was {{hysterical}}.
+      - The final scene is absolutely {{hysterical}}.

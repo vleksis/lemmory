@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: c752f9e0-554a-4de8-a958-9711f9debbe3
+term: doze
+pronunciation: /dəʊz/
+senses:
+  - id: 44526f73-e9ed-47ac-a881-165e2b695bfe
+    pos: verb
+    definition: To sleep lightly, usually for a short time.
+    examples:
+      - Grandfather {{dozed}} in his chair while the radio played.
+      - I must have {{dozed}} off because I missed my stop.
+      - I was only {{dozing}}, so I heard you come in.
+  - id: 5dc32517-9ce1-4e7a-8f2f-421f163165cf
+    pos: noun
+    definition: A short period of light sleep.
+    examples:
+      - A brief {{doze}} after lunch restored some of her energy.
+      - The telephone startled him out of a {{doze}}.
+      - I settled down for a {{doze}}, using my folded coat as a pillow.

@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: ff8be56c-78b2-4291-8b13-0c0aebd76157
+term: chatter
+pronunciation: /ˈtʃætə/
+senses:
+  - id: 93a03690-ab2c-47c9-9fd6-447ad65e79f3
+    pos: verb
+    definition: To talk quickly and casually, often about unimportant things.
+    cue: conversation
+    examples:
+      - The passengers {{chattered}} about their plans for the holiday.
+      - She kept {{chattering}} even while the dentist was preparing his instruments.
+      - Two children were {{chattering}} away in a language I could not identify.
+  - id: 681ba652-ddea-4852-9af9-07445bfc7d20
+    pos: verb
+    definition: To make a rapid series of short clicking or rattling sounds.
+    cue: sound
+    examples:
+      - His teeth {{chattered}} as he climbed out of the icy lake.
+      - Monkeys {{chattered}} in the branches above our tent.
+      - The old printer {{chattered}} into life when the order came through.
+  - id: 227e8d7d-3d2f-459a-adcf-9104373a4d32
+    pos: noun
+    definition: Quick, informal talk, or the sound of several people talking like this.
+    examples:
+      - The room fell silent after an hour of cheerful {{chatter}}.
+      - I could not hear the announcement over the {{chatter}} of the crowd.
+      - Office {{chatter}} often reveals more than the official newsletter.

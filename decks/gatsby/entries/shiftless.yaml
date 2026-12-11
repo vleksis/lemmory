@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 9dbdf3ba-67f7-4c9c-9b33-18ab43a23eeb
+term: shiftless
+pronunciation: /ˈʃɪftləs/
+senses:
+  - id: 3c3d7b14-3eda-4edb-ae28-941be776bec3
+    pos: adjective
+    definition: Lazy and lacking the effort or ambition needed to achieve anything.
+    examples:
+      - Her {{shiftless}} brother expected everyone else to pay his bills.
+      - The character begins as a {{shiftless}} drifter but gradually learns to take responsibility.
+      - The factory owner dismissed the unemployed as {{shiftless}}, ignoring the shortage of jobs.

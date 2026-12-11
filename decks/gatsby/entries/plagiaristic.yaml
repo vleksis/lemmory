@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6007bf9d-edfc-4410-b78d-0fa94834d9f6
+term: plagiaristic
+pronunciation: /ˌpleɪdʒəˈrɪstɪk/
+senses:
+  - id: 20902c33-564d-49ff-bfe2-4afc8f6da78f
+    pos: adjective
+    definition: Involving the use of someone else's words or ideas as though they were your own.
+    examples:
+      - The article was withdrawn because several passages were {{plagiaristic}}.
+      - Critics described the novel as a {{plagiaristic}} reworking of an earlier book.
+      - Students must learn to distinguish legitimate quotation from {{plagiaristic}} copying.

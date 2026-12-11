@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7e4552a8-3edc-485a-86d6-955792dd71f2
+term: ashtray
+pronunciation: /ˈæʃtreɪ/
+senses:
+  - id: 913cf1d8-89fc-469d-a842-c7fa70238a1a
+    pos: noun
+    definition: A small container for cigarette ash and cigarette ends.
+    examples:
+      - A cracked glass {{ashtray}} stood beside the armchair.
+      - He emptied the {{ashtray}} before opening the windows.
+      - The heavy brass {{ashtray}} now serves as a paperweight.

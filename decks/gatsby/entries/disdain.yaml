@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: df8cd163-3c12-4905-b285-c7cb49f42933
+term: disdain
+pronunciation: /dɪsˈdeɪn/
+senses:
+  - id: e1a3236a-1aa2-4a49-9f88-b227e614609d
+    pos: noun
+    definition: A feeling that someone or something is unworthy of respect or attention.
+    examples:
+      - He spoke with {{disdain}} about people who worked only for money.
+      - She made no effort to hide her {{disdain}} for the extravagant ceremony.
+      - She tossed the cheaply made trophy aside with {{disdain}}.
+  - id: 775a56d5-1ec3-40c3-a777-fd889b4de4f4
+    pos: verb
+    definition: To consider someone or something beneath your respect, or refuse something for that reason.
+    examples:
+      - The painter {{disdained}} fashionable techniques and followed her own methods.
+      - He {{disdained}} to answer what he considered an insulting question.
+      - She {{disdained}} the easy victory and chose a stronger opponent.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2dca21d1-4d65-45cb-94bf-e8b8b03bf917
+term: bulbous
+pronunciation: /ˈbʌlbəs/
+senses:
+  - id: 58015aef-a0bf-403f-9be3-e7eeec2dae0c
+    pos: adjective
+    definition: Rounded and swollen in shape, like a bulb.
+    examples:
+      - The vase had a narrow neck and a {{bulbous}} base.
+      - A {{bulbous}} dome crowned the old observatory.
+      - The bird's {{bulbous}} beak looked too large for its head.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 45e68d28-76b2-4244-854c-9f832a3e9c6a
+term: simmer
+pronunciation: /ˈsɪmə/
+senses:
+  - id: c36c871a-c9a2-4efe-acdd-add2803bd36f
+    pos: verb
+    definition: To cook or remain just below boiling point.
+    examples:
+      - Let the soup {{simmer}} gently for twenty minutes.
+      - The sauce was {{simmering}} on the stove.
+      - The beans must {{simmer}} until tender before you add the tomatoes.
+  - id: 7f254dfa-975f-41b0-9b76-3baeafd35156
+    pos: verb
+    definition: To continue developing beneath the surface, especially anger or tension.
+    examples:
+      - Resentment had been {{simmering}} for months.
+      - He sat silently, {{simmering}} with anger.
+      - The dispute continued to {{simmer}} after the meeting.

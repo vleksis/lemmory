@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: bfd73dc0-f8b6-454f-bd3a-5698f179482a
+term: obliging
+pronunciation: /əˈblaɪdʒɪŋ/
+senses:
+  - id: 71ab625d-8643-45e5-a648-433db2d9464a
+    pos: adjective
+    definition: Willing and pleased to help other people.
+    examples:
+      - An {{obliging}} neighbour lent us a ladder.
+      - The receptionist was very {{obliging}} when we asked to change rooms.
+      - He was so {{obliging}} that his colleagues began to take advantage of him.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 2222e790-e608-4406-be83-dca2e1212533
+term: earnest
+pronunciation: /ˈɜːnɪst/
+senses:
+  - id: 21ed3b9a-f9c1-4c8b-b2f3-7ed7fcef6836
+    pos: adjective
+    definition: Serious and sincere about what you say or try to do.
+    examples:
+      - She made an {{earnest}} effort to understand his concerns.
+      - The young volunteer listened with an {{earnest}} expression.
+      - He is an {{earnest}} young man who takes even friendly games very seriously.
+  - id: c2357fc8-f825-4391-a9ab-f0517152b5bb
+    pos: noun
+    definition: Serious intention or sustained effort, especially in the expression "in earnest".
+    examples:
+      - Construction began in {{earnest}} once the winter storms had passed.
+      - I thought he was joking, but he was speaking in {{earnest}}.
+      - She had painted casually for years before taking up art in {{earnest}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 50d576ce-f4e0-4928-aa0a-ceb309ae560d
+term: dejection
+pronunciation: /dɪˈdʒekʃən/
+senses:
+  - id: 34382dc5-c316-4a18-95ae-24cb0bd1e6b6
+    pos: noun
+    definition: A feeling of sadness and discouragement, especially after disappointment.
+    examples:
+      - He stared at the rejection letter in {{dejection}}.
+      - The team's initial {{dejection}} faded as they began planning for next season.
+      - Rain ruined the picnic, and the children trudged home in {{dejection}}.

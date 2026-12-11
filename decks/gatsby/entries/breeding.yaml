@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 2b1c77f0-a62c-4393-b4d7-6794b216a774
+term: breeding
+pronunciation: /ˈbriːdɪŋ/
+senses:
+  - id: 517c3da6-f6a2-4450-8e17-c558f13786b8
+    pos: noun
+    definition: The upbringing and social training thought to produce good manners, especially in older usage.
+    cue: manners
+    examples:
+      - Her grandmother regarded interrupting a guest as a sign of poor {{breeding}}.
+      - His expensive clothes could not disguise his lack of {{breeding}}.
+      - She had been taught that good {{breeding}} meant making other people feel at ease.
+  - id: 46d5c9f3-2536-481c-8447-48272af76ac3
+    pos: noun
+    definition: The production of young animals, naturally or through controlled mating.
+    cue: animals
+    examples:
+      - Visitors must keep away from the cliffs during the birds' {{breeding}} season.
+      - Selective {{breeding}} has produced cattle that give much more milk.
+      - The zoo's {{breeding}} programme aims to increase the endangered species' population.

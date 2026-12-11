@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 1df4542c-1009-4f12-b4e1-60e075a8b0d6
+term: flirtation
+pronunciation: /flɜːˈteɪʃən/
+senses:
+  - id: 92b802e5-a6fd-49a9-975c-d90b2557f6c6
+    pos: noun
+    definition: Playful behaviour showing romantic interest, or a brief romantic involvement.
+    examples:
+      - Their summer {{flirtation}} never developed into a serious relationship.
+      - She found his constant {{flirtation}} with colleagues irritating.
+      - An innocent {{flirtation}} caused an unexpected quarrel.
+  - id: c0769bbf-9c2a-4116-a875-ffa19913d521
+    pos: noun
+    definition: A brief or tentative interest in an activity or idea.
+    examples:
+      - His {{flirtation}} with politics lasted less than a year.
+      - The company ended its {{flirtation}} with overseas expansion.
+      - Her early {{flirtation}} with abstract painting influenced her later work.

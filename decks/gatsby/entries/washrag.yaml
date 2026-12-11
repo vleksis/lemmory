@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: af7a3a4d-7ab4-4a97-bbf3-223ca3d6ff24
+term: washrag
+pronunciation: /ˈwɒʃræɡ/
+senses:
+  - id: 5607fd40-6f7d-4d65-a09d-cf8f0128c7f5
+    pos: noun
+    definition: A small cloth used to wash the face or body, chiefly in American usage.
+    examples:
+      - She wiped the child's muddy face with a warm {{washrag}}.
+      - A clean {{washrag}} lay folded beside the soap.
+      - He soaked a {{washrag}} in cool water and pressed it against his forehead.

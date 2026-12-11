@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a2220c6b-510d-41bf-a32a-a0ca189d2d30
+term: threadbare
+pronunciation: /ˈθredbeə/
+senses:
+  - id: 803e6e3b-0714-46c4-8c10-9481f8614985
+    pos: adjective
+    definition: So worn that the threads of the material are visible.
+    examples:
+      - He wore a {{threadbare}} jacket with shiny elbows.
+      - The carpet had become {{threadbare}} beside the door.
+      - A {{threadbare}} blanket covered the narrow bed.
+  - id: 7f8b899a-91f2-4363-96d8-712fa63e86db
+    pos: adjective
+    definition: Overused and no longer convincing or effective.
+    examples:
+      - The speech relied on {{threadbare}} excuses.
+      - She rejected his {{threadbare}} argument.
+      - The film offers a new setting for a {{threadbare}} plot.

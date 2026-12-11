@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: ea8ee435-555d-481b-9673-b6566926c738
+term: proprietary
+pronunciation: /prəˈpraɪətəri/
+senses:
+  - id: 0fa195be-44ba-4eb6-b03d-f0281259e970
+    pos: adjective
+    definition: Owned and controlled by a particular person or company.
+    examples:
+      - The device relies on {{proprietary}} software.
+      - They developed a {{proprietary}} method for treating the material.
+      - The report contains {{proprietary}} information that cannot be shared.
+  - id: 5888fa82-25ea-41da-9e7c-6f57646836df
+    pos: adjective
+    definition: Showing the possessive attitude of someone who thinks something belongs to them.
+    examples:
+      - He placed a {{proprietary}} hand on the car's polished bonnet.
+      - She surveyed the room with a {{proprietary}} air.
+      - His {{proprietary}} attitude towards the project annoyed the others.

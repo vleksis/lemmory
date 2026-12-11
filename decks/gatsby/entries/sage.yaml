@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: f2ff81f4-9072-4936-b65f-94b1b93caa37
+term: sage
+pronunciation: /seɪdʒ/
+senses:
+  - id: 59fd8a53-182f-4372-a43e-daf13bf1e179
+    pos: adjective
+    definition: Showing wisdom and good judgement.
+    examples:
+      - He offered some {{sage}} advice about choosing a career.
+      - She answered with a {{sage}} nod.
+      - The novel's elderly gardener makes several {{sage}} observations.
+  - id: 1dfc468b-276b-471a-a869-a0105ca6fdfb
+    pos: noun
+    definition: A fragrant herb with grey-green leaves used in cooking.
+    examples:
+      - She added fresh {{sage}} to the stuffing.
+      - A small pot of {{sage}} stood on the windowsill.
+      - Rub a leaf of {{sage}} between your fingers to release its scent.
+  - id: 076d3d79-a646-4b69-8312-82342f804cb8
+    pos: noun
+    definition: A person respected for wisdom and sound judgement.
+    examples:
+      - Villagers sought the advice of an elderly {{sage}}.
+      - The writer became known as a political {{sage}}.
+      - The celebrated {{sage}} proved surprisingly foolish in managing his own affairs.

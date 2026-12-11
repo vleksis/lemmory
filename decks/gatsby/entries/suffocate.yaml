@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: bc7adafc-2765-402f-bb0f-4b54bb426845
+term: suffocate
+pronunciation: /ˈsʌfəkeɪt/
+senses:
+  - id: 3be61f46-fc0e-4d52-b094-e28d8c136c6f
+    pos: verb
+    definition: To die, cause death, or struggle to breathe because of insufficient air.
+    examples:
+      - The trapped miners feared they would {{suffocate}}.
+      - The smoke threatened to {{suffocate}} everyone in the room.
+      - She felt as though she was {{suffocating}} in the crowded carriage.
+  - id: 100cde1c-4b71-452d-a564-ca96d22e7590
+    pos: verb
+    definition: To restrict someone or something so severely that normal freedom or development is prevented.
+    examples:
+      - The constant supervision {{suffocated}} her independence.
+      - Their relationship began to {{suffocate}} him.
+      - Excessive rules can {{suffocate}} a new organisation.

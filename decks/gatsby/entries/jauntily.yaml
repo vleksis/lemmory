@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f96e5be3-db80-4b89-986d-2071cd533e93
+term: jauntily
+pronunciation: /ˈdʒɔːntəli/
+senses:
+  - id: 332bfb2a-263f-45e5-a843-36f5411157aa
+    pos: adverb
+    definition: In a cheerful, confident, and lively manner.
+    examples:
+      - He waved {{jauntily}} from the carriage window as the train pulled away.
+      - She tilted her hat {{jauntily}} and stepped into the sunshine.
+      - Despite the rejection, she announced {{jauntily}} that she would try again next year.

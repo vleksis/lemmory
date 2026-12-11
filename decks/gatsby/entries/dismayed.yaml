@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 1c33b9f6-acef-4577-acfd-eeef7c27d27a
+term: dismayed
+pronunciation: /dɪsˈmeɪd/
+senses:
+  - id: c68cdb3f-a66a-45eb-9a29-3e3dca1f30d4
+    pos: adjective
+    definition: Upset or worried by something unexpected or disappointing.
+    examples:
+      - We were {{dismayed}} by the extent of the damage.
+      - She looked {{dismayed}} when the final results appeared.
+      - He was {{dismayed}} to discover that the files were missing.

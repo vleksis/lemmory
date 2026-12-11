@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 83379f05-d098-47a0-b8cd-928db5851fb2
+term: mumble
+pronunciation: /ˈmʌmbəl/
+senses:
+  - id: 212f369a-4641-452e-9387-0f9d6c17b078
+    pos: verb
+    definition: To speak quietly and unclearly, without opening your mouth fully.
+    examples:
+      - He {{mumbled}} an apology and looked away.
+      - She {{mumbled}} something about missing the train.
+      - Stop {{mumbling}} and tell me what happened.
+  - id: 83d63b17-1b4f-4355-895e-1420e695e915
+    pos: noun
+    definition: Speech that is too quiet or unclear to understand easily.
+    examples:
+      - His answer was little more than a {{mumble}}.
+      - She heard a sleepy {{mumble}} from the next room.
+      - The recording was so poor that the entire interview came out as an indistinct {{mumble}}.

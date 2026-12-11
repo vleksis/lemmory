@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 547b6803-c98b-4ca9-a920-ab5121e0968e
+term: pungent
+pronunciation: /ˈpʌndʒənt/
+senses:
+  - id: fa24cb8b-30b1-4424-ab06-1f11b499a553
+    pos: adjective
+    definition: Having a strong, sharp smell or taste.
+    examples:
+      - A {{pungent}} smell of garlic drifted from the kitchen.
+      - The cheese had a {{pungent}} flavour that overwhelmed the delicate wine.
+      - Smoke from the bonfire grew so {{pungent}} that we had to shut the windows.
+  - id: 4b11539c-e48f-4148-a1d9-b16521c7af6d
+    pos: adjective
+    definition: Expressing criticism in a sharply effective or biting way.
+    examples:
+      - Her {{pungent}} comments exposed the weaknesses in his argument.
+      - The review was brief but {{pungent}}, and the director never forgot it.
+      - The columnist was known for his {{pungent}} satire of parliamentary life.

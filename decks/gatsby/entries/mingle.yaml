@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 71bada2d-e4f3-433c-9f5e-bdee0e5a01e1
+term: mingle
+pronunciation: /ˈmɪŋɡəl/
+senses:
+  - id: cac320ff-1bb8-4411-8b44-fc44317018c9
+    pos: verb
+    definition: To mix together, or bring different things together in a mixture.
+    cue: mixture
+    examples:
+      - The smell of coffee {{mingled}} with smoke from the kitchen fire.
+      - Relief and disappointment {{mingled}} in her voice.
+      - The designer {{mingles}} traditional fabrics with modern materials.
+  - id: 74d91f66-4e78-4dbe-a1e5-3616901f565c
+    pos: verb
+    definition: To move among people at a gathering and talk to different individuals.
+    cue: social occasion
+    examples:
+      - Guests {{mingled}} in the garden before dinner.
+      - Instead of staying beside your colleagues, try to {{mingle}} with people from other departments.
+      - The ambassador spent an hour {{mingling}} with local residents at the reception.

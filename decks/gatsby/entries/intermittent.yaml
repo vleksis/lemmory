@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0218363c-6be3-47cc-b484-4fa503b2b1f7
+term: intermittent
+pronunciation: /ˌɪntəˈmɪtənt/
+senses:
+  - id: 192e6b4e-c53d-4871-951d-17af06f37270
+    pos: adjective
+    definition: Stopping and starting at intervals rather than continuing steadily.
+    examples:
+      - '{{Intermittent}} rain delayed the match.'
+      - The radio picked up an {{intermittent}} signal.
+      - She reported {{intermittent}} problems with the heating.

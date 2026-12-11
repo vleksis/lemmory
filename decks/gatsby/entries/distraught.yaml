@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c503a011-cbb9-4656-ad7c-772c1215a81f
+term: distraught
+pronunciation: /dɪˈstrɔːt/
+senses:
+  - id: 2a634ca5-01d0-4772-8841-cab401a100b9
+    pos: adjective
+    definition: Extremely upset or anxious and unable to think calmly.
+    examples:
+      - The {{distraught}} parents waited outside the hospital.
+      - She was too {{distraught}} to explain what had happened.
+      - She was {{distraught}} at the thought of losing the only home she had ever known.

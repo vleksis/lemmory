@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 515cfac4-6094-4509-bd22-c25fda4f5163
+term: genial
+pronunciation: /ˈdʒiːniəl/
+senses:
+  - id: a8f91492-a789-40c3-9bb7-3a4798851f6f
+    pos: adjective
+    definition: Friendly, cheerful, and easy to get along with.
+    examples:
+      - The {{genial}} landlord greeted us by name.
+      - Her {{genial}} letters made the long separation easier to bear.
+      - His {{genial}} humour turned a potentially bitter argument into an exchange of jokes.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f5454a3d-9e4e-4064-b5a5-f4d7900db308
+term: seaboard
+pronunciation: /ˈsiːbɔːd/
+senses:
+  - id: 40c487c9-6a83-4cce-a3b9-8839fd170a58
+    pos: noun
+    definition: The coastal region of a country or continent.
+    examples:
+      - The storm affected much of the eastern {{seaboard}}.
+      - The railway connected the inland towns with the {{seaboard}}.
+      - Fishing villages line the rocky {{seaboard}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b6254a87-4c75-4925-bfb9-b30e36e7e238
+term: malicious
+pronunciation: /məˈlɪʃəs/
+senses:
+  - id: 4e03ba3b-717f-4743-aa1a-ebb9acfd27a0
+    pos: adjective
+    definition: Intended to hurt someone or cause damage.
+    examples:
+      - Someone had spread a {{malicious}} rumour about her dismissal.
+      - The attachment contained {{malicious}} software designed to steal passwords.
+      - The damage to the garden was deliberate and {{malicious}}, not the work of hungry animals.

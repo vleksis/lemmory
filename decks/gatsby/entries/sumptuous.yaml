@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 10b399cd-0f7e-414c-b272-272a4c7075ce
+term: sumptuous
+pronunciation: /ˈsʌmptʃuəs/
+senses:
+  - id: d108f499-a938-4685-aa10-3b4675a960eb
+    pos: adjective
+    definition: Impressively luxurious, rich, or lavish.
+    examples:
+      - The guests enjoyed a {{sumptuous}} banquet.
+      - Heavy curtains and silk cushions gave the room a {{sumptuous}} appearance.
+      - The book contains {{sumptuous}} photographs of the restored palace.

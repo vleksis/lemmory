@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 35e8fcde-c0bc-43e6-8e77-9b9e12b06356
+term: squeak
+pronunciation: /skwiːk/
+senses:
+  - id: 56968be7-e0b8-4f56-865c-2636f8b4c234
+    pos: verb
+    definition: To make a short, high-pitched sound.
+    examples:
+      - The rusty gate {{squeaked}} as it opened.
+      - A mouse {{squeaked}} behind the cupboard.
+      - '''Don''t drop it!'' she {{squeaked}} as the vase slipped from his hands.'
+  - id: 122f09db-b76d-47e3-8659-46294d32fdad
+    pos: noun
+    definition: A short, high-pitched sound.
+    examples:
+      - She gave a little {{squeak}} of surprise.
+      - The wheel turned with an irritating {{squeak}}.
+      - A faint {{squeak}} came from the attic.

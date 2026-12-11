@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4a152aea-a6a0-424b-af77-86aa9157f0ff
+term: insignia
+pronunciation: /ɪnˈsɪɡniə/
+senses:
+  - id: b2fea67b-ebfa-410a-b0d6-e63896aed7b4
+    pos: noun
+    definition: An official badge or symbol showing rank, membership, or authority.
+    examples:
+      - The officer wore the regiment's {{insignia}} on his sleeve.
+      - A silver {{insignia}} identified the members of the order.
+      - The aircraft carried the national {{insignia}} on both wings.

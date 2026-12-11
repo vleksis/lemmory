@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 98ba6ab3-79fe-49ca-94b4-7596d320c328
+term: interpose
+pronunciation: /ˌɪntəˈpəʊz/
+senses:
+  - id: d2e0f4c2-2170-48fc-a3d1-a7c75792cae6
+    pos: verb
+    definition: To put someone or something between other people or things.
+    examples:
+      - He {{interposed}} himself between the two fighters.
+      - A screen was {{interposed}} between the lamp and the camera.
+      - She {{interposed}} a cushion to protect the fragile surface.
+  - id: 678efd45-3579-4559-ae9a-11f544ac5a9c
+    pos: verb
+    definition: To interrupt a conversation with a remark or question.
+    examples:
+      - '''There is another possibility,'' she {{interposed}}.'
+      - He {{interposed}} a question before the speaker could continue.
+      - The chairman {{interposed}} a calming remark.

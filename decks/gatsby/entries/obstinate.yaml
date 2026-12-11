@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 1541dcc5-bc9b-4211-8c5b-70aa6aca71a9
+term: obstinate
+pronunciation: /ˈɒbstɪnət/
+senses:
+  - id: 1ccae89b-afe4-4d68-a000-f4e09202e3e2
+    pos: adjective
+    definition: Unwilling to change an opinion or course of action despite persuasion.
+    examples:
+      - He was too {{obstinate}} to admit that the route was wrong.
+      - Her {{obstinate}} refusal to ask for help delayed the repairs.
+      - Even the most {{obstinate}} opponent of the scheme was won over by the trial results.
+  - id: bc856c7d-f77f-4795-ba27-4cae9a7d0959
+    pos: adjective
+    definition: Difficult to remove, overcome, or deal with.
+    examples:
+      - The cleaner finally removed the {{obstinate}} stain from the carpet.
+      - An {{obstinate}} cough kept him awake for several nights.
+      - The engineers spent weeks tracking down an {{obstinate}} fault in the signalling system.

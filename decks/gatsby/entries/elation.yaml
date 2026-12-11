@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2174fba8-956f-4a79-bd30-edd541ceb869
+term: elation
+pronunciation: /ɪˈleɪʃən/
+senses:
+  - id: c96cf6a9-6251-4edb-a423-672413cb978d
+    pos: noun
+    definition: Intense happiness and excitement, especially after success or good news.
+    examples:
+      - The announcement filled the waiting crowd with {{elation}}.
+      - Her initial {{elation}} gave way to nervousness as the departure date approached.
+      - There was a moment of pure {{elation}} when the trapped miners first saw daylight.

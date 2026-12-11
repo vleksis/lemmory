@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 749f2374-31bf-4c0f-8e4b-37c207c2e7ba
+term: desolate
+pronunciation: /ˈdesələt/
+senses:
+  - id: 90cde8f7-ea74-4650-9441-98a22e4a8a15
+    pos: adjective
+    definition: Empty and bleak, with little sign of people or life.
+    examples:
+      - We crossed a {{desolate}} stretch of moorland before reaching the village.
+      - The abandoned station looked {{desolate}} in the winter rain.
+      - The usually crowded playground was {{desolate}} during the holidays.
+  - id: 0408dc5e-9df8-442a-b79d-108814fadc81
+    pos: adjective
+    definition: Feeling deeply unhappy and alone.
+    examples:
+      - She felt {{desolate}} after her closest friend moved away.
+      - His cheerful letters concealed how {{desolate}} he had become.
+      - Despite the cheering audience, the defeated finalist felt {{desolate}}.

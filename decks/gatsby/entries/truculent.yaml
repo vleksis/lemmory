@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 33975d62-51a4-43f8-a67b-5947479de415
+term: truculent
+pronunciation: /ˈtrʌkjələnt/
+senses:
+  - id: 5621caba-e4a2-4e12-9569-a9f6bad4d1be
+    pos: adjective
+    definition: Aggressively hostile and eager to argue or fight.
+    examples:
+      - The prisoner became {{truculent}} when questioned.
+      - His {{truculent}} manner made cooperation difficult.
+      - The editorial's {{truculent}} tone seemed calculated to provoke the neighbouring country.

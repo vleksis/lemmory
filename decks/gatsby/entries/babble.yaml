@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 6fe70d74-5c13-446b-b925-547b7f863d69
+term: babble
+pronunciation: /ˈbæbəl/
+senses:
+  - id: 6bb9c709-cfe1-405e-a142-f3c84af3684d
+    pos: verb
+    definition: To talk rapidly and continuously in a confused or unclear way.
+    examples:
+      - The excited children {{babbled}} about their first trip abroad.
+      - He {{babbled}} an apology that nobody could understand.
+      - The baby {{babbled}} happily in her cot.
+  - id: 41046f8d-7ee8-4392-8e0d-4e02c77e9f06
+    pos: verb
+    definition: To make a gentle, continuous sound as water flows.
+    examples:
+      - A stream {{babbled}} beneath the wooden footbridge.
+      - Water {{babbled}} over the shallow stones.
+      - We left the bedroom window open to hear the fountain {{babbling}} in the courtyard.
+  - id: 51a3f850-b8a8-4dcd-b74c-d83701bbe9e4
+    pos: noun
+    definition: A mixture of continuous, confused voices or speech.
+    examples:
+      - A {{babble}} of conversation filled the crowded hall.
+      - I could not hear the announcement above the {{babble}}.
+      - The {{babble}} stopped abruptly when the headteacher entered.

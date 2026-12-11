@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2686422e-ec2e-432b-9cfd-3cf6cdd9dcb8
+term: obtrusive
+pronunciation: /əbˈtruːsɪv/
+senses:
+  - id: 8cbcb90e-bfd8-4746-9fc7-ef658c3aa7dc
+    pos: adjective
+    definition: Attracting attention or intruding in a way that is unwelcome or annoying.
+    examples:
+      - The bright advertising screen was an {{obtrusive}} feature of the old square.
+      - The photographer became so {{obtrusive}} that the guests stopped talking freely.
+      - The background music grew {{obtrusive}} during the quietest scenes of the film.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d106fc10-ac68-4518-adf4-dce39e4bfe3f
+term: discreet
+pronunciation: /dɪˈskriːt/
+senses:
+  - id: 516fa2de-9cfd-4d9d-94a4-c7767fd898c4
+    pos: adjective
+    definition: Careful to avoid embarrassment, unwanted attention, or revealing private information.
+    examples:
+      - She made a {{discreet}} enquiry about the vacant post.
+      - The hotel promises a {{discreet}} service for its guests.
+      - Please be {{discreet}} about what I have told you.

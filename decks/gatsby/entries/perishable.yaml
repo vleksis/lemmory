@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: ca6360af-61fe-410d-ab53-72cd964b7354
+term: perishable
+pronunciation: /ˈperɪʃəbəl/
+senses:
+  - id: 240ebf3d-be46-403a-a523-6721ff513056
+    pos: adjective
+    definition: Likely to decay or become unusable quickly, especially when describing food.
+    examples:
+      - Keep {{perishable}} food in a cool place during the journey.
+      - The delivery van carries flowers and other {{perishable}} goods.
+      - Strawberries are too {{perishable}} to leave in the car all afternoon.
+  - id: 152aeb9e-cde5-4b7c-ae8f-4b5f7f6b086e
+    pos: noun
+    definition: Food or other goods that spoil quickly, usually referred to in the plural.
+    examples:
+      - Put the {{perishables}} in the fridge before unpacking the rest of the shopping.
+      - The charity needs chilled storage for donated {{perishables}}.
+      - A power cut spoiled most of the shop's {{perishables}} overnight.

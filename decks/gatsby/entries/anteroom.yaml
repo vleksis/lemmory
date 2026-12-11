@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e5b9fc0e-14a9-4722-9742-568f2e3d287e
+term: anteroom
+pronunciation: /ˈæntiruːm/
+senses:
+  - id: 4e7b35a6-48e2-457a-b726-08181a852d4e
+    pos: noun
+    definition: A small room leading into a larger room, often used as a waiting area.
+    examples:
+      - The guests left their coats in the {{anteroom}} before entering the hall.
+      - I waited in a narrow {{anteroom}} outside the director's office.
+      - Fresh paint turned the gloomy {{anteroom}} into a bright reception area.

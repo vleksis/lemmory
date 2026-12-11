@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 351e59de-b9e6-4fcc-9b0a-b32cd0789c1e
+term: corpulent
+pronunciation: /ˈkɔːpjələnt/
+senses:
+  - id: 416a957c-6d0a-4d7d-9403-14ea99f9a433
+    pos: adjective
+    definition: Having a large, fat body; a formal word often used critically.
+    examples:
+      - The novel describes a {{corpulent}} landlord who rarely leaves his armchair.
+      - A {{corpulent}} gentleman squeezed past the narrow table.
+      - The biographer contrasts the king's athletic youth with his {{corpulent}} old age.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 1dfdc2e5-62f0-4976-83cb-9d7a4b7b8ea8
+term: caravansary
+pronunciation: /ˌkærəˈvænsəri/
+senses:
+  - id: 21169163-f543-4943-a2e6-ab5cfdece747
+    pos: noun
+    definition: A traditional roadside inn, usually built around a courtyard, where travelling caravans could rest.
+    examples:
+      - The merchants led their camels through the gate of the {{caravansary}}.
+      - A ruined {{caravansary}} marked the old trade route across the plain.
+      - Archaeologists found a communal kitchen beneath the {{caravansary}}'s courtyard.
+  - id: 07e947c3-c23e-45ad-a580-b89a1bafd409
+    pos: noun
+    definition: A large inn or hotel, especially in literary or old-fashioned usage.
+    examples:
+      - By summer, the quiet boarding house had become a bustling {{caravansary}}.
+      - The new seaside {{caravansary}} offered hundreds of rooms and a vast dining hall.
+      - The abandoned {{caravansary}} was converted into flats after tourism declined.

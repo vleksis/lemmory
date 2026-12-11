@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: fea720e2-bf67-4c33-8ace-f0399dc7a2bc
+term: divot
+pronunciation: /ˈdɪvət/
+senses:
+  - id: 72572232-b67f-4810-b6a6-275b3b90c367
+    pos: noun
+    definition: A small piece of turf torn from the ground, especially by a golf club, or the hole left behind.
+    examples:
+      - The golfer replaced the {{divot}} after his shot.
+      - The club lifted a large {{divot}} from the fairway.
+      - Fresh {{divots}} marked the wet ground near the goal.

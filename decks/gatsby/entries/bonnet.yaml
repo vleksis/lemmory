@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: f0e0ef96-7e10-45a1-8498-174c5ca59804
+term: bonnet
+pronunciation: /ˈbɒnɪt/
+senses:
+  - id: 482a1cba-4b2a-4305-803e-260765f9251d
+    pos: noun
+    definition: A hat that frames the face and is usually tied under the chin, traditionally worn by women or babies.
+    cue: clothing
+    examples:
+      - She tied the ribbons of her {{bonnet}} beneath her chin.
+      - The baby's woollen {{bonnet}} had slipped over one ear.
+      - A row of straw {{bonnets}} hung above the dresses in the costume shop.
+  - id: 62fff274-3d18-462c-b64c-64643566f747
+    pos: noun
+    definition: The hinged cover over a car's engine, called a hood in American English.
+    cue: car
+    examples:
+      - The mechanic lifted the {{bonnet}} to check the oil.
+      - Steam was escaping from under the {{bonnet}} when we pulled over.
+      - A fallen branch had left a deep dent in the {{bonnet}}.

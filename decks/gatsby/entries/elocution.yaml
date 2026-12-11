@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e2c7c27a-66db-4719-8723-a422945dadca
+term: elocution
+pronunciation: /ˌeləˈkjuːʃən/
+senses:
+  - id: 08edc8a5-d4be-407a-af56-0e7d8753658b
+    pos: noun
+    definition: The skill or practice of speaking clearly and expressively, especially in public.
+    examples:
+      - She took {{elocution}} lessons before joining the theatre company.
+      - His careful {{elocution}} made every word audible.
+      - The school held an annual {{elocution}} competition.

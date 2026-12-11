@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 97869732-eda7-4e79-95bc-d1d17a83cc1c
+term: grail
+pronunciation: /ɡreɪl/
+senses:
+  - id: 06edb246-c76c-40e6-a256-ffd18803829f
+    pos: noun
+    definition: A sacred vessel in Christian legend, associated with Jesus and sought by King Arthur's knights.
+    examples:
+      - The knight set out on a quest to find the Holy {{Grail}}.
+      - A medieval painting showed an angel carrying the {{Grail}}.
+      - Her dissertation traces the changing symbolism of the {{Grail}} in medieval poetry.
+  - id: 1729de5b-7940-464f-9b8a-f51489dcd24d
+    pos: noun
+    definition: Something highly valued that people seek for a long time and find difficult to obtain.
+    examples:
+      - For the collector, a signed first edition was the ultimate {{grail}}.
+      - A battery that lasts for weeks remains the holy {{grail}} of portable technology.
+      - For him, a completely self-sufficient farm was the holy {{grail}}.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7dd1cf69-652c-49ce-b06a-1a674ff4dcfa
+term: voluntarily
+pronunciation: /ˈvɒləntrəli/
+senses:
+  - id: d55cd8c7-e88a-4dbf-8444-26ae64ddc0ac
+    pos: adverb
+    definition: By choice and without being forced or required to act.
+    examples:
+      - She {{voluntarily}} gave up her seat so that the family could sit together.
+      - The manufacturer {{voluntarily}} recalled the faulty kettles before the authorities intervened.
+      - He went to the police {{voluntarily}} to explain what he had seen.

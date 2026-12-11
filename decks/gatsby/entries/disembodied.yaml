@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4204dbe5-f4f1-4b39-ada8-0ac878976978
+term: disembodied
+pronunciation: /ˌdɪsɪmˈbɒdid/
+senses:
+  - id: 914e58eb-a68d-44ea-ac9c-da82a37ce95d
+    pos: adjective
+    definition: Seeming to exist or be heard without a visible body.
+    examples:
+      - A {{disembodied}} voice came from the loudspeaker.
+      - The recording gave the impression of {{disembodied}} laughter.
+      - A {{disembodied}} hand appeared in the magician's cabinet.

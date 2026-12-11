@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 2d582ac2-20e1-4c6d-a98f-10a8ea2dc895
+term: sensuous
+pronunciation: /ˈsenʃuəs/
+senses:
+  - id: d68fd13a-a84b-45ea-bdc6-d0b9aebe11ca
+    pos: adjective
+    definition: Giving pleasure through the senses, especially sight, touch, or sound.
+    examples:
+      - The fabric has a soft, {{sensuous}} texture.
+      - Her paintings celebrate the {{sensuous}} richness of tropical colours.
+      - The cellist drew a warm, {{sensuous}} tone from the instrument.
+  - id: a7318c36-5a60-46ac-a696-4e8926a0eca6
+    pos: adjective
+    definition: Suggesting physical or sexual pleasure.
+    examples:
+      - The dancers moved with slow, {{sensuous}} gestures.
+      - His portrait captures her {{sensuous}} beauty without idealising it.
+      - The lovers share a long, {{sensuous}} kiss before the scene fades.

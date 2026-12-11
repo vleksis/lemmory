@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 3594f005-2fa7-4bfb-b6e1-c9bfb040b4c5
+term: vestige
+pronunciation: /ˈvestɪdʒ/
+senses:
+  - id: 0eca008b-1db8-4a46-ac9a-32d94a8ecd46
+    pos: noun
+    definition: A small remaining trace of something that has mostly disappeared.
+    examples:
+      - The ruined gate is the last {{vestige}} of the old town walls.
+      - There was no {{vestige}} of sympathy in his reply.
+      - She retained a {{vestige}} of her childhood accent despite decades abroad.

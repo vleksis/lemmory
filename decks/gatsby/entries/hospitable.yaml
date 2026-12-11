@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 27c240ee-663b-46a9-9ba3-000d9560f7b7
+term: hospitable
+pronunciation: /hɒsˈpɪtəbəl/
+senses:
+  - id: 615389be-5fad-4551-a4b6-ec9bb6f7eaf7
+    pos: adjective
+    definition: Generous and welcoming towards guests or visitors.
+    examples:
+      - Our {{hospitable}} hosts insisted that we stay for dinner.
+      - The village was remarkably {{hospitable}} to the stranded travellers.
+      - The club cultivated a {{hospitable}} atmosphere so that new members would feel at home.
+  - id: e5c4b177-fafd-488e-8d21-60f2dab4766c
+    pos: adjective
+    definition: Offering conditions in which people, animals, or plants can live or develop well.
+    examples:
+      - The sheltered valley provides a {{hospitable}} climate for fruit trees.
+      - Researchers are searching for planets {{hospitable}} to life.
+      - The mild winters made the island {{hospitable}} to settlers from the mainland.

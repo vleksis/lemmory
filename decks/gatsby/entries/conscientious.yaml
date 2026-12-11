@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: a0a73cf6-315f-4bb2-8243-9984f8d1af0b
+term: conscientious
+pronunciation: /ˌkɒnʃiˈenʃəs/
+senses:
+  - id: 6a79c95f-4016-4b01-b2c3-3254c84da9e9
+    pos: adjective
+    definition: Careful and responsible because you want to do your work or duties properly.
+    examples:
+      - A {{conscientious}} editor checked every name and date.
+      - She was {{conscientious}} about keeping the shared equipment clean.
+      - A {{conscientious}} juror listens to all the evidence before forming an opinion.

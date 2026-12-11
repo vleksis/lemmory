@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 4ff342e0-5496-4ba3-881a-3a70119b67dd
+term: anon
+pronunciation: /əˈnɒn/
+senses:
+  - id: 5859fbb1-da43-4805-b563-20270a3721bb
+    pos: adverb
+    definition: Soon or after a short time, in old-fashioned or literary usage.
+    examples:
+      - Wait here by the fire; I shall return {{anon}}.
+      - The clerk promised to send word {{anon}}, once his master had read the letter.
+      - The cause of this curious quarrel will become clear {{anon}}.

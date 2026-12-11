@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d98eae93-eda5-4a6c-bd50-b37d42b1c266
+term: amorphous
+pronunciation: /əˈmɔːfəs/
+senses:
+  - id: b14b78b1-8e26-4cd6-8c2f-ffb7682aaa94
+    pos: adjective
+    definition: Having no clear shape, boundaries, or organised structure.
+    examples:
+      - An {{amorphous}} patch of mist drifted above the lake.
+      - The proposal remained an {{amorphous}} collection of ideas rather than a workable plan.
+      - The protest grew from an {{amorphous}} movement into a national organisation.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: adc3ac71-367d-4ec5-9cdf-40bb7c51a56c
+term: corrugated
+pronunciation: /ˈkɒrəɡeɪtɪd/
+senses:
+  - id: e7598374-93c3-44a4-b98e-c00d57bc7b44
+    pos: adjective
+    definition: Shaped into a repeated pattern of parallel ridges and grooves.
+    examples:
+      - Rain rattled against the {{corrugated}} metal roof.
+      - The glasses were packed in a box made from {{corrugated}} cardboard.
+      - The {{corrugated}} hose bent easily around the corner without collapsing.

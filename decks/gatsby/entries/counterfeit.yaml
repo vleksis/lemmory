@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 9775ed34-9e4a-4178-9b01-44cda3aa8899
+term: counterfeit
+pronunciation: /ˈkaʊntəfɪt/
+senses:
+  - id: b81261b0-7118-451c-92fb-1d96bff6417e
+    pos: adjective
+    definition: Made to look genuine in order to deceive people.
+    examples:
+      - The police discovered a box of {{counterfeit}} banknotes.
+      - He unknowingly bought a {{counterfeit}} watch.
+      - The certificate turned out to be {{counterfeit}}.
+  - id: 372fc7a1-881a-40fe-b1cd-b05ac3729102
+    pos: noun
+    definition: An object made to imitate a genuine one dishonestly.
+    examples:
+      - The painting was exposed as a {{counterfeit}}.
+      - A specialist examined the coin for signs of a {{counterfeit}}.
+      - Fans were turned away when their tickets proved to be {{counterfeits}}.
+  - id: 821a9fe8-01d4-4431-9bd4-d697c2efef14
+    pos: verb
+    definition: To make an imitation of something with the intention of deceiving people.
+    examples:
+      - The gang had been {{counterfeiting}} tickets for major concerts.
+      - Someone attempted to {{counterfeit}} the official seal.
+      - The fraudsters {{counterfeited}} designer handbags and sold them as originals.

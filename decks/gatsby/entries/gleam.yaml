@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4353d3f4-1ae6-42c6-8cfe-66e140e42d8c
+term: gleam
+pronunciation: /ɡliːm/
+senses:
+  - id: a754cea2-1776-44b2-b4cb-a78e0a628965
+    pos: verb
+    definition: To shine with a clear, soft light or reflected brightness.
+    examples:
+      - The polished silver {{gleamed}} on the table.
+      - Her eyes {{gleamed}} with excitement.
+      - Wet leaves {{gleamed}} in the moonlight.
+  - id: f2b4975f-15c5-4391-88a4-e20567488395
+    pos: noun
+    definition: A soft light, reflected brightness, or brief sign of a feeling.
+    examples:
+      - A faint {{gleam}} appeared beneath the door.
+      - There was a mischievous {{gleam}} in his eyes.
+      - The announcement offered a {{gleam}} of hope.

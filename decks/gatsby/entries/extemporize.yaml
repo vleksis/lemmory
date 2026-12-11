@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 82845729-9359-4386-8a3e-985718962cdf
+term: extemporize
+pronunciation: /ɪkˈstempəraɪz/
+senses:
+  - id: 86479f22-981c-4cad-a0e7-b36a907bc10c
+    pos: verb
+    definition: To speak, perform, or produce something without preparing it beforehand.
+    examples:
+      - The speaker had lost her notes and had to {{extemporize}}.
+      - He {{extemporized}} a short tune on the piano.
+      - The actors {{extemporized}} a scene from suggestions made by the audience.

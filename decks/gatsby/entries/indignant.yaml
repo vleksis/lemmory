@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 040108fe-4fb0-48ee-904c-8df36d27b859
+term: indignant
+pronunciation: /ɪnˈdɪɡnənt/
+senses:
+  - id: 8d7898e2-ef46-4bc9-8c32-e31ad92f206d
+    pos: adjective
+    definition: Angry because something seems unfair, insulting, or morally wrong.
+    examples:
+      - She was {{indignant}} at being blamed for a mistake she had reported.
+      - An {{indignant}} letter arrived from a customer who had been charged twice.
+      - The passengers grew {{indignant}} when first-class travellers were allowed to jump the queue.

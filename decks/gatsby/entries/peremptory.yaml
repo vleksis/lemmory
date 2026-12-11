@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: cb11184e-55b7-4458-b82a-f2e288d5187a
+term: peremptory
+pronunciation: /pəˈremptəri/
+senses:
+  - id: 0c7a1799-868e-43b7-afb3-707d2f926827
+    pos: adjective
+    definition: Giving orders in a forceful way that allows no refusal or discussion.
+    examples:
+      - She dismissed the suggestion with a {{peremptory}} wave of her hand.
+      - His {{peremptory}} tone made it clear that the meeting was over.
+      - A {{peremptory}} summons arrived, requiring her to report to headquarters immediately.

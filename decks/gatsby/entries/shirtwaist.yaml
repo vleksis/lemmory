@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: fdf3f63e-c166-438c-a50f-cc024cf335db
+term: shirtwaist
+pronunciation: /ˈʃɜːtweɪst/
+senses:
+  - id: 463a0428-0c69-4c4e-84ff-a498a70139a7
+    pos: noun
+    definition: A woman's blouse styled like a man's shirt, especially in historical clothing.
+    examples:
+      - She wore a white {{shirtwaist}} with a long dark skirt.
+      - The museum displayed a lace-trimmed {{shirtwaist}} from the period.
+      - The seamstress carefully pressed the cotton {{shirtwaist}}.

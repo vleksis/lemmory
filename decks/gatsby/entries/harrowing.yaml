@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 987c2345-232a-4d0c-a3d4-1eb851637c5c
+term: harrowing
+pronunciation: /ˈhærəʊɪŋ/
+senses:
+  - id: e38e6d18-bdc6-4159-b9f3-782ef71418c2
+    pos: adjective
+    definition: Causing intense distress or fear, especially through suffering or danger.
+    examples:
+      - The survivors gave a {{harrowing}} account of the shipwreck.
+      - Waiting for news of the missing child was a {{harrowing}} experience.
+      - The film contains {{harrowing}} footage of animals trapped in the wildfire.

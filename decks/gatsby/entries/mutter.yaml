@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: e33efda9-9677-4cf4-9205-5ab99993d078
+term: mutter
+pronunciation: /ˈmʌtə/
+senses:
+  - id: ff750e25-ecf1-4e90-9f35-d2ac8527a868
+    pos: verb
+    definition: To speak quietly and unclearly, often because of annoyance or embarrassment.
+    examples:
+      - He {{muttered}} a complaint under his breath.
+      - She walked away, {{muttering}} about the delay.
+      - '''It wasn''t my fault,'' he {{muttered}}.'

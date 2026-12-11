@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2b81d239-3aaa-41f7-bccf-26e8d853bc9b
+term: complacent
+pronunciation: /kəmˈpleɪsənt/
+senses:
+  - id: f6ad66c4-4a86-4669-a2c1-a29106280d0e
+    pos: adjective
+    definition: So satisfied with the current situation that possible dangers or improvements are ignored.
+    examples:
+      - Several easy victories had made the champions {{complacent}}.
+      - We cannot become {{complacent}} about safety just because no accidents have occurred.
+      - The old shop grew {{complacent}} about its loyal customers until a competitor opened nearby.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 5a994752-18c0-477c-9725-c18cb28216a2
+term: debauchee
+pronunciation: /ˌdebɔːˈtʃiː/
+senses:
+  - id: 7cc2aa37-0bd6-402d-83ba-0365f1b0a963
+    pos: noun
+    definition: A person who habitually indulges in excessive drinking and sexual pleasure.
+    examples:
+      - The novel portrays the wealthy heir as an ageing {{debauchee}}.
+      - His reputation as a {{debauchee}} troubled the family.
+      - The reformer condemned the court's circle of extravagant {{debauchees}}.

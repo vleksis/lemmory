@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f392f5d4-477f-41a8-8c82-171a19e05e01
+term: laudable
+pronunciation: /ˈlɔːdəbəl/
+senses:
+  - id: d0de01c6-bdcf-4063-9c29-7c53d5f72994
+    pos: adjective
+    definition: Deserving praise because of a good intention, quality, or achievement.
+    examples:
+      - Their efforts to make the museum accessible are {{laudable}}.
+      - She had the {{laudable}} aim of giving every child a chance to learn music.
+      - He showed {{laudable}} restraint by refusing to retaliate.

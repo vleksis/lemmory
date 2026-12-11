@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 76433c9e-49a9-4fd4-88d4-7089a033fed4
+term: pneumatic
+pronunciation: /njuːˈmætɪk/
+senses:
+  - id: 2d4d8b27-f978-4ce7-a8f5-6f15cc243b17
+    pos: adjective
+    definition: Operating by means of compressed air.
+    examples:
+      - The workers used a {{pneumatic}} drill to break up the pavement.
+      - A {{pneumatic}} system opens and closes the bus doors.
+      - Cash once travelled between the shop counters and the office through {{pneumatic}} tubes.
+  - id: af8d1f1c-614c-4199-bc58-8b00b761821d
+    pos: adjective
+    definition: Filled with air, especially to provide cushioning or support.
+    examples:
+      - The bicycle's {{pneumatic}} tyres made the rough road more comfortable.
+      - The rescue team carried a {{pneumatic}} mattress that could be inflated quickly.
+      - A {{pneumatic}} cushion protected the fragile instrument during transport.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 8a175d94-f72c-4662-8137-eb912d931c89
+term: libertine
+pronunciation: /ˈlɪbətiːn/
+senses:
+  - id: 6e372db7-e0c0-4285-a6c5-47c6ac947e80
+    pos: noun
+    definition: A person who pursues sexual pleasure without regard for conventional moral rules.
+    examples:
+      - The aristocrat was notorious as a wealthy {{libertine}}.
+      - The play contrasts a charming {{libertine}} with a strict moralist.
+      - Marriage did little to curb the {{libertine}}'s pursuit of new lovers.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: c749a881-851d-4521-b0dd-cf84d9de0dfe
+term: intimation
+pronunciation: /ˌɪntɪˈmeɪʃən/
+senses:
+  - id: b1280c18-1146-44a2-a59f-1e11b67d6bbd
+    pos: noun
+    definition: An indirect suggestion or early sign that something is true or likely to happen.
+    examples:
+      - Her hesitation was the first {{intimation}} that she might refuse.
+      - The letter contained no {{intimation}} of the trouble that followed.
+      - The first snowdrops were a welcome {{intimation}} of spring.

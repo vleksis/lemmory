@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 417431e5-2da6-4885-a758-4137dac9644e
+term: apathetic
+pronunciation: /ˌæpəˈθetɪk/
+senses:
+  - id: e000bf2f-b74f-4c30-9d21-6c5b54f04006
+    pos: adjective
+    definition: Showing little interest, enthusiasm, or concern.
+    examples:
+      - The audience seemed {{apathetic}} until the final speaker arrived.
+      - He became increasingly {{apathetic}} about work after the reorganisation.
+      - The campaign struggled to engage {{apathetic}} voters.

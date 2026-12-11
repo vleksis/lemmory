@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ba682d27-db05-468b-9371-0a5618e6597f
+term: anticlimax
+pronunciation: /ˌæntiˈklaɪmæks/
+senses:
+  - id: 82d66824-8f98-4f72-952b-dd613c6e97a7
+    pos: noun
+    definition: A disappointing ending or event after excitement or high expectations.
+    examples:
+      - The final episode was an {{anticlimax}} after such a gripping series.
+      - After months of preparation, the brief ceremony felt like an {{anticlimax}}.
+      - Their long-awaited reunion ended in a disappointing {{anticlimax}}.

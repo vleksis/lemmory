@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b0686b1a-82b5-47ac-96b4-07d82bb15828
+term: inviolate
+pronunciation: /ɪnˈvaɪələt/
+senses:
+  - id: ce9df87f-f00f-4120-b796-389995368578
+    pos: adjective
+    definition: Kept safe from damage, interference, or violation.
+    examples:
+      - The ancient burial chamber had remained {{inviolate}} for centuries.
+      - She considered the privacy of her diary {{inviolate}}.
+      - Even during the emergency, the right to a fair hearing was held {{inviolate}}.

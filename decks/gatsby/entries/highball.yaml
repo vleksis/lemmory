@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 2476a4d6-cd49-4857-856c-d25b206c07a6
+term: highball
+pronunciation: /ˈhaɪbɔːl/
+senses:
+  - id: b209755f-65a7-4fb6-9b20-d7c3788c5e69
+    pos: noun
+    definition: An alcoholic drink made with a spirit and a larger amount of a non-alcoholic mixer.
+    examples:
+      - He ordered a whisky {{highball}} with plenty of ice.
+      - The waiter carried a tray of {{highballs}} onto the terrace.
+      - She stirred her {{highball}} with a long silver spoon.

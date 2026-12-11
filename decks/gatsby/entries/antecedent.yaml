@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 00f724a6-a244-4486-b2d7-7e33a227ae52
+term: antecedent
+pronunciation: /ˌæntɪˈsiːdənt/
+senses:
+  - id: 7ff85c78-15dd-48f4-860a-c259298484e3
+    pos: noun
+    definition: An earlier event or condition that helps explain something later.
+    examples:
+      - The dispute had its {{antecedents}} in an earlier boundary agreement.
+      - She examined the historical {{antecedents}} of the reform.
+      - The psychologist asked about the {{antecedents}} of each outburst.
+  - id: c031f404-74e9-4cb4-a52d-e4567021e996
+    pos: noun
+    definition: The word or phrase that a pronoun refers back to.
+    examples:
+      - In this sentence, 'Maria' is the {{antecedent}} of 'she'.
+      - The pronoun's {{antecedent}} is unclear in the opening paragraph.
+      - Sometimes an entire clause serves as a pronoun's {{antecedent}}.
+  - id: 470eb904-69e5-4b4f-8f34-5cb29e287d44
+    pos: noun
+    definition: A person's family background or earlier life, usually discussed in the plural.
+    examples:
+      - Little was known about his {{antecedents}} before he arrived.
+      - The biographer traced her family {{antecedents}} to a coastal village.
+      - Her aristocratic {{antecedents}} did little to prepare her for life on a farm.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4bf3ff64-53f9-4a47-bfb5-9dbeffa864f9
+term: halt
+pronunciation: /hɔːlt/
+senses:
+  - id: baa18036-5a93-4350-9f9a-db3ecc8c2ead
+    pos: verb
+    definition: To stop moving or progressing, or cause something to stop.
+    examples:
+      - The soldiers {{halted}} at the edge of the forest.
+      - A shortage of materials {{halted}} work on the bridge.
+      - The new measures are intended to {{halt}} the spread of the disease.
+  - id: 047755aa-8981-42c4-a9f0-6a214c0dc7a8
+    pos: noun
+    definition: A stop in movement, activity, or progress.
+    examples:
+      - The bus came to an abrupt {{halt}} outside the station.
+      - The union called for a {{halt}} to compulsory redundancies.
+      - Production ground to a {{halt}} when the main generator failed.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 81e9bf63-332d-40f5-8108-32a993a8bf88
+term: impassioned
+pronunciation: /ɪmˈpæʃənd/
+senses:
+  - id: 0629f5ab-7a06-4c7d-8832-9c979130b396
+    pos: adjective
+    definition: Expressing strong and deeply felt emotion.
+    examples:
+      - She made an {{impassioned}} appeal for help.
+      - The violinist gave an {{impassioned}} performance of the final movement.
+      - The letter was an {{impassioned}} defence of artistic freedom.

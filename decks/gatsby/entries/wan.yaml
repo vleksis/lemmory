@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 0c021b7f-1214-4fc4-a86e-19899663d0cd
+term: wan
+pronunciation: /wɒn/
+senses:
+  - id: acd4b6af-530b-49b3-98be-094b87bec425
+    pos: adjective
+    definition: Pale and weak in appearance, often because of illness, tiredness, or worry.
+    examples:
+      - He looked {{wan}} after spending the night at the hospital.
+      - The portrait shows a {{wan}} young woman beside a bright bowl of flowers.
+      - Her face grew {{wan}} as she waited for news of the missing climbers.
+  - id: f9f377d5-772d-48b8-a22d-8f9bb1f14fe2
+    pos: adjective
+    definition: Showing little energy, confidence, or enthusiasm.
+    examples:
+      - She offered a {{wan}} smile but said nothing.
+      - His {{wan}} attempt at a joke failed to lighten the mood.
+      - The critics offered only {{wan}} praise for what had been billed as the film of the year.

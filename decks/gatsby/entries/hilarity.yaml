@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6327e062-9aa5-4ae2-96c0-d669ec371074
+term: hilarity
+pronunciation: /hɪˈlærəti/
+senses:
+  - id: f5cab2c4-1f3a-49df-a5b3-d7206b54baab
+    pos: noun
+    definition: Great amusement expressed through laughter.
+    examples:
+      - The mistake caused general {{hilarity}}.
+      - His account of the journey produced more {{hilarity}} than sympathy.
+      - The mood swung abruptly from {{hilarity}} to embarrassment when the director walked in.

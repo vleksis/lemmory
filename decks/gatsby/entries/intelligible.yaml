@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: cbfc6c8c-e8d9-4ab1-955f-a97e7bed29f5
+term: intelligible
+pronunciation: /ɪnˈtelɪdʒəbəl/
+senses:
+  - id: 4c3e55a4-80c4-456f-ad9a-c7e1f798c8f7
+    pos: adjective
+    definition: Clear enough to be understood.
+    examples:
+      - His voice was faint but still {{intelligible}} over the telephone.
+      - The leaflet explains the procedure in language {{intelligible}} to a child.
+      - The scattered notes formed an {{intelligible}} account once we put them in date order.

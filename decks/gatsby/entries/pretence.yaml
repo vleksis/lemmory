@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 657e477e-9bab-4714-9074-02c343a10d9f
+term: pretence
+pronunciation: /prɪˈtens/
+senses:
+  - id: bd969024-6acb-48e5-a32a-350ca066f507
+    pos: noun
+    definition: An attempt to make something false appear true, or to hide what you really feel or intend.
+    examples:
+      - She maintained a {{pretence}} of indifference throughout the conversation.
+      - He gained entry under the {{pretence}} of checking the electricity meter.
+      - The children kept up the {{pretence}} of running a restaurant until it was time for bed.
+  - id: d08b0629-4571-49b9-89e6-4518269a44f2
+    pos: noun
+    definition: Behaviour intended to make someone seem more important or impressive than they are.
+    examples:
+      - Her warmth and complete lack of {{pretence}} put the guests at ease.
+      - Beneath all his {{pretence}}, he was frightened of being judged ordinary.
+      - His expensive clothes were part of an elaborate {{pretence}} of sophistication.

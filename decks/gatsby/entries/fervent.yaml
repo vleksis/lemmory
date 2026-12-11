@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 0ff75902-09c0-4f8a-9b6f-d9b5756ce6eb
+term: fervent
+pronunciation: /ˈfɜːvənt/
+senses:
+  - id: da4573bc-4dcb-45bd-9e1b-99bc690bc120
+    pos: adjective
+    definition: Showing or felt with very strong belief, enthusiasm, or emotion.
+    examples:
+      - She remained a {{fervent}} supporter of the campaign long after others lost interest.
+      - He whispered a {{fervent}} prayer as the rescue boat approached.
+      - Their {{fervent}} hope was that the missing letters would finally explain her disappearance.

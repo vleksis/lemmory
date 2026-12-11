@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 68e2967d-8de8-4168-8cb7-e2106e1b5f9d
+term: discern
+pronunciation: /dɪˈsɜːn/
+senses:
+  - id: 0c9ca3bd-8fe2-4266-9d07-83d9220db342
+    pos: verb
+    definition: To notice or make out something that is difficult to see or hear clearly.
+    examples:
+      - Through the fog, I could just {{discern}} the outline of a boat.
+      - She {{discerned}} a faint tapping beneath the sound of the rain.
+      - Under the magnifying glass, she could {{discern}} tiny letters engraved on the ring.
+  - id: 27df14b1-8f62-413f-b6c8-5fb66b2cfb60
+    pos: verb
+    definition: To recognise or understand a difference, meaning, or pattern through careful thought.
+    examples:
+      - It was difficult to {{discern}} his real motive for offering help.
+      - Experienced readers can {{discern}} subtle changes in the narrator's attitude.
+      - It is difficult to {{discern}} any consistent pattern in the results. # Похож на другой пример

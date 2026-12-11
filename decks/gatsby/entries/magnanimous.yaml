@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d1bfe2ca-90d2-40dc-89a7-4c48609197e3
+term: magnanimous
+pronunciation: /mæɡˈnænɪməs/
+senses:
+  - id: 87284ba8-ae0c-4031-b9d2-9b6912945c4b
+    pos: adjective
+    definition: Generous and forgiving, especially towards a rival or someone less powerful.
+    examples:
+      - She was {{magnanimous}} in victory and praised her opponent's skill.
+      - It was {{magnanimous}} of him to forgive the debt without being asked.
+      - She made a {{magnanimous}} gesture by inviting her fiercest critic to help plan the exhibition.

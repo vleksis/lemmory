@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: df9cff17-331c-4c7d-8fb4-be9519c4b3ae
+term: rustle
+pronunciation: /ˈrʌsəl/
+senses:
+  - id: 1d44c95e-de22-4b46-af1b-17011aba9f6f
+    pos: verb
+    definition: To make a soft, dry sound as things move or brush together.
+    examples:
+      - Leaves {{rustled}} beneath our feet.
+      - She {{rustled}} the pages while searching for the letter.
+      - A small animal {{rustled}} in the undergrowth.
+  - id: 3ec6abd2-9e19-4479-90cf-fe74e0a5fa50
+    pos: noun
+    definition: A soft, dry sound caused by movement or rubbing.
+    examples:
+      - The {{rustle}} of paper broke the silence.
+      - We heard a faint {{rustle}} behind the hedge.
+      - Her dress moved with a gentle {{rustle}}.

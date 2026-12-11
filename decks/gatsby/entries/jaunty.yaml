@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 62b562eb-e0d0-48f1-a5e1-a3c4b431fef6
+term: jaunty
+pronunciation: /ˈdʒɔːnti/
+senses:
+  - id: 4cc5ee99-2a17-46aa-bd0a-9dcb72d93dfa
+    pos: adjective
+    definition: Cheerful, lively, and confident in manner, movement, or appearance.
+    examples:
+      - A {{jaunty}} tune drifted from the open window.
+      - He approached the interview with a {{jaunty}} smile that hid his nerves.
+      - He set his cap at a {{jaunty}} angle before stepping out.

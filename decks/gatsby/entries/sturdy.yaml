@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 751dfc0b-cc97-458f-b7b3-6a3e93b373dc
+term: sturdy
+pronunciation: /ˈstɜːdi/
+senses:
+  - id: a9955070-7d22-4fae-b0cc-46482c1d09d0
+    pos: adjective
+    definition: Strongly built and able to withstand strain or rough use.
+    examples:
+      - Choose {{sturdy}} boots if you plan to walk over the rocks.
+      - The child was small but {{sturdy}} enough to carry the heavy basket.
+      - A {{sturdy}} wooden frame supports the greenhouse roof.

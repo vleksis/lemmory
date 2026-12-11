@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 54d1fca6-88de-498c-a90d-863ce15cf69c
+term: procession
+pronunciation: /prəˈseʃən/
+senses:
+  - id: db182515-c10e-4966-9dd0-668f9463b771
+    pos: noun
+    definition: A line of people or vehicles moving together, often as part of a ceremony.
+    examples:
+      - The wedding {{procession}} moved slowly through the village.
+      - Mourners followed the hearse in a silent {{procession}}.
+      - Children carrying paper lanterns formed a {{procession}} behind the musicians.
+  - id: a1abb235-0098-49b6-96df-3e260182ebd3
+    pos: noun
+    definition: A continuous series of people or things arriving or appearing one after another.
+    examples:
+      - A steady {{procession}} of delivery vans passed the office window.
+      - Her holiday became a {{procession}} of crowded museums and expensive restaurants.
+      - The club went through a {{procession}} of managers without winning a single trophy.

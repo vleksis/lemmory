@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 3b7d3cec-5900-4e50-9283-9a46a8059151
+term: pigsty
+pronunciation: /ˈpɪɡstaɪ/
+senses:
+  - id: 33cd9e71-a5b7-41d5-a1f4-b7eb19d02746
+    pos: noun
+    definition: A pen or small building in which pigs are kept.
+    examples:
+      - The farmer cleaned the {{pigsty}} before bringing in fresh bedding.
+      - Two piglets were sleeping in the corner of the {{pigsty}}.
+      - The farmer repaired the roof of the old {{pigsty}}.
+  - id: c0fb67e2-31a5-4635-bdc1-84a624d326fa
+    pos: noun
+    definition: An extremely dirty or untidy place.
+    examples:
+      - Your bedroom looks like a {{pigsty}}.
+      - They left the shared kitchen in such a state that it resembled a {{pigsty}}.
+      - I refuse to work in this {{pigsty}} until someone clears the tools off the floor.

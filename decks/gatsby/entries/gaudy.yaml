@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 78d6b030-d622-45c3-bbbd-64d2d7277719
+term: gaudy
+pronunciation: /ˈɡɔːdi/
+senses:
+  - id: 12a437e2-54e5-43a9-9cc1-965977680351
+    pos: adjective
+    definition: So brightly coloured or heavily decorated that it looks unattractive or lacking in taste.
+    examples:
+      - A {{gaudy}} plastic sign spoiled the entrance to the old hotel.
+      - He arrived in a {{gaudy}} jacket covered with gold stars.
+      - She rejected the first book cover as too {{gaudy}} for a serious historical novel.

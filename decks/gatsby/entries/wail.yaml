@@ -1,0 +1,26 @@
+schema: vocabulary/v1
+id: 84792775-ed54-49ff-963c-180d3323c870
+term: wail
+pronunciation: /weɪl/
+senses:
+  - id: 02dec884-ea80-4763-8982-e4e55c835da0
+    pos: verb
+    definition: To make a long, high cry or sound, often because of grief or pain.
+    examples:
+      - The baby {{wailed}} as the nurse lifted him from the cot.
+      - Sirens {{wailed}} in the streets below.
+      - Mourners {{wailed}} as the coffin was carried through the village.
+  - id: f90cec5d-222e-46a4-b5d0-a2e40ddb4e23
+    pos: verb
+    definition: To complain loudly in a distressed or exaggerated way.
+    examples:
+      - '''It isn''t fair!'' he {{wailed}} when he saw the result.'
+      - She {{wailed}} that she would never finish the assignment in time.
+      - '''My dress is ruined!'' she {{wailed}}, pointing at the splash of red wine.'
+  - id: 2f8bfda3-c6ad-4459-aa28-88ba64d0c464
+    pos: noun
+    definition: A long, high cry or sound expressing distress or resembling such a cry.
+    examples:
+      - A sudden {{wail}} came from the room upstairs.
+      - We heard the distant {{wail}} of an ambulance.
+      - The guitar solo rose to a piercing {{wail}} before the band fell silent.

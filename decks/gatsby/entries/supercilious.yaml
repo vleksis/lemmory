@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 35853555-e2b8-42f7-bdf6-364db47633a0
+term: supercilious
+pronunciation: /ˌsuːpəˈsɪliəs/
+senses:
+  - id: 1bd27367-365c-4907-b8f0-31f7c7bdf514
+    pos: adjective
+    definition: Behaving as though you are better or more important than other people.
+    examples:
+      - The waiter gave our muddy boots a {{supercilious}} glance.
+      - Her {{supercilious}} manner made the new employees reluctant to ask questions.
+      - He dismissed their ambitions with a {{supercilious}} laugh.
