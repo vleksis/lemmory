@@ -49,6 +49,8 @@
     statix.enable = true;
 
     yamllint.enable = true;
+    # markdown
+    rumdl.enable = true;
 
     gitleaks.enable = true;
     check-merge-conflicts = {

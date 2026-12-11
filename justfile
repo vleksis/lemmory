@@ -26,9 +26,13 @@ fmt-rust:
 fmt-just:
     just --fmt
 
+# Format Markdown files
+fmt-md:
+    rumdl fmt .
+
 # Format the codebase
 [parallel]
-fmt: fmt-rust fmt-just
+fmt: fmt-rust fmt-just fmt-md
 
 # ---------------------------------------------------------------------------- #
 #                                    CHECKS                                    #
@@ -39,9 +43,9 @@ check-format:
     prek run rustfmt --all-files
     just --fmt --check
 
-# Lint Rust and YAML
+# Lint Rust, YAML, and Markdown
 check-lint:
-    prek run clippy yamllint --all-files
+    prek run clippy yamllint rumdl --all-files
 
 # Run all Git hooks without modifying files
 check-hooks:
