@@ -48,7 +48,10 @@
     deadnix.enable = true;
     statix.enable = true;
 
-    yamllint.enable = true;
+    yamllint = {
+      enable = true;
+      files = "^decks/";
+    };
     # markdown
     rumdl.enable = true;
 
