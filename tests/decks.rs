@@ -1,9 +1,23 @@
+use std::path::Path;
+
 use assert_cmd::Command;
 use assert_cmd::cargo::cargo_bin_cmd;
 
 #[track_caller]
 pub fn cli() -> Command {
     cargo_bin_cmd!("lemmory")
+}
+
+#[test]
+fn published_decks_are_valid() {
+    let decks = Path::new(env!("CARGO_MANIFEST_DIR")).join("decks");
+
+    cli()
+        .arg("validate")
+        .arg("-r")
+        .arg(decks)
+        .assert()
+        .success();
 }
 
 #[test]
