@@ -212,4 +212,8 @@ pub enum Pos {
     Verb,
     Adverb,
     Adjective,
+    Pronoun,
+    Conjunction,
+    Preposition,
+    Numeral,
 }
