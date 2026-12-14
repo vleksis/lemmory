@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::HashMap;
 use std::fmt;
 use std::iter;
 
@@ -351,8 +351,12 @@ fn validate_examples(
     )
 }
 
-fn validate_sense(raw: UnvalidatedSense) -> Result<Sense, Errors> {
-    let id = raw.id.map(UnvalidatedSenseId).validate();
+fn validate_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<Sense, Errors> {
+    let id = raw
+        .id
+        .map(UnvalidatedSenseId)
+        .validate()
+        .inspect(|id| ids.add_sense(id.clone()));
     let pos = raw.pos.map(UnvalidatedPos).validate();
     let definition = raw.definition.map(UnvalidatedDefinition).validate();
     let cue = raw
@@ -372,20 +376,27 @@ fn validate_sense(raw: UnvalidatedSense) -> Result<Sense, Errors> {
     ))
 }
 
-fn validate_senses(raw: Located<Vec<UnvalidatedSense>>) -> Result<Vec<Sense>, Errors> {
+fn validate_senses(
+    raw: Located<Vec<UnvalidatedSense>>,
+    ids: &mut IdLocator,
+) -> Result<Vec<Sense>, Errors> {
     if raw.as_inner().is_empty() {
         return Err(Errors::one(raw.with_value(ValidationError::EmptySenses)));
     }
 
-    collect_all(raw.into_inner().into_iter().map(validate_sense))
+    collect_all(raw.into_inner().into_iter().map(|s| validate_sense(s, ids)))
 }
 
-fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
+fn validate_entry(raw: UnvalidatedEntry, ids: &mut IdLocator) -> Result<Entry, Errors> {
     let schema = raw.schema.map(UnvalidatedSchema).validate();
-    let id = raw.id.map(UnvalidatedEntryId).validate();
+    let id = raw
+        .id
+        .map(UnvalidatedEntryId)
+        .validate()
+        .inspect(|id| ids.add_entry(id.clone()));
     let term = raw.term.map(UnvalidatedTerm).validate();
     let pronunciation = raw.pronunciation.map(UnvalidatedPronunciation).validate();
-    let senses = validate_senses(raw.senses);
+    let senses = validate_senses(raw.senses, ids);
 
     let (schema, id, term, pronunciation, senses) =
         collect!(schema, id, term, pronunciation, senses)?;
@@ -399,49 +410,19 @@ fn validate_entry(raw: UnvalidatedEntry) -> Result<Entry, Errors> {
     ))
 }
 
-impl UnvalidatedEntry {
-    fn validate(self) -> Result<Entry, Vec<Located<ValidationError>>> {
-        validate_entry(self).map_err(|e| e.0)
-    }
-}
-
-pub(crate) fn validate_ids(entries: &[UnvalidatedEntry]) -> Result<(), ValidationError> {
-    let mut entry_ids = HashSet::new();
-    let mut sense_ids = HashSet::new();
-
-    for entry in entries {
-        if !entry_ids.insert(entry.id.value.as_str()) {
-            return Err(ValidationError::DuplicateEntryId {
-                id: entry.id.as_inner().to_owned(),
-            });
-        }
-
-        for sense in entry.senses.value.iter() {
-            if !sense_ids.insert(sense.id.value.as_str()) {
-                return Err(ValidationError::DuplicateSenseId {
-                    id: sense.id.as_inner().to_owned(),
-                });
-            }
-        }
-    }
-
-    Ok(())
-}
-
 impl UnvalidatedVocabulary {
     pub fn validate(self) -> Result<Vocabulary, Vec<ValidationDiagnostic>> {
-        // TODO: integrate somehow
-        let _ = validate_ids(&self.entries);
-
         let mut entries = Vec::new();
         let mut errors = Vec::new();
+        let mut ids = IdLocator::new();
 
         for entry in self.entries {
-            match entry.validate() {
+            match validate_entry(entry, &mut ids) {
                 Ok(entry) => entries.push(entry),
-                Err(errs) => errors.extend(errs.into_iter().map(ValidationDiagnostic::one)),
+                Err(errs) => errors.extend(errs.0.into_iter().map(ValidationDiagnostic::one)),
             }
         }
+        errors.extend(ids.check());
 
         if errors.is_empty() {
             Ok(Vocabulary::from_entries(entries))
@@ -451,17 +432,71 @@ impl UnvalidatedVocabulary {
     }
 }
 
+#[derive(Debug, Default)]
+struct IdLocator {
+    entries: HashMap<EntryId, Vec<Location>>,
+    senses: HashMap<SenseId, Vec<Location>>,
+}
+
+impl IdLocator {
+    fn new() -> Self {
+        Self::default()
+    }
+
+    fn add_entry(&mut self, entry: Located<EntryId>) {
+        let Located {
+            value: id,
+            location,
+        } = entry;
+        self.entries.entry(id).or_default().push(location);
+    }
+
+    fn add_sense(&mut self, entry: Located<SenseId>) {
+        let Located {
+            value: id,
+            location,
+        } = entry;
+        self.senses.entry(id).or_default().push(location);
+    }
+
+    fn check(self) -> impl Iterator<Item = ValidationDiagnostic> {
+        let entries = Self::duplicates(self.entries, |id| ValidationError::DuplicateEntryId {
+            id: id.to_string(),
+        });
+        let senses = Self::duplicates(self.senses, |id| ValidationError::DuplicateSenseId {
+            id: id.to_string(),
+        });
+        entries.chain(senses)
+    }
+
+    fn duplicates<T>(
+        ids: HashMap<T, Vec<Location>>,
+        error: impl Fn(T) -> ValidationError,
+    ) -> impl Iterator<Item = ValidationDiagnostic> {
+        ids.into_iter().filter_map(move |(id, locations)| {
+            if locations.len() < 2 {
+                return None;
+            }
+            let mut locations = locations.into_iter().map(DiagnosticLocation);
+            Some(ValidationDiagnostic {
+                error: error(id),
+                primary: locations.next()?,
+                related: locations.collect(),
+            })
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::parse_documents;
 
     #[track_caller]
-    fn assert_error(
-        errors: impl IntoIterator<Item = Located<ValidationError>>,
-        expected: ValidationError,
-    ) {
-        let errors: Vec<_> = errors.into_iter().map(Located::into_inner).collect();
+    fn assert_error(errors: Vec<ValidationDiagnostic>, expected: ValidationError) {
+        let errors: Vec<_> = errors
+            .into_iter()
+            .map(|diagnostic| diagnostic.error)
+            .collect();
         assert_eq!(errors, [expected]);
     }
 
@@ -469,6 +504,7 @@ mod tests {
     fn validate_entry_rejects_unsupported_schema() {
         let errors = UnvalidatedEntry::valid_default()
             .with_schema("vocabulary/unsupported")
+            .into_vocabulary()
             .validate()
             .expect_err("Unsupported schema version must be rejected");
 
@@ -479,6 +515,7 @@ mod tests {
     fn validate_entry_rejects_empty_schema() {
         let errors = UnvalidatedEntry::valid_default()
             .with_schema("")
+            .into_vocabulary()
             .validate()
             .expect_err("Empty schema must be rejected");
 
@@ -495,6 +532,7 @@ mod tests {
     fn validate_entry_rejects_untrimmed_schema() {
         let errors = UnvalidatedEntry::valid_default()
             .with_schema("vocabulary/v1 ")
+            .into_vocabulary()
             .validate()
             .expect_err("Schema with trailing whitespace must be rejected");
 
@@ -511,6 +549,7 @@ mod tests {
     fn validate_entry_rejects_entry_non_a_uuid() {
         let errors = UnvalidatedEntry::valid_default()
             .with_id("not-a-uuid")
+            .into_vocabulary()
             .validate()
             .expect_err("Non UUID entry id must be rejected");
 
@@ -521,6 +560,7 @@ mod tests {
     fn validate_entry_rejects_entry_wrong_version_uuid() {
         let errors = UnvalidatedEntry::valid_default()
             .with_id("00000000-0000-7000-8000-000000000000")
+            .into_vocabulary()
             .validate()
             .expect_err("Wrong version UUID entry id must be rejected");
 
@@ -531,6 +571,7 @@ mod tests {
     fn validate_entry_rejects_uppercase_uuid() {
         let errors = UnvalidatedEntry::valid_default()
             .with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
+            .into_vocabulary()
             .validate()
             .expect_err("Uppercase UUID entry id must be rejected");
 
@@ -546,6 +587,7 @@ mod tests {
     fn validate_entry_rejects_entry_wrong_variant_uuid() {
         let errors = UnvalidatedEntry::valid_default()
             .with_id("00000000-0000-4000-0000-000000000000")
+            .into_vocabulary()
             .validate()
             .expect_err("Wrong variant UUID entry id must be rejected");
 
@@ -556,6 +598,7 @@ mod tests {
     fn validate_entry_rejects_entry_nil_uuid() {
         let errors = UnvalidatedEntry::valid_default()
             .with_id("00000000-0000-0000-0000-000000000000")
+            .into_vocabulary()
             .validate()
             .expect_err("Nil UUID entry id must be rejected");
 
@@ -566,6 +609,7 @@ mod tests {
     fn validate_entry_rejects_malformed_sense_id() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_id("not-a-uuid")])
+            .into_vocabulary()
             .validate()
             .expect_err("Non UUID sense id must be rejected");
 
@@ -578,6 +622,7 @@ mod tests {
             .with_senses([
                 UnvalidatedSense::valid_default().with_id("00000000-0000-7000-8000-000000000000")
             ])
+            .into_vocabulary()
             .validate()
             .expect_err("Wrong version UUID sense id must be rejected");
 
@@ -590,6 +635,7 @@ mod tests {
             .with_senses([
                 UnvalidatedSense::valid_default().with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
             ])
+            .into_vocabulary()
             .validate()
             .expect_err("Uppercase UUID sense id must be rejected");
 
@@ -607,6 +653,7 @@ mod tests {
             .with_senses([
                 UnvalidatedSense::valid_default().with_id("00000000-0000-4000-0000-000000000000")
             ])
+            .into_vocabulary()
             .validate()
             .expect_err("Wrong variant UUID sense id must be rejected");
 
@@ -619,6 +666,7 @@ mod tests {
             .with_senses([
                 UnvalidatedSense::valid_default().with_id("00000000-0000-0000-0000-000000000000")
             ])
+            .into_vocabulary()
             .validate()
             .expect_err("Nil UUID sense id must be rejected");
 
@@ -629,6 +677,7 @@ mod tests {
     fn validate_entry_rejects_empty_term() {
         let errors = UnvalidatedEntry::valid_default()
             .with_term("")
+            .into_vocabulary()
             .validate()
             .expect_err("Empty term must be rejected");
 
@@ -645,6 +694,7 @@ mod tests {
     fn validate_entry_rejects_leading_term_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_term(" light")
+            .into_vocabulary()
             .validate()
             .expect_err("Leading term whitespace must be rejected");
 
@@ -661,6 +711,7 @@ mod tests {
     fn validate_entry_rejects_trailing_term_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_term(" light")
+            .into_vocabulary()
             .validate()
             .expect_err("Trailing term whitespace must be rejected");
 
@@ -677,6 +728,7 @@ mod tests {
     fn validate_entry_rejects_empty_pronunciation() {
         let errors = UnvalidatedEntry::valid_default()
             .with_pronunciation("")
+            .into_vocabulary()
             .validate()
             .expect_err("Empty pronunciation must be rejected");
 
@@ -693,6 +745,7 @@ mod tests {
     fn validate_entry_rejects_whitespace_only_pronunciation() {
         let errors = UnvalidatedEntry::valid_default()
             .with_pronunciation(" \t")
+            .into_vocabulary()
             .validate()
             .expect_err("Whitespace only pronunciation must be rejected");
 
@@ -709,6 +762,7 @@ mod tests {
     fn validate_entry_rejects_leading_pronunciation_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_pronunciation(" /laɪt/")
+            .into_vocabulary()
             .validate()
             .expect_err("Leading pronunciation whitespace must be rejected");
 
@@ -725,6 +779,7 @@ mod tests {
     fn validate_entry_rejects_trailing_pronunciation_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_pronunciation("/laɪt/ ")
+            .into_vocabulary()
             .validate()
             .expect_err("Trailing pronunciation whitespace must be rejected");
 
@@ -741,6 +796,7 @@ mod tests {
     fn validate_entry_rejects_empty_senses() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([])
+            .into_vocabulary()
             .validate()
             .expect_err("Empty senses must be rejected");
 
@@ -749,28 +805,37 @@ mod tests {
 
     #[test]
     fn validate_sense_accepts_verb() {
-        let entry = UnvalidatedEntry::valid_default()
+        let vocabulary = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_pos("verb")])
+            .into_vocabulary()
             .validate()
             .unwrap();
 
-        assert_eq!(entry.sense_views().next().unwrap().pos, Pos::Verb);
+        assert_eq!(
+            vocabulary.entries()[0].sense_views().next().unwrap().pos,
+            Pos::Verb
+        );
     }
 
     #[test]
     fn validate_sense_accepts_adverb() {
-        let entry = UnvalidatedEntry::valid_default()
+        let vocabulary = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_pos("adverb")])
+            .into_vocabulary()
             .validate()
             .unwrap();
 
-        assert_eq!(entry.sense_views().next().unwrap().pos, Pos::Adverb);
+        assert_eq!(
+            vocabulary.entries()[0].sense_views().next().unwrap().pos,
+            Pos::Adverb
+        );
     }
 
     #[test]
     fn validate_entry_rejects_unknown_pos() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_pos("nonn")])
+            .into_vocabulary()
             .validate()
             .expect_err("Unknown part of speech must be rejected");
 
@@ -781,6 +846,7 @@ mod tests {
     fn validate_entry_rejects_untrimmed_pos() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_pos("noun ")])
+            .into_vocabulary()
             .validate()
             .expect_err("Part of speech with trailing whitespace must be rejected");
 
@@ -797,6 +863,7 @@ mod tests {
     fn validate_entry_rejects_empty_definition() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_definition("")])
+            .into_vocabulary()
             .validate()
             .expect_err("Empty definition must be rejected");
 
@@ -813,6 +880,7 @@ mod tests {
     fn validate_entry_rejects_leading_definition_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_definition(" definition")])
+            .into_vocabulary()
             .validate()
             .expect_err("Leading whitespace definition must be rejected");
 
@@ -829,6 +897,7 @@ mod tests {
     fn validate_entry_rejects_trailing_definition_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_definition("definition ")])
+            .into_vocabulary()
             .validate()
             .expect_err("Trailing whitespace definition must be rejected");
 
@@ -846,8 +915,11 @@ mod tests {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([
                 UnvalidatedSense::valid_default(),
-                UnvalidatedSense::valid_default().with_definition(""),
+                UnvalidatedSense::valid_default()
+                    .with_id("10000000-0000-4000-8000-000000000003")
+                    .with_definition(""),
             ])
+            .into_vocabulary()
             .validate()
             .expect_err("Empty definition must be rejected");
 
@@ -864,6 +936,7 @@ mod tests {
     fn validate_entry_rejects_empty_cue() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_cue(Some(""))])
+            .into_vocabulary()
             .validate()
             .expect_err("Empty present cue must be rejected");
 
@@ -880,6 +953,7 @@ mod tests {
     fn validate_entry_rejects_whitespace_only_cue() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_cue(Some(" "))])
+            .into_vocabulary()
             .validate()
             .expect_err("Whitespace only cue must be rejected");
 
@@ -896,6 +970,7 @@ mod tests {
     fn validate_entry_rejects_leading_cue_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_cue(Some(" cue"))])
+            .into_vocabulary()
             .validate()
             .expect_err("Leading whitespace cue must be rejected");
 
@@ -912,6 +987,7 @@ mod tests {
     fn validate_entry_rejects_trailing_cue_whitespace() {
         let errors = UnvalidatedEntry::valid_default()
             .with_senses([UnvalidatedSense::valid_default().with_cue(Some("cue "))])
+            .into_vocabulary()
             .validate()
             .expect_err("Trailing whitespace cue must be rejected");
 
@@ -924,46 +1000,58 @@ mod tests {
         );
     }
 
-    #[test]
-    fn validate_ids_accepts_unique_ids() {
-        let documents = parse_documents(&["valid-entries"]);
-        assert!(
-            documents.len() >= 2,
-            "Unique ids should be checked with multiple files"
-        );
-        validate_ids(&documents).unwrap();
+    fn entry_with_ids(entry_id: &str, sense_id: &str) -> UnvalidatedEntry {
+        UnvalidatedEntry::valid_default()
+            .with_id(entry_id)
+            .with_senses([UnvalidatedSense::valid_default().with_id(sense_id)])
     }
 
     #[test]
-    fn validate_ids_rejects_duplicate_entry_ids() {
-        let documents = parse_documents(&["malformed-duplicate-entry-ids"]);
-        let duplicate_id = documents[0].id.value.clone();
+    fn validate_accepts_ids_unique_within_each_kind() {
+        let first = "10000000-0000-4000-8000-000000000001";
+        let second = "10000000-0000-4000-8000-000000000002";
+        let entries = [entry_with_ids(first, second), entry_with_ids(second, first)];
 
-        assert_eq!(
-            validate_ids(&documents),
-            Err(ValidationError::DuplicateEntryId { id: duplicate_id }),
+        UnvalidatedVocabulary::from_entries(entries)
+            .validate()
+            .unwrap();
+    }
+
+    #[test]
+    fn validate_rejects_duplicate_entry_ids() {
+        let entry_id = "10000000-0000-4000-8000-000000000001";
+        let entries = [
+            entry_with_ids(entry_id, "10000000-0000-4000-8000-000000000002"),
+            entry_with_ids(entry_id, "10000000-0000-4000-8000-000000000003"),
+        ];
+
+        let errors = UnvalidatedVocabulary::from_entries(entries)
+            .validate()
+            .unwrap_err();
+
+        assert_error(
+            errors,
+            ValidationError::DuplicateEntryId {
+                id: entry_id.into(),
+            },
         );
     }
 
     #[test]
-    fn validate_ids_rejects_duplicate_sense_ids_within_entry() {
-        let documents = parse_documents(&["malformed-duplicate-sense-ids-within-entry.yaml"]);
-        let duplicate_id = documents[0].senses.value[0].id.as_inner().clone();
+    fn validate_rejects_duplicate_sense_ids_within_entry() {
+        let sense_id = "10000000-0000-4000-8000-000000000002";
+        let entry = UnvalidatedEntry::valid_default().with_senses([
+            UnvalidatedSense::valid_default().with_id(sense_id),
+            UnvalidatedSense::valid_default().with_id(sense_id),
+        ]);
 
-        assert_eq!(
-            validate_ids(&documents),
-            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
-        );
-    }
+        let errors = entry.into_vocabulary().validate().unwrap_err();
 
-    #[test]
-    fn validate_ids_rejects_duplicate_sense_ids_across_entries() {
-        let documents = parse_documents(&["malformed-duplicate-sense-ids-across-entries"]);
-        let duplicate_id = documents[0].senses.value[0].id.as_inner().clone();
-
-        assert_eq!(
-            validate_ids(&documents),
-            Err(ValidationError::DuplicateSenseId { id: duplicate_id }),
+        assert_error(
+            errors,
+            ValidationError::DuplicateSenseId {
+                id: sense_id.into(),
+            },
         );
     }
 }

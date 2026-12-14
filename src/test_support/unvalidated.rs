@@ -6,6 +6,7 @@
 use crate::Located;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
+use crate::unvalidated::UnvalidatedVocabulary;
 use crate::vocabulary::Pos;
 use crate::vocabulary::Schema;
 
@@ -81,7 +82,19 @@ impl<'a> UnvalidatedSenseValues<'a> {
     }
 }
 
+impl UnvalidatedVocabulary {
+    pub(crate) fn from_entries(entries: impl Into<Vec<UnvalidatedEntry>>) -> Self {
+        Self {
+            entries: entries.into(),
+        }
+    }
+}
+
 impl UnvalidatedEntry {
+    pub fn into_vocabulary(self) -> UnvalidatedVocabulary {
+        UnvalidatedVocabulary::from_entries([self])
+    }
+
     pub fn values<'a>(&'a self) -> UnvalidatedEntryValues<'a> {
         UnvalidatedEntryValues {
             schema: self.schema.as_inner(),
