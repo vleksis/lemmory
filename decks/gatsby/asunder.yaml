@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 6c947890-e6df-4d31-b16d-c7b8c314cf93
+term: asunder
+pronunciation: /əˈsʌndə/
+senses:
+  - id: e6dadc87-bb88-457d-b75f-7191cd39ee30
+    pos: adverb
+    definition: In literary use, apart from one another or into separate pieces.
+    examples:
+      - The oak was split {{asunder}} by lightning.
+      - A quarrel over the succession tore the ruling family {{asunder}}.
+      - In the old song, the sea keeps two lovers {{asunder}} for seven years.

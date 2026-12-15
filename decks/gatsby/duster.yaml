@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 419114f3-c28b-4ab4-b0aa-019a65f97502
+term: duster
+pronunciation: /ˈdʌstə/
+senses:
+  - id: 6eb6d776-f9ae-4639-a5f6-9e8e99ca3083
+    pos: noun
+    definition: A cloth or brush used to remove dust from surfaces.
+    cue: cleaning
+    examples:
+      - She ran a {{duster}} along the top of the picture frame.
+      - A feather {{duster}} reached between the slats without bending them.
+      - He cut his worn cotton shirts into {{dusters}}.
+  - id: 3ee1e25a-b50d-43a7-9c32-e89dea0216f6
+    pos: noun
+    definition: A long, loose coat worn over clothes, originally to keep off road dust.
+    cue: clothing
+    examples:
+      - The motorist unbuttoned his linen {{duster}} and shook the grit from the cuffs.
+      - In the old photograph, both passengers wear {{dusters}} over their Sunday clothes.
+      - The costume designer gave the sheriff a canvas {{duster}} that reached almost to his spurs.

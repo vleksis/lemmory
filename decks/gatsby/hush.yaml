@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 4a2ab50f-d8de-40c4-b277-50380ff30305
+term: hush
+pronunciation: /hʌʃ/
+senses:
+  - id: 9e7412bd-7736-4bd0-82ad-46d4013c013a
+    pos: noun
+    definition: A silence that falls over a place or a group of people.
+    examples:
+      - A {{hush}} fell over the hall when the conductor raised her hands.
+      - In the {{hush}} before dawn, he could hear the cattle across the river.
+      - A single laugh broke the {{hush}} in the waiting room.
+  - id: 1c0ed19f-c082-49ee-8cf9-9991c2a1f1d4
+    pos: verb
+    definition: To become quiet or to make someone or something quiet.
+    examples:
+      - The teacher {{hushed}} the children so they could hear the owl.
+      - The crowd {{hushed}} as the first rider approached the fence.
+      - She {{hushed}} the baby with a tune her father used to sing.

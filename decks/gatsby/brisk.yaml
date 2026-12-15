@@ -1,0 +1,37 @@
+schema: vocabulary/v1
+id: 1f93c487-36e7-4689-acd8-73abbf0be32d
+term: brisk
+pronunciation: /brɪsk/
+senses:
+  - id: fc6910ed-344e-4a69-bf35-65ef13df72aa
+    pos: adjective
+    definition: Quick and energetic.
+    cue: pace
+    examples:
+      - We took a {{brisk}} walk to warm up before the race.
+      - The pianist set a {{brisk}} tempo that the choir could barely keep up with.
+      - The nurse went about her rounds with {{brisk}} efficiency.
+  - id: b577ec89-7771-49df-9214-f8856d367a83
+    pos: adjective
+    definition: Cool or strong enough to feel refreshing.
+    cue: weather
+    examples:
+      - A {{brisk}} wind snapped the flags above the harbour.
+      - The {{brisk}} morning air stung my cheeks.
+      - It was a little too {{brisk}} to eat on the terrace without a coat.
+  - id: a3037af4-1937-4ea7-865b-6e3caac7e371
+    pos: adjective
+    definition: Active, with plenty of goods or services being bought and sold.
+    cue: trade
+    examples:
+      - The kiosk did a {{brisk}} trade in umbrellas during the downpour.
+      - Ticket sales have been {{brisk}} since the cast was announced.
+      - There is a {{brisk}} market for second-hand school uniforms in September.
+  - id: ee0002fe-650e-40b5-86b2-5f1fae0779fd
+    pos: adjective
+    definition: Direct and businesslike, sometimes to the point of seeming impatient.
+    cue: manner
+    examples:
+      - A {{brisk}} nod from the chair was our cue to begin.
+      - Her letters to suppliers were {{brisk}} and to the point.
+      - His {{brisk}} reply left me little room to ask a second question.

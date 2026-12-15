@@ -1,0 +1,36 @@
+schema: vocabulary/v1
+id: c6699110-e86c-4d7b-a4ab-dbc8f8835220
+term: buffet
+pronunciation: /ˈbʊfeɪ/ (noun), /ˈbʌfɪt/ (verb)  # TODO: Make it per sense
+senses:
+  - id: f2d0dae1-fd3e-4192-b21b-a4d48b8e0547
+    pos: noun
+    definition: A meal laid out so that people can choose their food and serve themselves.
+    cue: meal
+    examples:
+      - Breakfast is a {{buffet}}, so you can go back for more fruit.
+      - By the time the speeches ended, a queue had formed at the {{buffet}}.
+      - They laid out a cold {{buffet}} in the garden for the wedding guests.
+  - id: e0187216-1bc2-426d-ac3e-27856c98b3d5
+    pos: noun
+    definition: A counter or small cafe where travellers can buy drinks and light meals.
+    cue: travel
+    examples:
+      - We waited for our connection in the station {{buffet}}.
+      - The {{buffet}} on the train closes ten minutes before the last stop.
+      - I bought a paper cup of tea at the platform {{buffet}}.
+  - id: aaaf7aa4-d21b-4b40-b673-3f07dd957925
+    pos: noun
+    definition: A low dining-room cupboard with a flat top for serving food.
+    cue: furniture
+    examples:
+      - The spare tablecloths are in the bottom drawer of the {{buffet}}.
+      - She set the soup tureen on the oak {{buffet}} beside the dining table.
+      - We measured the alcove before bidding on the antique {{buffet}}.
+  - id: 8315c848-9305-4dae-9998-cc961e483ec2
+    pos: verb
+    definition: To strike or push something repeatedly, or to subject it to a series of difficulties.
+    examples:
+      - Crosswinds {{buffeted}} the van as it came out of the tunnel.
+      - The raft was {{buffeted}} against the rocks all night.
+      - Small publishers have been {{buffeted}} by paper shortages and rising postal charges.

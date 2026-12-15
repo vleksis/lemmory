@@ -1,0 +1,29 @@
+schema: vocabulary/v1
+id: ff598523-8180-4454-9884-0b23879c0921
+term: wafer
+pronunciation: /ˈweɪfə/
+senses:
+  - id: ad7756e5-e9d8-4d3d-83c5-7a9c0d509fe4
+    pos: noun
+    definition: A very thin, crisp biscuit, often served with ice cream or layered with a filling.
+    cue: food
+    examples:
+      - The waiter tucked a fan-shaped {{wafer}} into the ice cream.
+      - I used to prise chocolate {{wafers}} apart and eat the filling first.
+      - Keep the tin shut or the {{wafers}} will lose their crunch.
+  - id: 1132d64b-af14-4e56-85e2-3598c9020450
+    pos: noun
+    definition: A small thin piece of bread used in the Christian service of Communion.
+    cue: religion
+    examples:
+      - The priest placed the Communion {{wafer}} in her open hand.
+      - The nuns bake altar {{wafers}} for parishes throughout the county.
+      - A silver box on the altar held the {{wafers}} for the service.
+  - id: 51c6928b-72b5-40e4-9c0b-b6d78821ce99
+    pos: noun
+    definition: A very thin, flat piece of material, especially a slice of semiconductor used to make electronic chips.
+    cue: thin slice
+    examples:
+      - The camera revealed a crack at the edge of the silicon {{wafer}}.
+      - A {{wafer}} of ice had formed on the water in the bucket.
+      - Using a diamond saw, the geologist cut the crystal into translucent {{wafers}}.

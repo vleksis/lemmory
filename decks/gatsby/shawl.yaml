@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: ae9d09db-0328-4e6a-b239-9618ce8565a5
+term: shawl
+pronunciation: /ʃɔːl/
+senses:
+  - id: d7900e4b-84a1-4f5f-957c-b858c66a3f11
+    pos: noun
+    definition: A large piece of cloth worn loosely around the shoulders or over the head.
+    examples:
+      - Mina pulled her {{shawl}} over her hair as the rain began.
+      - The woollen {{shawl}} slipped from one shoulder while she danced.
+      - My grandmother knitted a {{shawl}} light enough to draw through a ring.

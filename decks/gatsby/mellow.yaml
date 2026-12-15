@@ -1,0 +1,36 @@
+schema: vocabulary/v1
+id: 12d0bf1d-2e8f-4cce-a8cc-8392a619c8c1
+term: mellow
+pronunciation: /ˈmeləʊ/
+senses:
+  - id: 6a51085b-4178-49bc-9b8b-fbb79cba18c7
+    pos: adjective
+    definition: Smooth and pleasant in flavour, with little sharpness.
+    cue: taste
+    examples:
+      - The cheese has a {{mellow}}, nutty flavour that goes well with pears.
+      - I like this coffee because it is {{mellow}} enough to drink black.
+      - Roasting gives garlic a {{mellower}} taste than frying it briefly.
+  - id: 7daf6f09-e8e4-459b-b5bc-d21d15b20a5a
+    pos: adjective
+    definition: Pleasantly gentle or warm, as light, sound, or weather can be.
+    cue: surroundings
+    examples:
+      - It was a {{mellow}} autumn evening, warm enough to sit on the steps until dark.
+      - The old horn has a {{mellow}} tone that suits the slow movement.
+      - She chose a {{mellow}} shade of yellow for the north-facing room.
+  - id: 5de4dae4-9814-48db-8588-3606cac0c6b5
+    pos: adjective
+    definition: Relaxed and easy to be with, or having a calm, easy-going atmosphere.
+    cue: mood
+    examples:
+      - My grandfather was strict with his own children but {{mellow}} with us.
+      - The cafe has a {{mellow}} Sunday atmosphere even on a working day.
+      - A long swim usually puts me in a {{mellow}} mood.
+  - id: 61f750f9-ef6e-41d8-a932-8a26de3573df
+    pos: verb
+    definition: To become gentler or less harsh with time, or to make someone or something so.
+    examples:
+      - The sharp cider will {{mellow}} if you leave it for a few months.
+      - Sharing a house with children has {{mellowed}} him.
+      - Sunlight had {{mellowed}} the bright brick to a dusty rose.

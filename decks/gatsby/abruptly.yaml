@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 2cf46942-8756-400e-860a-5f7644f1a200
+term: abruptly
+pronunciation: /əˈbrʌptli/
+senses:
+  - id: 99177e9c-78dd-4aff-bbc0-95aa19f25e98
+    pos: adverb
+    definition: Suddenly, with little or no warning.
+    cue: change
+    examples:
+      - The music stopped {{abruptly}} halfway through the chorus.
+      - Beyond the last farm the road turns {{abruptly}} inland.
+      - His amusement vanished as {{abruptly}} as it had appeared.
+  - id: 2b827252-8ca6-438f-ac18-b90e07b89762
+    pos: adverb
+    definition: In a short, sharp way that can seem unfriendly.
+    cue: manner
+    examples:
+      - I regretted speaking so {{abruptly}} to the woman at reception.
+      - Asked about the missing money, he replied {{abruptly}} that it was none of our business.
+      - She dismissed the visitor rather {{abruptly}}, barely looking up from her desk.

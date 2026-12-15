@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: f95b1121-80e6-4556-aebc-ca3a168b8e89
+term: credibility
+pronunciation: /ˌkredəˈbɪləti/
+senses:
+  - id: 7387f2e6-a663-4b7d-a06a-8b19843c789a
+    pos: noun
+    definition: The quality that makes a person, account, or idea believable.
+    examples:
+      - The conflicting dates damaged the witness's {{credibility}}.
+      - Finding a second footprint gave some {{credibility}} to her theory.
+      - It took the new radio station years to build {{credibility}} with local listeners.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: d924f230-f837-4465-a3eb-0c5e48ce727a
+term: dignified
+pronunciation: /ˈdɪɡnɪfaɪd/
+senses:
+  - id: 99175aad-1df7-4f16-8cf5-507c37af3a53
+    pos: adjective
+    definition: Calm and composed in a way that earns respect.
+    examples:
+      - She gave a {{dignified}} reply to a very personal insult.
+      - The family asked for a quiet, {{dignified}} funeral.
+      - It was hard to look {{dignified}} with a paper crown slipping over one eye.

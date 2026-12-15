@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 7283971c-bcca-4f64-b3a0-d2a2db05f42b
+term: ineptly
+pronunciation: /ɪˈneptli/
+senses:
+  - id: ba6cc4fd-3b17-4507-97db-9cda9ff75c39
+    pos: adverb
+    definition: In a way that shows a lack of skill or judgement.
+    examples:
+      - He wrapped the parcel so {{ineptly}} that the book slipped out at the post office.
+      - The chair handled the complaint {{ineptly}}, reading the confidential letter aloud.
+      - It is a tender scene in the novel, but the film stages it {{ineptly}}.

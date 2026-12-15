@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: 52bf3d6b-ced1-410d-836e-e72aa31ea448
+term: swirl
+pronunciation: /swɜːl/
+senses:
+  - id: fbd23c09-5a88-499e-8e2a-cddd968d2318
+    pos: noun
+    definition: A turning or twisting movement, or a mass of things moving in this way.
+    cue: movement
+    examples:
+      - The dancers vanished in a {{swirl}} of skirts.
+      - From the balcony, the crowd broke into {{swirls}} and eddies around the ticket barriers.
+      - A {{swirl}} of dust followed the bus out of the village.
+  - id: 9838ffd5-f9b9-437b-8111-fcf3140f891c
+    pos: noun
+    definition: A curved or twisting line of colour or material.
+    cue: pattern
+    examples:
+      - The potter painted blue {{swirls}} around the rim of the bowl.
+      - Each slice of the loaf had a dark {{swirl}} of cinnamon in the middle.
+      - She signed the final letter of her name with a {{swirl}}.
+  - id: f8ef41ae-0a4b-462a-8fbe-4a60059bd188
+    pos: verb
+    definition: To move in circles or twists, or to make something move in this way.
+    examples:
+      - Dead leaves {{swirled}} around our ankles on the platform.
+      - She {{swirled}} the water in the pan to loosen the rice.
+      - Rumours {{swirled}} for weeks before the company announced the sale.

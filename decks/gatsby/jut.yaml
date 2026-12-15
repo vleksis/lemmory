@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: a47dfe02-60f9-4f65-adaa-185704f576ed
+term: jut
+pronunciation: /dʒʌt/
+senses:
+  - id: 94b39a10-c591-44fa-9e61-4c5b5acf6c52
+    pos: verb
+    definition: To stick out beyond a surface or edge, or to push a part of the body forward.
+    examples:
+      - A rusted nail {{jutted}} from the lid of the crate.
+      - She {{jutted}} her chin forward and waited for an answer.
+      - Two piers {{jut}} into the lake on either side of the boathouse.
+  - id: cabfe81a-0246-4b23-9731-9fe9b5ff3642
+    pos: noun
+    definition: A part that sticks out, or the distinctive way it projects.
+    examples:
+      - On a {{jut}} of rock above the bay, someone had built a tiny chapel.
+      - The portrait caught the familiar {{jut}} of her jaw.
+      - A sharp {{jut}} in the wall forced the builders to lay the pipe at an angle.

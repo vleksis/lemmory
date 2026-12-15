@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: 01aecb5a-597b-4046-bf4e-89e7fd25c683
+term: bewitch
+pronunciation: /bɪˈwɪtʃ/
+senses:
+  - id: c9341a22-c01b-4708-999e-dec8ea7500d2
+    pos: verb
+    definition: In stories, to put someone or something under a magic spell.
+    cue: magic
+    examples:
+      - In the tale, a traveller {{bewitches}} the mill so that it grinds salt forever.
+      - The prince begs the witch to free the swans she has {{bewitched}}.
+      - The villagers blamed a neighbour for {{bewitching}} their cattle.
+  - id: 97f1210b-4902-495c-ac93-0d4d853c062e
+    pos: verb
+    definition: To charm someone so completely that it is hard to pay attention to anything else.
+    cue: attraction
+    examples:
+      - The puppeteer {{bewitched}} the children with a fox made from a folded scarf.
+      - What {{bewitches}} me about the city is the sound of singing behind ordinary doors.
+      - Listeners who had come for the pianist went home {{bewitched}} by the cellist.

@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: 91be30ed-d269-49c2-97d6-bc33ce71d2d6
+term: toil
+pronunciation: /tɔɪl/
+senses:
+  - id: 90ab3e0e-4450-490f-88e9-c86e22cfdc5d
+    pos: verb
+    definition: To work very hard for a long time.
+    cue: work
+    examples:
+      - The gardeners {{toiled}} through the winter to clear the overgrown terraces.
+      - While the guests were out on the lawn, two cooks {{toiled}} over a hot stove.
+      - She had {{toiled}} for years on a dictionary that few publishers wanted.
+  - id: de14f6fe-3c31-47ac-8c15-b9189b974647
+    pos: verb
+    definition: To move slowly and with great effort.
+    cue: movement
+    examples:
+      - The pony {{toiled}} up the lane with its cart of coal.
+      - By dusk we were still {{toiling}} through knee-deep snow.
+      - From our window we watched a little engine {{toil}} towards the summit.
+  - id: e43f9599-c6eb-47bf-a17e-054f8a3fd228
+    pos: noun
+    definition: Hard, sustained work.
+    examples:
+      - The canal was dug by hand, at the cost of years of {{toil}}.
+      - A machine now does in minutes what once took a whole morning of {{toil}}.
+      - Her cracked hands bore the marks of a lifetime of {{toil}}.

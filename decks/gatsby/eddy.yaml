@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: 034af82b-4913-40e3-800c-4574c485ce47
+term: eddy
+pronunciation: /ˈedi/
+senses:
+  - id: 1cbc9c22-b413-49f0-879b-764802fae203
+    pos: noun
+    definition: A small current of water or air that turns back on itself in a circle.
+    examples:
+      - A leaf spun in an {{eddy}} behind the bridge pier.
+      - The canoeists rested in a quiet {{eddy}} at the foot of the rapids.
+      - Smoke caught in {{eddies}} of air above the chimney pots.
+  - id: fb067471-c123-4e51-aa57-ebbe66d5fce9
+    pos: verb
+    definition: To turn in small circles like a current flowing around an obstacle.
+    examples:
+      - Water {{eddied}} around the posts of the flooded fence.
+      - Fine snow {{eddied}} in the open doorway.
+      - After the concert people {{eddied}} around the musicians, reluctant to leave.

@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: b3c4dd48-566d-4d49-ac20-9eadc0bbccc8
+term: reluctance
+pronunciation: /rɪˈlʌktəns/
+senses:
+  - id: 5a648a93-a540-4442-8017-f35b9b503d0c
+    pos: noun
+    definition: A feeling of being unwilling or hesitant to do something.
+    examples:
+      - I handed over the keys with some {{reluctance}}.
+      - Her {{reluctance}} to sign began to make sense when we read the small print.
+      - What finally overcame his {{reluctance}} was the promise that he could bring the dog.

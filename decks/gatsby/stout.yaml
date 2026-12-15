@@ -1,0 +1,36 @@
+schema: vocabulary/v1
+id: 8799b69f-1be2-4801-9313-5c30d7afe4dd
+term: stout
+pronunciation: /staʊt/
+senses:
+  - id: de09caf3-aec4-410c-a616-0cf287205f87
+    pos: adjective
+    definition: Having a broad, rather heavy body.
+    cue: build
+    examples:
+      - The tailor kept a wider pattern for {{stout}} customers.
+      - A {{stout}} man in a linen suit squeezed past us to reach the window.
+      - The spaniel had grown noticeably {{stouter}} over the winter.
+  - id: 0ce0091e-df18-4437-a297-61b6dd860323
+    pos: adjective
+    definition: Thick and strong enough to take hard use.
+    cue: construction
+    examples:
+      - You'll need {{stout}} boots for the loose stones on that path.
+      - A {{stout}} oak beam still supports the floor above the shop.
+      - We tied the sapling to a {{stout}} stake before the first gale.
+  - id: 33f6a70b-d6b3-4a66-8bbe-cba262a7f939
+    pos: adjective
+    definition: Showing courage or firm determination.
+    cue: resolve
+    examples:
+      - The tenants put up {{stout}} resistance to the proposed rent increase.
+      - Even our {{stoutest}} allies began to doubt that the bill would pass.
+      - She offered a {{stout}} defence of her decision to publish the letters.
+  - id: a2fd5353-9b59-410e-9578-9279a087ea66
+    pos: noun
+    definition: A dark beer made with roasted grain.
+    examples:
+      - The pie gets its deep flavour from a splash of {{stout}}.
+      - He ordered a pint of {{stout}} and took it out to the beer garden.
+      - The brewery makes two {{stouts}}, one quite dry and the other almost sweet.

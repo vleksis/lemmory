@@ -1,0 +1,53 @@
+schema: vocabulary/v1
+id: c74d1c4c-e3dd-4c96-bfbb-0a93628ed40e
+term: drip
+pronunciation: /drɪp/
+senses:
+  - id: 1684e19b-8a18-4c26-b5fd-4d69e9c28129
+    pos: verb
+    definition: To fall in drops, to let liquid fall in drops, or to be so wet that drops fall off.
+    cue: liquid
+    examples:
+      - Water {{dripped}} from the oars as we lifted them into the boat.
+      - Hang your coat over the bath until it stops {{dripping}}.
+      - She {{dripped}} a little wax onto the envelope and pressed in her seal.
+  - id: aa288ce5-0343-4be2-b45f-8f1b87af3961
+    pos: verb
+    definition: To show a strong feeling or attitude very clearly, especially in the way someone speaks.
+    cue: attitude
+    examples:
+      - His polite little thank-you {{dripped}} with sarcasm.
+      - The anonymous review {{drips}} with contempt for the whole cast.
+      - Her voice was {{dripping}} with sympathy until she realised I was joking.
+  - id: a05a01b0-a6cc-4918-a3f2-f4d1714b60e2
+    pos: noun
+    definition: A drop of liquid, a repeated fall of drops, or the sound they make.
+    cue: falling drops
+    examples:
+      - A {{drip}} of paint had dried on the handle.
+      - I put a bowl under the steady {{drip}} from the ceiling.
+      - Through the wall we could hear the slow {{drip}} of the bathroom tap.
+  - id: 60ee523b-4351-454d-ae5c-c455291cc99e
+    pos: noun
+    definition: A device that delivers fluid or medicine slowly into a vein.
+    cue: medicine
+    examples:
+      - They put him on a {{drip}} because he could not keep water down.
+      - The nurse adjusted the {{drip}} before helping me sit up.
+      - She wheeled her {{drip}} stand to the window to watch the snow.
+  - id: 93f9c268-e858-4a9f-9a55-a9fa66bdf2dd
+    pos: noun
+    definition: An informal, unkind word for someone considered dull or feeble.
+    cue: person
+    examples:
+      - My cousins thought I was a {{drip}} for wanting to stay in and read.
+      - The new series turns the charming hero of the book into a bit of a {{drip}}.
+      - At school he played the class {{drip}} in a comedy he had written himself.
+  - id: c3c9adfe-35db-4d23-a52a-29e014dfd06c
+    pos: noun
+    definition: In slang, a striking sense of style, especially in clothes and accessories.
+    cue: fashion
+    examples:
+      - Everyone at school wanted to know where Leon got his {{drip}}.
+      - He spent his first pay cheque on trainers and a chain, then showed off his new {{drip}}.
+      - Those scuffed boots and that second-hand suit give her more {{drip}} than any designer label could.

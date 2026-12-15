@@ -1,0 +1,29 @@
+schema: vocabulary/v1
+id: 613087a3-6b2f-43f7-89b9-e8165d2d15d4
+term: vinous
+pronunciation: /ˈvaɪnəs/
+senses:
+  - id: ba8feb6a-5156-48f2-b657-ce786ec99944
+    pos: adjective
+    definition: Having the taste, smell, or other qualities of wine.
+    cue: wine
+    examples:
+      - The ripe plums gave the jam a rich, almost {{vinous}} flavour.
+      - A {{vinous}} scent escaped as she split the dark grapes.
+      - Months in an old sherry cask lent the whisky a {{vinous}} finish.
+  - id: 335430de-6e93-4ace-9961-0803ac70268c
+    pos: adjective
+    definition: In literary use, caused by or showing the effects of drinking wine.
+    cue: effects of drink
+    examples:
+      - The long lunch ended in a {{vinous}} sleep by the fire.
+      - Over the last bottle he acquired a {{vinous}} confidence in his ability to sing.
+      - By the time the guests attempted a toast, their {{vinous}} good humour had given way to tears.
+  - id: b307a343-4050-4d9d-9441-1b0a8c07606b
+    pos: adjective
+    definition: Having the deep reddish colour of wine.
+    cue: colour
+    examples:
+      - The bird has a {{vinous}} breast and a narrow white collar.
+      - As the pears ripened, their green skin took on a {{vinous}} blush.
+      - Under a second glaze the pot turned from pale pink to a deep {{vinous}} red.

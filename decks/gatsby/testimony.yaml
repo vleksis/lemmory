@@ -1,0 +1,21 @@
+schema: vocabulary/v1
+id: aa11b283-c805-481f-8792-4412f7de0250
+term: testimony
+pronunciation: /ˈtestɪməni/
+senses:
+  - id: 738bfac4-2f3c-423f-96d1-17bceff4c4ad
+    pos: noun
+    definition: An account of what someone saw, experienced, or knows, especially one given in court.
+    cue: witness
+    examples:
+      - The jury heard {{testimony}} from the last person to see the boat afloat.
+      - The museum recorded the {{testimony}} of women who had worked at the mill.
+      - Under questioning, he admitted that part of his {{testimony}} was based on hearsay.
+  - id: 6c95048c-6bdf-47b1-b337-d333a58e082f
+    pos: noun
+    definition: Something that shows a quality exists or a claim is true.
+    cue: evidence
+    examples:
+      - The worn stone steps are {{testimony}} to centuries of use.
+      - That so many former pupils came back is {{testimony}} to the affection she inspired.
+      - The bridge survived the flood, a quiet {{testimony}} to its builders' skill.

@@ -1,0 +1,19 @@
+schema: vocabulary/v1
+id: fe799d88-3250-43f3-b4c2-1aca9fa1ec62
+term: rowdy
+pronunciation: /ˈraʊdi/
+senses:
+  - id: 428cf230-1384-4e81-89f8-b54746da2f99
+    pos: adjective
+    definition: Noisy and hard to control, especially when people are together.
+    examples:
+      - The stewards moved a {{rowdy}} group away from the family enclosure.
+      - Our quiet game of cards got {{rowdier}} with every disputed hand.
+      - I left the pub early because it was getting too {{rowdy}} to talk.
+  - id: 7b313240-8877-4a25-9ec0-9c270b28c8c6
+    pos: noun
+    definition: A person who causes trouble by behaving noisily in public.
+    examples:
+      - A handful of {{rowdies}} tried to rock the last bus as it pulled away.
+      - The usher recognised the {{rowdy}} who had heckled the band the night before.
+      - The newspaper blamed the broken windows on visiting {{rowdies}}.

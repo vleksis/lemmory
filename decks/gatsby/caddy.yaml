@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: d1c46981-16c2-4dcf-8d1e-4b679803218b
+term: caddy
+pronunciation: /ˈkædi/
+senses:
+  - id: a43cc88d-ac11-4108-a61e-a204c973d019
+    pos: noun
+    definition: A person who carries a golfer's clubs and helps with decisions on the course.
+    cue: golf
+    examples:
+      - My {{caddy}} knew the green sloped towards the water even though it looked flat.
+      - The young {{caddies}} waited outside the clubhouse for the first players of the day.
+      - She asked her {{caddy}} for a seven iron.
+  - id: c7d495ac-ba93-4fa3-a27e-06866e8478e7
+    pos: verb
+    definition: To carry a golfer's clubs and assist the player during a round.
+    examples:
+      - He {{caddied}} for his older sister at her first major tournament.
+      - I earned my train fare by {{caddying}} at weekends.
+      - Would you {{caddy}} for me on Sunday if I lent you my spare raincoat?
+  - id: c6009eaa-30d9-4bf3-aca8-fe5f48126141
+    pos: noun
+    definition: A small container or holder that keeps supplies together and close at hand.
+    cue: container
+    examples:
+      - She kept the loose tea in a painted metal {{caddy}}.
+      - A wire {{caddy}} hangs from the shower rail for soap and shampoo.
+      - The cleaner carried brushes and bottles from room to room in a plastic {{caddy}}.

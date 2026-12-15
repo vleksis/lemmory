@@ -1,0 +1,29 @@
+schema: vocabulary/v1
+id: e49f45dd-ab12-4719-977a-17992674f8c2
+term: gown
+pronunciation: /ɡaʊn/
+senses:
+  - id: f4d10875-77b2-4cf7-b685-b1f739cfd2a7
+    pos: noun
+    definition: A long dress worn for a formal occasion.
+    cue: formal dress
+    examples:
+      - She shortened her wedding {{gown}} so she could dance in it.
+      - The costume department lent the singer a velvet {{gown}} for the final scene.
+      - An evening {{gown}} with pockets is harder to find than you might think.
+  - id: c484d858-cbd7-4d56-b99b-f357ec6f3f50
+    pos: noun
+    definition: A loose outer robe worn to mark an academic, judicial, or other official role.
+    cue: ceremony
+    examples:
+      - We hired our caps and {{gowns}} on the morning of graduation.
+      - The judge hung up her {{gown}} and came out to speak to the pupils.
+      - The choir's new {{gowns}} were cut wide enough to fit over winter jumpers.
+  - id: fa37c142-a734-4bd9-8bab-0e97bcfe47e4
+    pos: noun
+    definition: A loose garment worn by a patient for an examination or by medical staff for protection.
+    cue: hospital
+    examples:
+      - The nurse showed me how to fasten the ties on my hospital {{gown}}.
+      - The surgeon changed into a sterile {{gown}} before entering the theatre.
+      - Visitors to the isolation room collected disposable {{gowns}} at the door.

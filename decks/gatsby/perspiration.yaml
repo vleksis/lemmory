@@ -1,0 +1,12 @@
+schema: vocabulary/v1
+id: 47ad05e2-ce04-4528-a7bd-b5230c0fced9
+term: perspiration
+pronunciation: /ˌpɜːspəˈreɪʃən/
+senses:
+  - id: 6dc50bfb-07f0-4f2d-8a21-6112edc7cba8
+    pos: noun
+    definition: The liquid the body produces through the skin, or the process of producing it.
+    examples:
+      - Beads of {{perspiration}} gathered along his hairline as he waited for the verdict.
+      - Her shirt was damp with {{perspiration}} where the rucksack pressed against her back.
+      - The clinic advises keeping a record of what triggers excessive {{perspiration}}.

@@ -1,0 +1,28 @@
+schema: vocabulary/v1
+id: e153e4f2-aebb-4549-9cd0-61ccb6ae60b8
+term: ditch
+pronunciation: /dɪtʃ/
+senses:
+  - id: 606cac26-3e09-479c-ae2f-bffdf080d2f4
+    pos: noun
+    definition: A long, narrow channel in the ground, often dug to drain water or mark a boundary.
+    examples:
+      - The front wheel slid off the road and into a {{ditch}}.
+      - By spring the drainage {{ditches}} were full of frogs.
+      - An old boundary {{ditch}} still separates the orchard from the field.
+  - id: 59adcac1-bddf-4d51-aec6-fd6c7cd1576e
+    pos: verb
+    definition: Informally, to get rid of something, give up a plan, or leave someone behind on purpose.
+    cue: abandoning
+    examples:
+      - We {{ditched}} the car and took the ferry on foot.
+      - She {{ditched}} her first draft when she found a better ending.
+      - He tried to {{ditch}} the reporters by slipping out through the kitchen.
+  - id: 89b48fd4-a310-4db7-86f8-bd42ab465929
+    pos: verb
+    definition: To make an emergency landing in water, or to bring an aircraft down in this way.
+    cue: aviation
+    examples:
+      - With both engines out, the pilot {{ditched}} in the bay.
+      - The crew practised what to do if they had to {{ditch}} the helicopter.
+      - The aircraft was {{ditched}} close enough to shore for everyone to swim to safety.

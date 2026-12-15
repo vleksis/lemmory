@@ -1,0 +1,36 @@
+schema: vocabulary/v1
+id: ac61ca0b-603f-4e9e-a9d9-f6a5e1e6083b
+term: ramble
+pronunciation: /ˈræmbəl/
+senses:
+  - id: 3c637413-3599-45ce-ad07-1c789fb253ee
+    pos: verb
+    definition: To walk for pleasure without hurrying or following a direct route.
+    cue: on foot
+    examples:
+      - We {{rambled}} along the towpath until we found a place for lunch.
+      - She likes to {{ramble}} alone, stopping whenever she spots a bird.
+      - They spent a week {{rambling}} through the hills above the coast.
+  - id: 015226c8-9db7-4d38-8d44-530683bc8dea
+    pos: verb
+    definition: To speak or write at length, wandering from one idea to another.
+    cue: speech
+    examples:
+      - My uncle {{rambled}} on about a lost suitcase while the taxi waited.
+      - The letter {{rambles}} from gardening to politics and back again.
+      - I realised I was {{rambling}} when she asked what my original question had been.
+  - id: 1a82b38d-3d21-4ec2-8aea-f102ea204bc5
+    pos: verb
+    definition: To grow or extend in an irregular, spreading way.
+    cue: growth or layout
+    examples:
+      - A white rose {{rambles}} over the wall of the old stable.
+      - The farmhouse {{rambled}} across the slope in a series of mismatched wings.
+      - Narrow lanes {{ramble}} away from the harbour and meet again at the market.
+  - id: dfb34c37-7f18-4234-b77e-4782022caf4d
+    pos: noun
+    definition: A leisurely walk for pleasure, especially in the countryside.
+    examples:
+      - Our Sunday {{ramble}} ended at a pub beside the canal.
+      - Bring a flask if you are coming on the bird club's dawn {{ramble}}.
+      - The booklet suggests six short {{rambles}} from the village station.
