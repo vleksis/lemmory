@@ -6,11 +6,11 @@ use super::error::TextField;
 use super::error::TextViolation;
 use super::error::ValidationError;
 use crate::ExampleText;
-use crate::Located;
 use crate::note::EntryId;
 use crate::note::Pos;
 use crate::note::Schema;
 use crate::note::SenseId;
+use crate::source::Located;
 
 fn validate_text(value: &str) -> Option<TextViolation> {
     let trimmed = value.trim();

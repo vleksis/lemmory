@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use crate::Located;
+use crate::source::Located;
 use crate::source::Location;
 use crate::source::Source;
 use crate::source::SourceSpan;

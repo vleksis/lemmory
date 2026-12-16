@@ -5,7 +5,7 @@ use serde_saphyr::Span;
 use serde_saphyr::Spanned;
 
 use super::ParseError;
-use crate::Located;
+use crate::source::Located;
 use crate::source::Location;
 use crate::source::Source;
 use crate::source::SourceSpan;

@@ -12,9 +12,9 @@ use super::fields::UnvalidatedSenseId;
 use super::fields::UnvalidatedTerm;
 use super::fields::validate_examples;
 use super::id_locator::IdLocator;
-use crate::Located;
 use crate::Word;
 use crate::note::WordSense;
+use crate::source::Located;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 

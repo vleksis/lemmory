@@ -3,9 +3,9 @@
     reason = "The builder setters are being added before their test callers."
 )]
 
-use crate::Located;
 use crate::note::Pos;
 use crate::note::Schema;
+use crate::source::Located;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;

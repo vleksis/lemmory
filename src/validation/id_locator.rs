@@ -3,9 +3,9 @@ use std::collections::HashMap;
 use super::error::DiagnosticLocation;
 use super::error::ValidationDiagnostic;
 use super::error::ValidationError;
-use crate::Located;
 use crate::note::EntryId;
 use crate::note::SenseId;
+use crate::source::Located;
 use crate::source::Location;
 
 #[derive(Debug, Default)]

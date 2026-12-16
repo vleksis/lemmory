@@ -1,4 +1,4 @@
-use crate::Located;
+use crate::source::Located;
 
 #[derive(Debug)]
 pub(crate) struct UnvalidatedEntry {

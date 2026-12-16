@@ -6,9 +6,9 @@ use thiserror::Error;
 use uuid::Uuid;
 
 use crate::ExampleError;
-use crate::Located;
 use crate::note::Pos;
 use crate::note::Schema;
+use crate::source::Located;
 use crate::source::Location;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
