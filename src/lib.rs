@@ -21,10 +21,7 @@ pub(crate) use source::Located;
 pub use source::ReadError;
 pub use source::read_source;
 pub use unvalidated::UnvalidatedVocabulary;
-pub use validation::TextField;
-pub use validation::TextViolation;
 pub use validation::ValidationDiagnostic;
-pub use validation::ValidationError;
 pub use vocabulary::Vocabulary;
 
 #[cfg(test)]
