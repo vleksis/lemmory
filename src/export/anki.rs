@@ -2,8 +2,8 @@ use std::io;
 
 use crate::example::ExamplePart;
 use crate::example::ExampleText;
+use crate::lexicon::Lexicon;
 use crate::note::Word;
-use crate::vocabulary::Vocabulary;
 
 fn render_text(text: &str) -> String {
     html_escape::encode_text(text)
@@ -32,12 +32,12 @@ fn render_example(example: &ExampleText) -> String {
     html
 }
 
-pub fn export_tsv(vocabulary: &Vocabulary) -> Result<String, csv::Error> {
+pub fn export_tsv(lexicon: &Lexicon) -> Result<String, csv::Error> {
     let mut writer = csv::WriterBuilder::new()
         .delimiter(b'\t')
         .from_writer(Vec::new());
 
-    for s in vocabulary.into_iter().flat_map(Word::sense_views) {
+    for s in lexicon.into_iter().flat_map(Word::sense_views) {
         let examples = s.examples.iter().map(render_example).collect::<String>();
 
         writer.write_record([

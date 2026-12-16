@@ -4,7 +4,7 @@ use ignore::WalkBuilder;
 use ignore::overrides::OverrideBuilder;
 use ignore::types::Types;
 use ignore::types::TypesBuilder;
-use lemmory::Vocabulary;
+use lemmory::Lexicon;
 use lemmory::parse;
 use lemmory::read_source;
 use miette::Context;
@@ -25,7 +25,7 @@ pub struct Args {
     pub recursive: bool,
 }
 
-pub fn load_vocabulary(input: &Args) -> Result<Vocabulary> {
+pub fn load_vocabulary(input: &Args) -> Result<Lexicon> {
     let files = collect_files(input)?;
     let sources = files
         .into_iter()

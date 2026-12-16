@@ -14,7 +14,7 @@ pub struct Args {
 
 pub fn run(args: Args) -> Result<()> {
     let vocabulary = load_vocabulary(&args.input)?;
-    let entries = vocabulary.entries();
+    let entries = vocabulary.notes();
 
     let entry_count = entries.len();
     let sense_count = entries.iter().flat_map(Word::sense_views).count();

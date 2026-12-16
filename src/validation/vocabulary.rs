@@ -1,11 +1,11 @@
 use super::error::ValidationDiagnostic;
 use super::id_locator::IdLocator;
 use super::word::validate_word;
+use crate::Lexicon;
 use crate::UnvalidatedVocabulary;
-use crate::Vocabulary;
 
 impl UnvalidatedVocabulary {
-    pub fn validate(self) -> Result<Vocabulary, Vec<ValidationDiagnostic>> {
+    pub fn validate(self) -> Result<Lexicon, Vec<ValidationDiagnostic>> {
         let mut entries = Vec::new();
         let mut errors = Vec::new();
         let mut ids = IdLocator::new();
@@ -19,7 +19,7 @@ impl UnvalidatedVocabulary {
         errors.extend(ids.check());
 
         if errors.is_empty() {
-            Ok(Vocabulary::from_entries(entries))
+            Ok(Lexicon::from_notes(entries))
         } else {
             Err(errors)
         }

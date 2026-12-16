@@ -4,7 +4,7 @@ mod index;
 mod sense;
 
 pub(super) use entry::EntryCard;
-pub(super) use index::VocabularyIndex;
+pub(super) use index::LexiconIndex;
 pub(super) use sense::SenseCardCloze;
 pub(super) use sense::SenseCardFull;
 pub(super) use sense::SenseCardKind;

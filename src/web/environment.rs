@@ -5,11 +5,11 @@ use super::templates::BaseLayout;
 use super::templates::ExampleMacro;
 use super::templates::HtmlTemplate;
 use super::views::EntryCard;
+use super::views::LexiconIndex;
 use super::views::SenseCardCloze;
 use super::views::SenseCardFull;
 use super::views::SenseCardRecognition;
 use super::views::SenseCardRecognitionWithExamples;
-use super::views::VocabularyIndex;
 
 pub fn create_environment() -> Result<Environment<'static>, minijinja::Error> {
     let mut env = Environment::new();
@@ -18,7 +18,7 @@ pub fn create_environment() -> Result<Environment<'static>, minijinja::Error> {
     BaseLayout::register(&mut env)?;
     ExampleMacro::register(&mut env)?;
 
-    VocabularyIndex::register(&mut env)?;
+    LexiconIndex::register(&mut env)?;
     EntryCard::register(&mut env)?;
     SenseCardFull::register(&mut env)?;
     SenseCardRecognition::register(&mut env)?;

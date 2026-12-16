@@ -13,21 +13,21 @@ use tower_http::services::ServeDir;
 use super::environment::create_environment;
 use super::templates::HtmlPage;
 use super::views::EntryCard;
+use super::views::LexiconIndex;
 use super::views::SenseCardKind;
-use super::views::VocabularyIndex;
 use super::views::render_sense_html;
+use crate::lexicon::Lexicon;
 use crate::note::EntryId;
 use crate::note::SenseId;
-use crate::vocabulary::Vocabulary;
 
 #[derive(Debug, Clone)]
 pub struct App {
-    vocabulary: Arc<Vocabulary>,
+    vocabulary: Arc<Lexicon>,
     env: Arc<Environment<'static>>,
 }
 
 impl App {
-    pub fn new(vocabulary: Vocabulary) -> Result<Self, minijinja::Error> {
+    pub fn new(vocabulary: Lexicon) -> Result<Self, minijinja::Error> {
         Ok(Self {
             vocabulary: Arc::new(vocabulary),
             env: Arc::new(create_environment()?),
@@ -45,7 +45,7 @@ impl App {
 }
 
 async fn vocabulary_index(State(app): State<App>) -> Result<Html<String>, (StatusCode, String)> {
-    VocabularyIndex::from(app.vocabulary.as_ref())
+    LexiconIndex::from(app.vocabulary.as_ref())
         .render_html(&app.env)
         .map(Html)
         .map_err(|error| {
@@ -88,7 +88,7 @@ async fn entry_card(
 ) -> Result<Html<String>, (StatusCode, String)> {
     let entry = app
         .vocabulary
-        .get_entry(id)
+        .get_note(id)
         .ok_or_else(|| (StatusCode::NOT_FOUND, format!("Entry {id} not found")))?;
 
     let card = EntryCard::from(entry);

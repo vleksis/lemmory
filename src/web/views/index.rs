@@ -1,12 +1,12 @@
 use serde::Serialize;
 
+use crate::lexicon::Lexicon;
 use crate::note::EntryId;
-use crate::vocabulary::Vocabulary;
 use crate::web::templates::HtmlTemplate;
 use crate::web::templates::template;
 
 #[derive(Serialize)]
-pub struct VocabularyIndex<'a> {
+pub struct LexiconIndex<'a> {
     entries: Vec<VocabularyIndexRow<'a>>,
 }
 
@@ -16,15 +16,15 @@ struct VocabularyIndexRow<'a> {
     term: &'a str,
 }
 
-impl HtmlTemplate for VocabularyIndex<'_> {
+impl HtmlTemplate for LexiconIndex<'_> {
     const TEMPLATE: &'static str = "vocabulary-index.html";
     const SOURCE: &'static str = template!("vocabulary-index.html");
 }
 
-impl<'a> From<&'a Vocabulary> for VocabularyIndex<'a> {
-    fn from(vocabulary: &'a Vocabulary) -> Self {
+impl<'a> From<&'a Lexicon> for LexiconIndex<'a> {
+    fn from(vocabulary: &'a Lexicon) -> Self {
         let mut entries: Vec<_> = vocabulary
-            .entries()
+            .notes()
             .iter()
             .map(|entry| VocabularyIndexRow {
                 id: entry.id(),

@@ -328,7 +328,7 @@ fn validate_sense_accepts_verb() {
         .unwrap();
 
     assert_eq!(
-        vocabulary.entries()[0].sense_views().next().unwrap().pos,
+        vocabulary.notes()[0].sense_views().next().unwrap().pos,
         Pos::Verb
     );
 }
@@ -342,7 +342,7 @@ fn validate_sense_accepts_adverb() {
         .unwrap();
 
     assert_eq!(
-        vocabulary.entries()[0].sense_views().next().unwrap().pos,
+        vocabulary.notes()[0].sense_views().next().unwrap().pos,
         Pos::Adverb
     );
 }
