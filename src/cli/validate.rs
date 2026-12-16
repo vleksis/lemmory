@@ -1,4 +1,4 @@
-use lemmory::Entry;
+use lemmory::Word;
 use miette::Result;
 
 use super::input;
@@ -17,7 +17,7 @@ pub fn run(args: Args) -> Result<()> {
     let entries = vocabulary.entries();
 
     let entry_count = entries.len();
-    let sense_count = entries.iter().flat_map(Entry::sense_views).count();
+    let sense_count = entries.iter().flat_map(Word::sense_views).count();
 
     write_stdout(&format!(
         "Validated successfully\nEntries: {entry_count}\nSenses: {sense_count}\n"

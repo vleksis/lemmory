@@ -2,7 +2,7 @@ use std::io;
 
 use crate::example::ExamplePart;
 use crate::example::ExampleText;
-use crate::note::Entry;
+use crate::note::Word;
 use crate::vocabulary::Vocabulary;
 
 fn render_text(text: &str) -> String {
@@ -37,7 +37,7 @@ pub fn export_tsv(vocabulary: &Vocabulary) -> Result<String, csv::Error> {
         .delimiter(b'\t')
         .from_writer(Vec::new());
 
-    for s in vocabulary.into_iter().flat_map(Entry::sense_views) {
+    for s in vocabulary.into_iter().flat_map(Word::sense_views) {
         let examples = s.examples.iter().map(render_example).collect::<String>();
 
         writer.write_record([

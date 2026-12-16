@@ -8,21 +8,21 @@ use super::Schema;
 use super::SenseId;
 
 #[derive(Debug, Serialize, Clone)]
-pub struct Entry {
+pub struct Word {
     schema: Schema,
     id: EntryId,
     term: String,
     pronunciation: String,
-    senses: Vec<Sense>,
+    senses: Vec<WordSense>,
 }
 
-impl Entry {
+impl Word {
     pub(crate) fn from_validated(
         schema: Schema,
         id: EntryId,
         term: String,
         pronunciation: String,
-        senses: Vec<Sense>,
+        senses: Vec<WordSense>,
     ) -> Self {
         Self {
             schema,
@@ -45,8 +45,8 @@ impl Entry {
         &self.pronunciation
     }
 
-    pub fn sense_views(&self) -> impl Iterator<Item = SenseView<'_>> {
-        self.senses.iter().map(|s| SenseView {
+    pub fn sense_views(&self) -> impl Iterator<Item = WordSenseView<'_>> {
+        self.senses.iter().map(|s| WordSenseView {
             id: s.id,
             term: &self.term,
             pronunciation: &self.pronunciation,
@@ -59,7 +59,7 @@ impl Entry {
 }
 
 #[derive(Debug, Serialize, Clone)]
-pub struct Sense {
+pub struct WordSense {
     id: SenseId,
     pos: Pos,
     definition: String,
@@ -67,7 +67,7 @@ pub struct Sense {
     examples: Vec<ExampleText>,
 }
 
-impl Sense {
+impl WordSense {
     pub(crate) fn from_validated(
         id: SenseId,
         pos: Pos,
@@ -86,7 +86,7 @@ impl Sense {
 }
 
 #[derive(Debug, Clone, Copy)]
-pub struct SenseView<'a> {
+pub struct WordSenseView<'a> {
     pub id: SenseId,
     pub term: &'a str,
     pub pronunciation: &'a str,

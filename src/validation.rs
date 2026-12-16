@@ -15,12 +15,12 @@ use crate::ExampleError;
 use crate::Located;
 use crate::Vocabulary;
 use crate::example::ExampleText;
-use crate::note::Entry;
 use crate::note::EntryId;
 use crate::note::Pos;
 use crate::note::Schema;
-use crate::note::Sense;
 use crate::note::SenseId;
+use crate::note::Word;
+use crate::note::WordSense;
 use crate::source::Location;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
@@ -351,7 +351,7 @@ fn validate_examples(
     )
 }
 
-fn validate_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<Sense, Errors> {
+fn validate_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<WordSense, Errors> {
     let id = raw
         .id
         .map(UnvalidatedSenseId)
@@ -367,7 +367,7 @@ fn validate_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<Sense, E
 
     let (id, pos, definition, cue, examples) = collect!(id, pos, definition, cue, examples)?;
 
-    Ok(Sense::from_validated(
+    Ok(WordSense::from_validated(
         id.into_inner(),
         pos.into_inner(),
         definition.into_inner(),
@@ -379,7 +379,7 @@ fn validate_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<Sense, E
 fn validate_senses(
     raw: Located<Vec<UnvalidatedSense>>,
     ids: &mut IdLocator,
-) -> Result<Vec<Sense>, Errors> {
+) -> Result<Vec<WordSense>, Errors> {
     if raw.as_inner().is_empty() {
         return Err(Errors::one(raw.with_value(ValidationError::EmptySenses)));
     }
@@ -387,7 +387,7 @@ fn validate_senses(
     collect_all(raw.into_inner().into_iter().map(|s| validate_sense(s, ids)))
 }
 
-fn validate_entry(raw: UnvalidatedEntry, ids: &mut IdLocator) -> Result<Entry, Errors> {
+fn validate_entry(raw: UnvalidatedEntry, ids: &mut IdLocator) -> Result<Word, Errors> {
     let schema = raw.schema.map(UnvalidatedSchema).validate();
     let id = raw
         .id
@@ -401,7 +401,7 @@ fn validate_entry(raw: UnvalidatedEntry, ids: &mut IdLocator) -> Result<Entry, E
     let (schema, id, term, pronunciation, senses) =
         collect!(schema, id, term, pronunciation, senses)?;
 
-    Ok(Entry::from_validated(
+    Ok(Word::from_validated(
         schema.into_inner(),
         id.into_inner(),
         term.into_inner(),

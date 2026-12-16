@@ -16,7 +16,7 @@ pub use example::ExampleText;
 pub use export::export_tsv;
 pub use input::ParseError;
 pub use input::parse;
-pub use note::Entry;
+pub use note::Word;
 pub(crate) use source::Located;
 pub use source::ReadError;
 pub use source::read_source;

@@ -2,10 +2,10 @@ use serde::Serialize;
 
 use super::examples::RenderedText;
 use super::examples::highlighted_examples;
-use crate::note::Entry;
 use crate::note::Pos;
 use crate::note::SenseId;
-use crate::note::SenseView;
+use crate::note::Word;
+use crate::note::WordSenseView;
 use crate::web::templates::HtmlTemplate;
 use crate::web::templates::template;
 
@@ -24,8 +24,8 @@ struct EntryCardSense<'a> {
     examples: Vec<Vec<RenderedText<'a>>>,
 }
 
-impl<'a> From<SenseView<'a>> for EntryCardSense<'a> {
-    fn from(sense: SenseView<'a>) -> Self {
+impl<'a> From<WordSenseView<'a>> for EntryCardSense<'a> {
+    fn from(sense: WordSenseView<'a>) -> Self {
         Self {
             id: sense.id,
             pos: sense.pos,
@@ -40,8 +40,8 @@ impl HtmlTemplate for EntryCard<'_> {
     const SOURCE: &'static str = template!("entry.html");
 }
 
-impl<'a> From<&'a Entry> for EntryCard<'a> {
-    fn from(value: &'a Entry) -> Self {
+impl<'a> From<&'a Word> for EntryCard<'a> {
+    fn from(value: &'a Word) -> Self {
         Self {
             term: value.term(),
             pronunciation: value.pronunciation(),

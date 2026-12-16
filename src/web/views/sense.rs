@@ -6,7 +6,7 @@ use super::examples::RenderedText;
 use super::examples::cloze_examples;
 use super::examples::highlighted_examples;
 use crate::note::Pos;
-use crate::note::SenseView;
+use crate::note::WordSenseView;
 use crate::web::templates::HtmlPage;
 use crate::web::templates::HtmlTemplate;
 use crate::web::templates::template;
@@ -35,8 +35,8 @@ impl HtmlTemplate for SenseCardFull<'_> {
     const SOURCE: &'static str = template!("sense-full.html");
 }
 
-impl<'a> From<SenseView<'a>> for SenseCardFull<'a> {
-    fn from(sense: SenseView<'a>) -> Self {
+impl<'a> From<WordSenseView<'a>> for SenseCardFull<'a> {
+    fn from(sense: WordSenseView<'a>) -> Self {
         Self {
             term: sense.term,
             pronunciation: sense.pronunciation,
@@ -59,8 +59,8 @@ impl HtmlTemplate for SenseCardRecognition<'_> {
     const SOURCE: &'static str = template!("sense-recognition.html");
 }
 
-impl<'a> From<SenseView<'a>> for SenseCardRecognition<'a> {
-    fn from(sense: SenseView<'a>) -> Self {
+impl<'a> From<WordSenseView<'a>> for SenseCardRecognition<'a> {
+    fn from(sense: WordSenseView<'a>) -> Self {
         Self {
             term: sense.term,
             pronunciation: sense.pronunciation,
@@ -82,8 +82,8 @@ impl HtmlTemplate for SenseCardRecognitionWithExamples<'_> {
     const SOURCE: &'static str = template!("sense-recognition-with-examples.html");
 }
 
-impl<'a> From<SenseView<'a>> for SenseCardRecognitionWithExamples<'a> {
-    fn from(sense: SenseView<'a>) -> Self {
+impl<'a> From<WordSenseView<'a>> for SenseCardRecognitionWithExamples<'a> {
+    fn from(sense: WordSenseView<'a>) -> Self {
         Self {
             term: sense.term,
             pronunciation: sense.pronunciation,
@@ -107,8 +107,8 @@ impl HtmlTemplate for SenseCardCloze<'_> {
     const SOURCE: &'static str = template!("sense-cloze.html");
 }
 
-impl<'a> From<SenseView<'a>> for SenseCardCloze<'a> {
-    fn from(sense: SenseView<'a>) -> Self {
+impl<'a> From<WordSenseView<'a>> for SenseCardCloze<'a> {
+    fn from(sense: WordSenseView<'a>) -> Self {
         Self {
             term: sense.term,
             pronunciation: sense.pronunciation,
@@ -121,7 +121,7 @@ impl<'a> From<SenseView<'a>> for SenseCardCloze<'a> {
 
 pub fn render_sense_html(
     env: &Environment<'_>,
-    sense: SenseView<'_>,
+    sense: WordSenseView<'_>,
     kind: SenseCardKind,
 ) -> Result<String, minijinja::Error> {
     match kind {

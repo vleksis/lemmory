@@ -6,6 +6,6 @@ pub use fields::Pos;
 pub use fields::Schema;
 pub use fields::SenseId;
 
-pub use word::Entry;
-pub use word::Sense;
-pub use word::SenseView;
+pub use word::Word;
+pub use word::WordSense;
+pub use word::WordSenseView;
