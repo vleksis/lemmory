@@ -3,6 +3,7 @@
 mod example;
 mod export;
 mod input;
+mod note;
 mod source;
 mod unvalidated;
 mod validation;
@@ -15,6 +16,7 @@ pub use example::ExampleText;
 pub use export::export_tsv;
 pub use input::ParseError;
 pub use input::parse;
+pub use note::Entry;
 pub(crate) use source::Located;
 pub use source::ReadError;
 pub use source::read_source;
@@ -23,13 +25,6 @@ pub use validation::TextField;
 pub use validation::TextViolation;
 pub use validation::ValidationDiagnostic;
 pub use validation::ValidationError;
-pub use vocabulary::Entry;
-pub use vocabulary::EntryId;
-pub use vocabulary::Pos;
-pub use vocabulary::Schema;
-pub use vocabulary::Sense;
-pub use vocabulary::SenseId;
-pub use vocabulary::SenseView;
 pub use vocabulary::Vocabulary;
 
 #[cfg(test)]

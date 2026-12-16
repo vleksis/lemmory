@@ -4,11 +4,11 @@
 )]
 
 use crate::Located;
+use crate::note::Pos;
+use crate::note::Schema;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
-use crate::vocabulary::Pos;
-use crate::vocabulary::Schema;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct UnvalidatedEntryValues<'a> {

@@ -2,10 +2,10 @@ use serde::Serialize;
 
 use super::examples::RenderedText;
 use super::examples::highlighted_examples;
-use crate::Entry;
-use crate::vocabulary::Pos;
-use crate::vocabulary::SenseId;
-use crate::vocabulary::SenseView;
+use crate::note::Entry;
+use crate::note::Pos;
+use crate::note::SenseId;
+use crate::note::SenseView;
 use crate::web::templates::HtmlTemplate;
 use crate::web::templates::template;
 

@@ -16,8 +16,8 @@ use super::views::EntryCard;
 use super::views::SenseCardKind;
 use super::views::VocabularyIndex;
 use super::views::render_sense_html;
-use crate::EntryId;
-use crate::vocabulary::SenseId;
+use crate::note::EntryId;
+use crate::note::SenseId;
 use crate::vocabulary::Vocabulary;
 
 #[derive(Debug, Clone)]

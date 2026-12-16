@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-use crate::vocabulary::EntryId;
+use crate::note::EntryId;
 use crate::vocabulary::Vocabulary;
 use crate::web::templates::HtmlTemplate;
 use crate::web::templates::template;

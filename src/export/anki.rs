@@ -2,7 +2,7 @@ use std::io;
 
 use crate::example::ExamplePart;
 use crate::example::ExampleText;
-use crate::vocabulary::Entry;
+use crate::note::Entry;
 use crate::vocabulary::Vocabulary;
 
 fn render_text(text: &str) -> String {

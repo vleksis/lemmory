@@ -11,20 +11,20 @@ use uuid::Uuid;
 use uuid::Variant;
 use uuid::Version;
 
-use crate::EntryId;
 use crate::ExampleError;
 use crate::Located;
-use crate::Pos;
-use crate::Schema;
-use crate::SenseId;
 use crate::Vocabulary;
 use crate::example::ExampleText;
+use crate::note::Entry;
+use crate::note::EntryId;
+use crate::note::Pos;
+use crate::note::Schema;
+use crate::note::Sense;
+use crate::note::SenseId;
 use crate::source::Location;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;
-use crate::vocabulary::Entry;
-use crate::vocabulary::Sense;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextField {
