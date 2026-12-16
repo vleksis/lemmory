@@ -19,7 +19,7 @@ use crate::Schema;
 use crate::SenseId;
 use crate::Vocabulary;
 use crate::example::ExampleText;
-use crate::located::Location;
+use crate::source::Location;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 use crate::unvalidated::UnvalidatedVocabulary;

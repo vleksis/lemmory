@@ -1,10 +1,9 @@
 use std::sync::Arc;
 
-use miette::SourceSpan;
-
 use crate::Located;
-use crate::located::Location;
-use crate::located::Source;
+use crate::source::Location;
+use crate::source::Source;
+use crate::source::SourceSpan;
 
 impl<T> Located<T> {
     pub fn no_span(value: impl Into<T>) -> Self {

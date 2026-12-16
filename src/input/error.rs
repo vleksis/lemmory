@@ -1,6 +1,6 @@
+use crate::source::Source;
+use crate::source::SourceSpan;
 use miette::Diagnostic;
-use miette::NamedSource;
-use miette::SourceSpan;
 use thiserror::Error;
 
 #[derive(Debug, Error, Diagnostic)]
@@ -12,7 +12,7 @@ pub struct ParseError {
     pub(super) source: Box<dyn std::error::Error + Send + Sync>,
 
     #[source_code]
-    pub(super) input: NamedSource<String>,
+    pub(super) input: Source,
 
     #[label]
     pub(super) span: Option<SourceSpan>,

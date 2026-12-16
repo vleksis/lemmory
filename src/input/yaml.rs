@@ -1,19 +1,18 @@
 use std::sync::Arc;
 
-use miette::NamedSource;
-use miette::SourceSpan;
 use serde::Deserialize;
 use serde_saphyr::Span;
 use serde_saphyr::Spanned;
 
 use super::ParseError;
 use crate::Located;
-use crate::located::Location;
-use crate::located::Source;
+use crate::source::Location;
+use crate::source::Source;
+use crate::source::SourceSpan;
 use crate::unvalidated::UnvalidatedEntry;
 use crate::unvalidated::UnvalidatedSense;
 
-pub fn parse_yaml(input: NamedSource<String>) -> Result<UnvalidatedEntry, ParseError> {
+pub fn parse_yaml(input: Source) -> Result<UnvalidatedEntry, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
     let entry: YamlEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
         Ok(entry) => entry,

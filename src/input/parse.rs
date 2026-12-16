@@ -1,10 +1,9 @@
-use miette::NamedSource;
-
 use super::ParseError;
 use super::parse_yaml;
+use crate::source::Source;
 use crate::unvalidated::UnvalidatedVocabulary;
 
-pub fn parse(sources: Vec<NamedSource<String>>) -> Result<UnvalidatedVocabulary, Vec<ParseError>> {
+pub fn parse(sources: Vec<Source>) -> Result<UnvalidatedVocabulary, Vec<ParseError>> {
     let mut errors = Vec::new();
     let mut documents = Vec::new();
 

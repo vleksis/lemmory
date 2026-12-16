@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
-use miette::NamedSource;
-use miette::SourceSpan;
+use super::Source;
+use super::SourceSpan;
 
 #[derive(Debug, Clone)]
 pub struct Located<T> {
@@ -9,13 +9,11 @@ pub struct Located<T> {
     pub location: Location,
 }
 
-pub type Source = NamedSource<String>;
-
 #[derive(Debug, Clone)]
 pub struct Location {
     // TODO: Store sources in an arena and replace Arc with SourceId.
     // OR use refs everywhere
-    pub source: Arc<NamedSource<String>>,
+    pub source: Arc<Source>,
     pub span: SourceSpan,
 }
 

@@ -3,7 +3,7 @@
 mod example;
 mod export;
 mod input;
-mod located;
+mod source;
 mod unvalidated;
 mod validation;
 mod vocabulary;
@@ -17,7 +17,7 @@ pub use input::ParseError;
 pub use input::ReadError;
 pub use input::parse;
 pub use input::read_source;
-pub(crate) use located::Located;
+pub(crate) use source::Located;
 pub use unvalidated::UnvalidatedVocabulary;
 pub use validation::TextField;
 pub use validation::TextViolation;
