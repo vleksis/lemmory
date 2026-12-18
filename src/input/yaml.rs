@@ -9,10 +9,10 @@ use crate::source::Located;
 use crate::source::Location;
 use crate::source::Source;
 use crate::source::SourceSpan;
-use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSense;
+use crate::unvalidated::UnvalidatedWord;
+use crate::unvalidated::UnvalidatedWordSense;
 
-pub fn parse_yaml(input: Source) -> Result<UnvalidatedEntry, ParseError> {
+pub fn parse_yaml(input: Source) -> Result<UnvalidatedWord, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
     let entry: YamlEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
         Ok(entry) => entry,
@@ -77,10 +77,10 @@ struct YamlSense {
 }
 
 impl IntoLocated for YamlEntry {
-    type Output = UnvalidatedEntry;
+    type Output = UnvalidatedWord;
 
     fn into_located(self, source: Arc<Source>) -> Self::Output {
-        UnvalidatedEntry {
+        UnvalidatedWord {
             schema: self.schema.into_located(source.clone()),
             id: self.id.into_located(source.clone()),
             term: self.term.into_located(source.clone()),
@@ -94,10 +94,10 @@ impl IntoLocated for YamlEntry {
 }
 
 impl IntoLocated for YamlSense {
-    type Output = UnvalidatedSense;
+    type Output = UnvalidatedWordSense;
 
     fn into_located(self, source: Arc<Source>) -> Self::Output {
-        UnvalidatedSense {
+        UnvalidatedWordSense {
             id: self.id.into_located(source.clone()),
             pos: self.pos.into_located(source.clone()),
             definition: self.definition.into_located(source.clone()),

@@ -6,9 +6,9 @@
 use crate::note::Pos;
 use crate::note::Schema;
 use crate::source::Located;
-use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSense;
-use crate::unvalidated::UnvalidatedVocabulary;
+use crate::unvalidated::UnvalidatedLexicon;
+use crate::unvalidated::UnvalidatedWord;
+use crate::unvalidated::UnvalidatedWordSense;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct UnvalidatedEntryValues<'a> {
@@ -20,8 +20,8 @@ pub struct UnvalidatedEntryValues<'a> {
 }
 
 impl<'a> UnvalidatedEntryValues<'a> {
-    pub fn build_no_span(self) -> UnvalidatedEntry {
-        UnvalidatedEntry {
+    pub fn build_no_span(self) -> UnvalidatedWord {
+        UnvalidatedWord {
             schema: Located::no_span(self.schema),
             id: Located::no_span(self.id),
             term: Located::no_span(self.term),
@@ -56,8 +56,8 @@ pub struct UnvalidatedSenseValues<'a> {
 }
 
 impl<'a> UnvalidatedSenseValues<'a> {
-    pub fn build_no_span(self) -> UnvalidatedSense {
-        UnvalidatedSense {
+    pub fn build_no_span(self) -> UnvalidatedWordSense {
+        UnvalidatedWordSense {
             id: Located::no_span(self.id),
             pos: Located::no_span(self.pos),
             definition: Located::no_span(self.definition),
@@ -82,17 +82,17 @@ impl<'a> UnvalidatedSenseValues<'a> {
     }
 }
 
-impl UnvalidatedVocabulary {
-    pub(crate) fn from_entries(entries: impl Into<Vec<UnvalidatedEntry>>) -> Self {
+impl UnvalidatedLexicon {
+    pub(crate) fn from_entries(entries: impl Into<Vec<UnvalidatedWord>>) -> Self {
         Self {
             entries: entries.into(),
         }
     }
 }
 
-impl UnvalidatedEntry {
-    pub fn into_vocabulary(self) -> UnvalidatedVocabulary {
-        UnvalidatedVocabulary::from_entries([self])
+impl UnvalidatedWord {
+    pub fn into_vocabulary(self) -> UnvalidatedLexicon {
+        UnvalidatedLexicon::from_entries([self])
     }
 
     pub fn values<'a>(&'a self) -> UnvalidatedEntryValues<'a> {
@@ -105,7 +105,7 @@ impl UnvalidatedEntry {
                 .senses
                 .as_inner()
                 .iter()
-                .map(UnvalidatedSense::values)
+                .map(UnvalidatedWordSense::values)
                 .collect(),
         }
     }
@@ -134,13 +134,13 @@ impl UnvalidatedEntry {
         self
     }
 
-    pub fn with_senses(mut self, senses: impl Into<Vec<UnvalidatedSense>>) -> Self {
+    pub fn with_senses(mut self, senses: impl Into<Vec<UnvalidatedWordSense>>) -> Self {
         self.senses.value = senses.into();
         self
     }
 }
 
-impl UnvalidatedSense {
+impl UnvalidatedWordSense {
     pub fn values<'a>(&'a self) -> UnvalidatedSenseValues<'a> {
         UnvalidatedSenseValues {
             id: self.id.as_inner(),

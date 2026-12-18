@@ -20,7 +20,7 @@ pub use lexicon::Lexicon;
 pub use note::Word;
 pub use source::ReadError;
 pub use source::read_source;
-pub use unvalidated::UnvalidatedVocabulary;
+pub use unvalidated::UnvalidatedLexicon;
 pub use validation::ValidationDiagnostic;
 
 #[cfg(test)]

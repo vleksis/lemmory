@@ -1,16 +1,16 @@
 use crate::source::Located;
 
 #[derive(Debug)]
-pub(crate) struct UnvalidatedEntry {
+pub(crate) struct UnvalidatedWord {
     pub schema: Located<String>,
     pub id: Located<String>,
     pub term: Located<String>,
     pub pronunciation: Located<String>,
-    pub senses: Located<Vec<UnvalidatedSense>>,
+    pub senses: Located<Vec<UnvalidatedWordSense>>,
 }
 
 #[derive(Debug)]
-pub(crate) struct UnvalidatedSense {
+pub(crate) struct UnvalidatedWordSense {
     pub id: Located<String>,
     pub pos: Located<String>,
     pub definition: Located<String>,
@@ -19,6 +19,6 @@ pub(crate) struct UnvalidatedSense {
 }
 
 #[derive(Debug)]
-pub struct UnvalidatedVocabulary {
-    pub(crate) entries: Vec<UnvalidatedEntry>,
+pub struct UnvalidatedLexicon {
+    pub(crate) entries: Vec<UnvalidatedWord>,
 }

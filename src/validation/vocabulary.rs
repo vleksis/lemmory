@@ -2,9 +2,9 @@ use super::error::ValidationDiagnostic;
 use super::id_locator::IdLocator;
 use super::word::validate_word;
 use crate::Lexicon;
-use crate::UnvalidatedVocabulary;
+use crate::UnvalidatedLexicon;
 
-impl UnvalidatedVocabulary {
+impl UnvalidatedLexicon {
     pub fn validate(self) -> Result<Lexicon, Vec<ValidationDiagnostic>> {
         let mut entries = Vec::new();
         let mut errors = Vec::new();

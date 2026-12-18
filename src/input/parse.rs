@@ -1,9 +1,9 @@
 use super::ParseError;
 use super::parse_yaml;
 use crate::source::Source;
-use crate::unvalidated::UnvalidatedVocabulary;
+use crate::unvalidated::UnvalidatedLexicon;
 
-pub fn parse(sources: Vec<Source>) -> Result<UnvalidatedVocabulary, Vec<ParseError>> {
+pub fn parse(sources: Vec<Source>) -> Result<UnvalidatedLexicon, Vec<ParseError>> {
     let mut errors = Vec::new();
     let mut documents = Vec::new();
 
@@ -15,7 +15,7 @@ pub fn parse(sources: Vec<Source>) -> Result<UnvalidatedVocabulary, Vec<ParseErr
     }
 
     if errors.is_empty() {
-        Ok(UnvalidatedVocabulary { entries: documents })
+        Ok(UnvalidatedLexicon { entries: documents })
     } else {
         Err(errors)
     }

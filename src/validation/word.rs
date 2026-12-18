@@ -15,10 +15,13 @@ use super::id_locator::IdLocator;
 use crate::Word;
 use crate::note::WordSense;
 use crate::source::Located;
-use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSense;
+use crate::unvalidated::UnvalidatedWord;
+use crate::unvalidated::UnvalidatedWordSense;
 
-fn validate_word_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<WordSense, Errors> {
+fn validate_word_sense(
+    raw: UnvalidatedWordSense,
+    ids: &mut IdLocator,
+) -> Result<WordSense, Errors> {
     let id = raw
         .id
         .map(UnvalidatedSenseId)
@@ -44,7 +47,7 @@ fn validate_word_sense(raw: UnvalidatedSense, ids: &mut IdLocator) -> Result<Wor
 }
 
 fn validate_word_senses(
-    raw: Located<Vec<UnvalidatedSense>>,
+    raw: Located<Vec<UnvalidatedWordSense>>,
     ids: &mut IdLocator,
 ) -> Result<Vec<WordSense>, Errors> {
     if raw.as_inner().is_empty() {
@@ -58,7 +61,7 @@ fn validate_word_senses(
     )
 }
 
-pub fn validate_word(raw: UnvalidatedEntry, ids: &mut IdLocator) -> Result<Word, Errors> {
+pub fn validate_word(raw: UnvalidatedWord, ids: &mut IdLocator) -> Result<Word, Errors> {
     let schema = raw.schema.map(UnvalidatedSchema).validate();
     let id = raw
         .id

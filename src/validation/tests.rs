@@ -2,10 +2,10 @@ use super::error::TextField;
 use super::error::TextViolation;
 use super::error::ValidationDiagnostic;
 use super::error::ValidationError;
-use crate::UnvalidatedVocabulary;
+use crate::UnvalidatedLexicon;
 use crate::note::Pos;
-use crate::unvalidated::UnvalidatedEntry;
-use crate::unvalidated::UnvalidatedSense;
+use crate::unvalidated::UnvalidatedWord;
+use crate::unvalidated::UnvalidatedWordSense;
 
 #[track_caller]
 fn assert_error(errors: Vec<ValidationDiagnostic>, expected: ValidationError) {
@@ -18,7 +18,7 @@ fn assert_error(errors: Vec<ValidationDiagnostic>, expected: ValidationError) {
 
 #[test]
 fn validate_entry_rejects_unsupported_schema() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_schema("vocabulary/unsupported")
         .into_vocabulary()
         .validate()
@@ -29,7 +29,7 @@ fn validate_entry_rejects_unsupported_schema() {
 
 #[test]
 fn validate_entry_rejects_empty_schema() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_schema("")
         .into_vocabulary()
         .validate()
@@ -46,7 +46,7 @@ fn validate_entry_rejects_empty_schema() {
 
 #[test]
 fn validate_entry_rejects_untrimmed_schema() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_schema("vocabulary/v1 ")
         .into_vocabulary()
         .validate()
@@ -63,7 +63,7 @@ fn validate_entry_rejects_untrimmed_schema() {
 
 #[test]
 fn validate_entry_rejects_entry_non_a_uuid() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_id("not-a-uuid")
         .into_vocabulary()
         .validate()
@@ -74,7 +74,7 @@ fn validate_entry_rejects_entry_non_a_uuid() {
 
 #[test]
 fn validate_entry_rejects_entry_wrong_version_uuid() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_id("00000000-0000-7000-8000-000000000000")
         .into_vocabulary()
         .validate()
@@ -85,7 +85,7 @@ fn validate_entry_rejects_entry_wrong_version_uuid() {
 
 #[test]
 fn validate_entry_rejects_uppercase_uuid() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
         .into_vocabulary()
         .validate()
@@ -101,7 +101,7 @@ fn validate_entry_rejects_uppercase_uuid() {
 
 #[test]
 fn validate_entry_rejects_entry_wrong_variant_uuid() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_id("00000000-0000-4000-0000-000000000000")
         .into_vocabulary()
         .validate()
@@ -112,7 +112,7 @@ fn validate_entry_rejects_entry_wrong_variant_uuid() {
 
 #[test]
 fn validate_entry_rejects_entry_nil_uuid() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_id("00000000-0000-0000-0000-000000000000")
         .into_vocabulary()
         .validate()
@@ -123,8 +123,8 @@ fn validate_entry_rejects_entry_nil_uuid() {
 
 #[test]
 fn validate_entry_rejects_malformed_sense_id() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_id("not-a-uuid")])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_id("not-a-uuid")])
         .into_vocabulary()
         .validate()
         .expect_err("Non UUID sense id must be rejected");
@@ -134,9 +134,9 @@ fn validate_entry_rejects_malformed_sense_id() {
 
 #[test]
 fn validate_entry_rejects_wrong_sense_id_version() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_senses([
-            UnvalidatedSense::valid_default().with_id("00000000-0000-7000-8000-000000000000")
+            UnvalidatedWordSense::valid_default().with_id("00000000-0000-7000-8000-000000000000")
         ])
         .into_vocabulary()
         .validate()
@@ -147,9 +147,9 @@ fn validate_entry_rejects_wrong_sense_id_version() {
 
 #[test]
 fn validate_entry_rejects_uppercase_sense_id() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_senses([
-            UnvalidatedSense::valid_default().with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
+            UnvalidatedWordSense::valid_default().with_id("01234567-89AB-4CDE-8FAB-0123456789AB")
         ])
         .into_vocabulary()
         .validate()
@@ -165,9 +165,9 @@ fn validate_entry_rejects_uppercase_sense_id() {
 
 #[test]
 fn validate_entry_rejects_wrong_sense_id_variant() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_senses([
-            UnvalidatedSense::valid_default().with_id("00000000-0000-4000-0000-000000000000")
+            UnvalidatedWordSense::valid_default().with_id("00000000-0000-4000-0000-000000000000")
         ])
         .into_vocabulary()
         .validate()
@@ -178,9 +178,9 @@ fn validate_entry_rejects_wrong_sense_id_variant() {
 
 #[test]
 fn validate_entry_rejects_nil_sense_id() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_senses([
-            UnvalidatedSense::valid_default().with_id("00000000-0000-0000-0000-000000000000")
+            UnvalidatedWordSense::valid_default().with_id("00000000-0000-0000-0000-000000000000")
         ])
         .into_vocabulary()
         .validate()
@@ -191,7 +191,7 @@ fn validate_entry_rejects_nil_sense_id() {
 
 #[test]
 fn validate_entry_rejects_empty_term() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_term("")
         .into_vocabulary()
         .validate()
@@ -208,7 +208,7 @@ fn validate_entry_rejects_empty_term() {
 
 #[test]
 fn validate_entry_rejects_leading_term_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_term(" light")
         .into_vocabulary()
         .validate()
@@ -225,7 +225,7 @@ fn validate_entry_rejects_leading_term_whitespace() {
 
 #[test]
 fn validate_entry_rejects_trailing_term_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_term(" light")
         .into_vocabulary()
         .validate()
@@ -242,7 +242,7 @@ fn validate_entry_rejects_trailing_term_whitespace() {
 
 #[test]
 fn validate_entry_rejects_empty_pronunciation() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_pronunciation("")
         .into_vocabulary()
         .validate()
@@ -259,7 +259,7 @@ fn validate_entry_rejects_empty_pronunciation() {
 
 #[test]
 fn validate_entry_rejects_whitespace_only_pronunciation() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_pronunciation(" \t")
         .into_vocabulary()
         .validate()
@@ -276,7 +276,7 @@ fn validate_entry_rejects_whitespace_only_pronunciation() {
 
 #[test]
 fn validate_entry_rejects_leading_pronunciation_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_pronunciation(" /laɪt/")
         .into_vocabulary()
         .validate()
@@ -293,7 +293,7 @@ fn validate_entry_rejects_leading_pronunciation_whitespace() {
 
 #[test]
 fn validate_entry_rejects_trailing_pronunciation_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_pronunciation("/laɪt/ ")
         .into_vocabulary()
         .validate()
@@ -310,7 +310,7 @@ fn validate_entry_rejects_trailing_pronunciation_whitespace() {
 
 #[test]
 fn validate_entry_rejects_empty_senses() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_senses([])
         .into_vocabulary()
         .validate()
@@ -321,8 +321,8 @@ fn validate_entry_rejects_empty_senses() {
 
 #[test]
 fn validate_sense_accepts_verb() {
-    let vocabulary = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_pos("verb")])
+    let vocabulary = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_pos("verb")])
         .into_vocabulary()
         .validate()
         .unwrap();
@@ -335,8 +335,8 @@ fn validate_sense_accepts_verb() {
 
 #[test]
 fn validate_sense_accepts_adverb() {
-    let vocabulary = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_pos("adverb")])
+    let vocabulary = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_pos("adverb")])
         .into_vocabulary()
         .validate()
         .unwrap();
@@ -349,8 +349,8 @@ fn validate_sense_accepts_adverb() {
 
 #[test]
 fn validate_entry_rejects_unknown_pos() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_pos("nonn")])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_pos("nonn")])
         .into_vocabulary()
         .validate()
         .expect_err("Unknown part of speech must be rejected");
@@ -360,8 +360,8 @@ fn validate_entry_rejects_unknown_pos() {
 
 #[test]
 fn validate_entry_rejects_untrimmed_pos() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_pos("noun ")])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_pos("noun ")])
         .into_vocabulary()
         .validate()
         .expect_err("Part of speech with trailing whitespace must be rejected");
@@ -377,8 +377,8 @@ fn validate_entry_rejects_untrimmed_pos() {
 
 #[test]
 fn validate_entry_rejects_empty_definition() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_definition("")])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_definition("")])
         .into_vocabulary()
         .validate()
         .expect_err("Empty definition must be rejected");
@@ -394,8 +394,8 @@ fn validate_entry_rejects_empty_definition() {
 
 #[test]
 fn validate_entry_rejects_leading_definition_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_definition(" definition")])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_definition(" definition")])
         .into_vocabulary()
         .validate()
         .expect_err("Leading whitespace definition must be rejected");
@@ -411,8 +411,8 @@ fn validate_entry_rejects_leading_definition_whitespace() {
 
 #[test]
 fn validate_entry_rejects_trailing_definition_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_definition("definition ")])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_definition("definition ")])
         .into_vocabulary()
         .validate()
         .expect_err("Trailing whitespace definition must be rejected");
@@ -428,10 +428,10 @@ fn validate_entry_rejects_trailing_definition_whitespace() {
 
 #[test]
 fn validate_entry_rejects_empty_second_definition() {
-    let errors = UnvalidatedEntry::valid_default()
+    let errors = UnvalidatedWord::valid_default()
         .with_senses([
-            UnvalidatedSense::valid_default(),
-            UnvalidatedSense::valid_default()
+            UnvalidatedWordSense::valid_default(),
+            UnvalidatedWordSense::valid_default()
                 .with_id("10000000-0000-4000-8000-000000000003")
                 .with_definition(""),
         ])
@@ -450,8 +450,8 @@ fn validate_entry_rejects_empty_second_definition() {
 
 #[test]
 fn validate_entry_rejects_empty_cue() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_cue(Some(""))])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_cue(Some(""))])
         .into_vocabulary()
         .validate()
         .expect_err("Empty present cue must be rejected");
@@ -467,8 +467,8 @@ fn validate_entry_rejects_empty_cue() {
 
 #[test]
 fn validate_entry_rejects_whitespace_only_cue() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_cue(Some(" "))])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_cue(Some(" "))])
         .into_vocabulary()
         .validate()
         .expect_err("Whitespace only cue must be rejected");
@@ -484,8 +484,8 @@ fn validate_entry_rejects_whitespace_only_cue() {
 
 #[test]
 fn validate_entry_rejects_leading_cue_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_cue(Some(" cue"))])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_cue(Some(" cue"))])
         .into_vocabulary()
         .validate()
         .expect_err("Leading whitespace cue must be rejected");
@@ -501,8 +501,8 @@ fn validate_entry_rejects_leading_cue_whitespace() {
 
 #[test]
 fn validate_entry_rejects_trailing_cue_whitespace() {
-    let errors = UnvalidatedEntry::valid_default()
-        .with_senses([UnvalidatedSense::valid_default().with_cue(Some("cue "))])
+    let errors = UnvalidatedWord::valid_default()
+        .with_senses([UnvalidatedWordSense::valid_default().with_cue(Some("cue "))])
         .into_vocabulary()
         .validate()
         .expect_err("Trailing whitespace cue must be rejected");
@@ -516,10 +516,10 @@ fn validate_entry_rejects_trailing_cue_whitespace() {
     );
 }
 
-fn entry_with_ids(entry_id: &str, sense_id: &str) -> UnvalidatedEntry {
-    UnvalidatedEntry::valid_default()
+fn entry_with_ids(entry_id: &str, sense_id: &str) -> UnvalidatedWord {
+    UnvalidatedWord::valid_default()
         .with_id(entry_id)
-        .with_senses([UnvalidatedSense::valid_default().with_id(sense_id)])
+        .with_senses([UnvalidatedWordSense::valid_default().with_id(sense_id)])
 }
 
 #[test]
@@ -528,7 +528,7 @@ fn validate_accepts_ids_unique_within_each_kind() {
     let second = "10000000-0000-4000-8000-000000000002";
     let entries = [entry_with_ids(first, second), entry_with_ids(second, first)];
 
-    UnvalidatedVocabulary::from_entries(entries)
+    UnvalidatedLexicon::from_entries(entries)
         .validate()
         .unwrap();
 }
@@ -541,7 +541,7 @@ fn validate_rejects_duplicate_entry_ids() {
         entry_with_ids(entry_id, "10000000-0000-4000-8000-000000000003"),
     ];
 
-    let errors = UnvalidatedVocabulary::from_entries(entries)
+    let errors = UnvalidatedLexicon::from_entries(entries)
         .validate()
         .unwrap_err();
 
@@ -556,9 +556,9 @@ fn validate_rejects_duplicate_entry_ids() {
 #[test]
 fn validate_rejects_duplicate_sense_ids_within_entry() {
     let sense_id = "10000000-0000-4000-8000-000000000002";
-    let entry = UnvalidatedEntry::valid_default().with_senses([
-        UnvalidatedSense::valid_default().with_id(sense_id),
-        UnvalidatedSense::valid_default().with_id(sense_id),
+    let entry = UnvalidatedWord::valid_default().with_senses([
+        UnvalidatedWordSense::valid_default().with_id(sense_id),
+        UnvalidatedWordSense::valid_default().with_id(sense_id),
     ]);
 
     let errors = entry.into_vocabulary().validate().unwrap_err();
