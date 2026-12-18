@@ -1,4 +1,6 @@
+mod expression;
 mod into_located;
+mod note;
 mod parse;
 mod word;
 

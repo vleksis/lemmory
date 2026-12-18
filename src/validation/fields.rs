@@ -8,7 +8,6 @@ use super::error::ValidationError;
 use crate::ExampleText;
 use crate::note::EntryId;
 use crate::note::Pos;
-use crate::note::Schema;
 use crate::note::SenseId;
 use crate::source::Located;
 
@@ -153,20 +152,6 @@ pub fn validate_examples(
             .into_iter()
             .map(|e| e.map(UnvalidatedExample).validate()),
     )
-}
-
-#[derive(Debug)]
-pub struct UnvalidatedSchema(pub String);
-
-impl UnvalidatedField for UnvalidatedSchema {
-    type Validated = Schema;
-
-    fn validate(self) -> Result<Self::Validated, ValidationError> {
-        check_text(TextField::Schema, &self.0)?;
-        self.0
-            .parse()
-            .map_err(|_| ValidationError::UnsupportedSchema)
-    }
 }
 
 fn validate_uuid<T: From<Uuid>>(raw: String) -> Result<T, ValidationError> {

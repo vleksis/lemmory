@@ -4,6 +4,7 @@ use super::error::ValidationDiagnostic;
 use super::error::ValidationError;
 use crate::UnvalidatedLexicon;
 use crate::note::Pos;
+use crate::unvalidated::UnvalidatedNote;
 use crate::unvalidated::UnvalidatedWord;
 use crate::unvalidated::UnvalidatedWordSense;
 
@@ -14,51 +15,6 @@ fn assert_error(errors: Vec<ValidationDiagnostic>, expected: ValidationError) {
         .map(|diagnostic| diagnostic.error)
         .collect();
     assert_eq!(errors, [expected]);
-}
-
-#[test]
-fn validate_entry_rejects_unsupported_schema() {
-    let errors = UnvalidatedWord::valid_default()
-        .with_schema("vocabulary/unsupported")
-        .into_vocabulary()
-        .validate()
-        .expect_err("Unsupported schema version must be rejected");
-
-    assert_error(errors, ValidationError::UnsupportedSchema);
-}
-
-#[test]
-fn validate_entry_rejects_empty_schema() {
-    let errors = UnvalidatedWord::valid_default()
-        .with_schema("")
-        .into_vocabulary()
-        .validate()
-        .expect_err("Empty schema must be rejected");
-
-    assert_error(
-        errors,
-        ValidationError::InvalidText {
-            field: TextField::Schema,
-            violation: TextViolation::Empty,
-        },
-    );
-}
-
-#[test]
-fn validate_entry_rejects_untrimmed_schema() {
-    let errors = UnvalidatedWord::valid_default()
-        .with_schema("vocabulary/v1 ")
-        .into_vocabulary()
-        .validate()
-        .expect_err("Schema with trailing whitespace must be rejected");
-
-    assert_error(
-        errors,
-        ValidationError::InvalidText {
-            field: TextField::Schema,
-            violation: TextViolation::Untrimmed,
-        },
-    );
 }
 
 #[test]
@@ -526,22 +482,29 @@ fn entry_with_ids(entry_id: &str, sense_id: &str) -> UnvalidatedWord {
 fn validate_accepts_ids_unique_within_each_kind() {
     let first = "10000000-0000-4000-8000-000000000001";
     let second = "10000000-0000-4000-8000-000000000002";
-    let entries = [entry_with_ids(first, second), entry_with_ids(second, first)];
+    let entries = [
+        UnvalidatedNote::Word(entry_with_ids(first, second)),
+        UnvalidatedNote::Word(entry_with_ids(second, first)),
+    ];
 
-    UnvalidatedLexicon::from_entries(entries)
-        .validate()
-        .unwrap();
+    UnvalidatedLexicon::from_notes(entries).validate().unwrap();
 }
 
 #[test]
 fn validate_rejects_duplicate_entry_ids() {
     let entry_id = "10000000-0000-4000-8000-000000000001";
     let entries = [
-        entry_with_ids(entry_id, "10000000-0000-4000-8000-000000000002"),
-        entry_with_ids(entry_id, "10000000-0000-4000-8000-000000000003"),
+        UnvalidatedNote::Word(entry_with_ids(
+            entry_id,
+            "10000000-0000-4000-8000-000000000002",
+        )),
+        UnvalidatedNote::Word(entry_with_ids(
+            entry_id,
+            "10000000-0000-4000-8000-000000000003",
+        )),
     ];
 
-    let errors = UnvalidatedLexicon::from_entries(entries)
+    let errors = UnvalidatedLexicon::from_notes(entries)
         .validate()
         .unwrap_err();
 

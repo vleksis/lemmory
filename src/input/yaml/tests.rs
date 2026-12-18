@@ -2,13 +2,32 @@ use super::parse_yaml;
 use crate::test_support::UnvalidatedEntryValues;
 use crate::test_support::UnvalidatedSenseValues;
 use crate::test_support::fixture;
+use crate::unvalidated::UnvalidatedExpression;
+use crate::unvalidated::UnvalidatedNote;
+use crate::unvalidated::UnvalidatedWord;
+
+#[track_caller]
+fn extract_word(note: UnvalidatedNote) -> UnvalidatedWord {
+    match note {
+        UnvalidatedNote::Word(word) => word,
+        _ => panic!("Expected a word, got {note:?}"),
+    }
+}
+
+#[track_caller]
+fn extract_expression(note: UnvalidatedNote) -> UnvalidatedExpression {
+    match note {
+        UnvalidatedNote::Expression(expression) => expression,
+        _ => panic!("Expected an expression, got {note:?}"),
+    }
+}
 
 #[test]
 fn parse_yaml_preserves_fields() {
-    let actual = parse_yaml(fixture("valid-all-fields.yaml")).expect("Valid yaml must be accepted");
+    let note = parse_yaml(fixture("valid-all-fields.yaml")).expect("Valid yaml must be accepted");
+    let actual = extract_word(note);
 
     let expected = UnvalidatedEntryValues {
-        schema: "vocabulary/v1",
         id: "00000000-0000-4000-8000-000000000001",
         term: "light",
         pronunciation: "/laɪt/",
@@ -49,20 +68,44 @@ fn parse_entry_rejects_unknown_field() {
 }
 
 #[test]
-fn parse_entry_preserves_cue() {
-    let document = parse_yaml(fixture("valid-cue.yaml")).unwrap();
-    let cue = document.senses.value[0].cue.as_ref().unwrap();
+fn parse_word_preserves_cue() {
+    let note = parse_yaml(fixture("valid-cue.yaml")).unwrap();
+    let word = extract_word(note);
+    let cue = word.senses.value[0].cue.as_ref().unwrap();
     assert_eq!(cue.value, "electricity");
 }
 
 #[test]
-fn parse_entry_accepts_missing_cue() {
-    let document = parse_yaml(fixture("valid-missing-cue.yaml")).unwrap();
-    assert!(document.senses.value[0].cue.is_none());
+fn parse_word_accepts_missing_cue() {
+    let note = parse_yaml(fixture("valid-missing-cue.yaml")).unwrap();
+    let word = extract_word(note);
+    assert!(word.senses.value[0].cue.is_none());
 }
 
 #[test]
-fn parse_entry_accepts_null_cue() {
-    let document = parse_yaml(fixture("valid-null-cue.yaml")).unwrap();
-    assert!(document.senses.value[0].cue.is_none());
+fn parse_word_accepts_null_cue() {
+    let note = parse_yaml(fixture("valid-null-cue.yaml")).unwrap();
+    let word = extract_word(note);
+    assert!(word.senses.value[0].cue.is_none());
+}
+
+#[test]
+fn parse_expression_preserves_fields() {
+    let note = parse_yaml(fixture("valid-expression.yaml")).expect("Valid YAML must be accepted");
+    let expression = extract_expression(note);
+
+    // it is temporary just asserts
+    assert_eq!(expression.id.value, "00000000-0000-4000-8000-000000000001");
+    assert_eq!(expression.term.value, "in earnest");
+    assert_eq!(expression.senses.value.len(), 1);
+
+    let sense = &expression.senses.value[0];
+    let definition = "In a serious and determined way.";
+    assert_eq!(sense.id.value, "00000000-0000-4000-8000-000000000002");
+    assert_eq!(sense.definition.value, definition);
+    assert_eq!(sense.examples.value.len(), 1);
+    assert_eq!(
+        sense.examples.value[0].value,
+        "They began negotiating {{in earnest}} on Monday.",
+    );
 }

@@ -1,17 +1,31 @@
 use std::sync::Arc;
 
+use serde::Deserialize;
+
 use super::into_located::IntoLocated;
-use super::word::Word;
+use super::note::Note;
 
 use crate::ParseError;
 use crate::source::Source;
 use crate::source::SourceSpan;
-use crate::unvalidated::UnvalidatedWord;
+use crate::unvalidated::UnvalidatedNote;
 
-pub fn parse_yaml(input: Source) -> Result<UnvalidatedWord, ParseError> {
-    let options = serde_saphyr::options! { with_snippet: false };
-    let entry: Word = match serde_saphyr::from_str_with_options(input.inner(), options) {
-        Ok(entry) => entry,
+#[derive(Deserialize)]
+struct NoteHeader {
+    #[serde(rename = "type")]
+    kind: NoteKind,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum NoteKind {
+    Word,
+    Expression,
+}
+
+pub fn parse_yaml(input: Source) -> Result<UnvalidatedNote, ParseError> {
+    let note = match deserialize_note(input.inner()) {
+        Ok(note) => note,
         Err(e) => {
             return Err(ParseError {
                 format: "YAML",
@@ -22,9 +36,20 @@ pub fn parse_yaml(input: Source) -> Result<UnvalidatedWord, ParseError> {
         }
     };
 
-    let data = entry.into_located(Arc::new(input));
+    Ok(note.into_located(Arc::new(input)))
+}
 
-    Ok(data)
+fn deserialize_note(yaml: &str) -> Result<Note, serde_saphyr::Error> {
+    let options = serde_saphyr::options! { with_snippet: false };
+    let header: NoteHeader = serde_saphyr::from_str_with_options(yaml, options.clone())?;
+
+    // Reading the selected struct directly from YAML preserves its field spans.
+    match header.kind {
+        NoteKind::Word => serde_saphyr::from_str_with_options(yaml, options).map(Note::Word),
+        NoteKind::Expression => {
+            serde_saphyr::from_str_with_options(yaml, options).map(Note::Expression)
+        }
+    }
 }
 
 fn yaml_error_span(error: &serde_saphyr::Error, input: &str) -> Option<SourceSpan> {

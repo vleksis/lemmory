@@ -1,4 +1,3 @@
-schema: vocabulary/v1
 id: 00000000-0000-4000-8000-000000000001
 term: charge
 pronunciation: "/tʃɑːdʒ/"
@@ -10,3 +9,5 @@ senses:
     cue: null
     examples:
       - "I need to {{charge}} my phone."
+
+type: word

@@ -7,7 +7,6 @@ use super::fields::UnvalidatedDefinition;
 use super::fields::UnvalidatedEntryId;
 use super::fields::UnvalidatedPos;
 use super::fields::UnvalidatedPronunciation;
-use super::fields::UnvalidatedSchema;
 use super::fields::UnvalidatedSenseId;
 use super::fields::UnvalidatedTerm;
 use super::fields::validate_examples;
@@ -62,7 +61,6 @@ fn validate_word_senses(
 }
 
 pub fn validate_word(raw: UnvalidatedWord, ids: &mut IdLocator) -> Result<Word, Errors> {
-    let schema = raw.schema.map(UnvalidatedSchema).validate();
     let id = raw
         .id
         .map(UnvalidatedEntryId)
@@ -72,11 +70,9 @@ pub fn validate_word(raw: UnvalidatedWord, ids: &mut IdLocator) -> Result<Word, 
     let pronunciation = raw.pronunciation.map(UnvalidatedPronunciation).validate();
     let senses = validate_word_senses(raw.senses, ids);
 
-    let (schema, id, term, pronunciation, senses) =
-        collect!(schema, id, term, pronunciation, senses)?;
+    let (id, term, pronunciation, senses) = collect!(id, term, pronunciation, senses)?;
 
     Ok(Word::from_validated(
-        schema.into_inner(),
         id.into_inner(),
         term.into_inner(),
         pronunciation.into_inner(),

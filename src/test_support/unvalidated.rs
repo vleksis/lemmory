@@ -4,15 +4,14 @@
 )]
 
 use crate::note::Pos;
-use crate::note::Schema;
 use crate::source::Located;
 use crate::unvalidated::UnvalidatedLexicon;
+use crate::unvalidated::UnvalidatedNote;
 use crate::unvalidated::UnvalidatedWord;
 use crate::unvalidated::UnvalidatedWordSense;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct UnvalidatedEntryValues<'a> {
-    pub schema: &'a str,
     pub id: &'a str,
     pub term: &'a str,
     pub pronunciation: &'a str,
@@ -22,7 +21,6 @@ pub struct UnvalidatedEntryValues<'a> {
 impl<'a> UnvalidatedEntryValues<'a> {
     pub fn build_no_span(self) -> UnvalidatedWord {
         UnvalidatedWord {
-            schema: Located::no_span(self.schema),
             id: Located::no_span(self.id),
             term: Located::no_span(self.term),
             pronunciation: Located::no_span(self.pronunciation),
@@ -37,7 +35,6 @@ impl<'a> UnvalidatedEntryValues<'a> {
 
     pub fn valid_default() -> UnvalidatedEntryValues<'static> {
         UnvalidatedEntryValues::<'static> {
-            schema: Schema::V1.into(),
             id: "00000000-0000-4000-8000-000000000001",
             term: "light",
             pronunciation: "/laɪt/",
@@ -83,7 +80,7 @@ impl<'a> UnvalidatedSenseValues<'a> {
 }
 
 impl UnvalidatedLexicon {
-    pub(crate) fn from_entries(entries: impl Into<Vec<UnvalidatedWord>>) -> Self {
+    pub(crate) fn from_notes(entries: impl Into<Vec<UnvalidatedNote>>) -> Self {
         Self {
             entries: entries.into(),
         }
@@ -92,12 +89,11 @@ impl UnvalidatedLexicon {
 
 impl UnvalidatedWord {
     pub fn into_vocabulary(self) -> UnvalidatedLexicon {
-        UnvalidatedLexicon::from_entries([self])
+        UnvalidatedLexicon::from_notes([UnvalidatedNote::Word(self)])
     }
 
     pub fn values<'a>(&'a self) -> UnvalidatedEntryValues<'a> {
         UnvalidatedEntryValues {
-            schema: self.schema.as_inner(),
             id: self.id.as_inner(),
             term: self.term.as_inner(),
             pronunciation: self.pronunciation.as_inner(),
@@ -112,11 +108,6 @@ impl UnvalidatedWord {
 
     pub fn valid_default() -> Self {
         UnvalidatedEntryValues::valid_default().build_no_span()
-    }
-
-    pub fn with_schema(mut self, schema: impl Into<String>) -> Self {
-        self.schema.value = schema.into();
-        self
     }
 
     pub fn with_id(mut self, id: impl Into<String>) -> Self {

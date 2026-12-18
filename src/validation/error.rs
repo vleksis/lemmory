@@ -7,13 +7,11 @@ use uuid::Uuid;
 
 use crate::ExampleError;
 use crate::note::Pos;
-use crate::note::Schema;
 use crate::source::Located;
 use crate::source::Location;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TextField {
-    Schema,
     Term,
     Pronunciation,
     Pos,
@@ -27,7 +25,6 @@ pub enum TextField {
 impl std::fmt::Display for TextField {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            Self::Schema => "Schema",
             Self::Term => "Term",
             Self::Pronunciation => "pronunciation",
             Self::Pos => "Part of speech",
@@ -62,8 +59,8 @@ pub enum ValidationError {
         field: TextField,
         violation: TextViolation,
     },
-    #[error("Unsupported schema. Expected {}", Schema::VARIANTS.join(" or "))]
-    UnsupportedSchema,
+    #[error("Validation currently supports word notes only")]
+    UnsupportedExpression,
     #[error("Entry must have at least 1 sense")]
     EmptySenses,
     #[error("Sense must have at least one example")]

@@ -1,5 +1,5 @@
-# Vocabulary entry schema version
-schema: vocabulary/v1
+# Word note
+type: word
 
 # Globally unique, immutable UUIDv4 in lowercase, hyphenated form
 id: "<entry-uuid>"

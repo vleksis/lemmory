@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use serde::Deserialize;
+use serde::de::IgnoredAny;
 use serde_saphyr::Spanned;
 
 use crate::source::Source;
@@ -12,7 +13,8 @@ use super::into_located::IntoLocated;
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Word {
-    schema: Spanned<String>,
+    #[serde(rename = "type")]
+    _kind: IgnoredAny,
     id: Spanned<String>,
     term: Spanned<String>,
     pronunciation: Spanned<String>,
@@ -34,7 +36,6 @@ impl IntoLocated for Word {
 
     fn into_located(self, source: Arc<Source>) -> Self::Output {
         UnvalidatedWord {
-            schema: self.schema.into_located(source.clone()),
             id: self.id.into_located(source.clone()),
             term: self.term.into_located(source.clone()),
             pronunciation: self.pronunciation.into_located(source.clone()),

@@ -2,7 +2,6 @@ use crate::source::Located;
 
 #[derive(Debug)]
 pub(crate) struct UnvalidatedWord {
-    pub schema: Located<String>,
     pub id: Located<String>,
     pub term: Located<String>,
     pub pronunciation: Located<String>,
@@ -19,6 +18,34 @@ pub(crate) struct UnvalidatedWordSense {
 }
 
 #[derive(Debug)]
+#[cfg_attr(
+    not(test),
+    expect(dead_code, reason = "Expression validation is not implemented yet.")
+)]
+pub(crate) struct UnvalidatedExpression {
+    pub id: Located<String>,
+    pub term: Located<String>,
+    pub senses: Located<Vec<UnvalidatedExpressionSense>>,
+}
+
+#[derive(Debug)]
+#[cfg_attr(
+    not(test),
+    expect(dead_code, reason = "Expression validation is not implemented yet.")
+)]
+pub(crate) struct UnvalidatedExpressionSense {
+    pub id: Located<String>,
+    pub definition: Located<String>,
+    pub examples: Located<Vec<Located<String>>>,
+}
+
+#[derive(Debug)]
+pub(crate) enum UnvalidatedNote {
+    Word(UnvalidatedWord),
+    Expression(UnvalidatedExpression),
+}
+
+#[derive(Debug)]
 pub struct UnvalidatedLexicon {
-    pub(crate) entries: Vec<UnvalidatedWord>,
+    pub(crate) entries: Vec<UnvalidatedNote>,
 }

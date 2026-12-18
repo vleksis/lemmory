@@ -1,4 +1,4 @@
-schema: vocabulary/v1
+type: word
 id: c6699110-e86c-4d7b-a4ab-dbc8f8835220
 term: buffet
 pronunciation: /ˈbʊfeɪ/ (noun), /ˈbʌfɪt/ (verb)  # TODO: Make it per sense

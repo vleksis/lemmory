@@ -4,12 +4,10 @@ use crate::ExampleText;
 
 use super::EntryId;
 use super::Pos;
-use super::Schema;
 use super::SenseId;
 
 #[derive(Debug, Serialize, Clone)]
 pub struct Word {
-    schema: Schema,
     id: EntryId,
     term: String,
     pronunciation: String,
@@ -18,14 +16,12 @@ pub struct Word {
 
 impl Word {
     pub(crate) fn from_validated(
-        schema: Schema,
         id: EntryId,
         term: String,
         pronunciation: String,
         senses: Vec<WordSense>,
     ) -> Self {
         Self {
-            schema,
             id,
             term,
             pronunciation,
