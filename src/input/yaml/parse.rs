@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use super::into_located::IntoLocated;
-use super::word::YamlEntry;
+use super::word::Word;
 
 use crate::ParseError;
 use crate::source::Source;
@@ -10,7 +10,7 @@ use crate::unvalidated::UnvalidatedWord;
 
 pub fn parse_yaml(input: Source) -> Result<UnvalidatedWord, ParseError> {
     let options = serde_saphyr::options! { with_snippet: false };
-    let entry: YamlEntry = match serde_saphyr::from_str_with_options(input.inner(), options) {
+    let entry: Word = match serde_saphyr::from_str_with_options(input.inner(), options) {
         Ok(entry) => entry,
         Err(e) => {
             return Err(ParseError {

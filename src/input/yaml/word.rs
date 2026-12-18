@@ -11,17 +11,17 @@ use super::into_located::IntoLocated;
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct YamlEntry {
+pub struct Word {
     schema: Spanned<String>,
     id: Spanned<String>,
     term: Spanned<String>,
     pronunciation: Spanned<String>,
-    senses: Spanned<Vec<YamlSense>>,
+    senses: Spanned<Vec<WordSense>>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct YamlSense {
+pub struct WordSense {
     id: Spanned<String>,
     pos: Spanned<String>,
     definition: Spanned<String>,
@@ -29,7 +29,7 @@ pub struct YamlSense {
     examples: Spanned<Vec<Spanned<String>>>,
 }
 
-impl IntoLocated for YamlEntry {
+impl IntoLocated for Word {
     type Output = UnvalidatedWord;
 
     fn into_located(self, source: Arc<Source>) -> Self::Output {
@@ -46,7 +46,7 @@ impl IntoLocated for YamlEntry {
     }
 }
 
-impl IntoLocated for YamlSense {
+impl IntoLocated for WordSense {
     type Output = UnvalidatedWordSense;
 
     fn into_located(self, source: Arc<Source>) -> Self::Output {
