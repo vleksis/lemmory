@@ -1,0 +1,21 @@
+type: word
+id: 4977397a-696d-44fa-951d-6233445ef86e
+term: nickel
+pronunciation: /ˈnɪkəl/
+senses:
+  - id: 4da2a4cc-640b-4291-9ad1-99f14ea7ef58
+    pos: noun
+    definition: A hard, silvery metal used in alloys, coins, and protective coatings.
+    cue: metal
+    examples:
+      - A thin layer of {{nickel}} gave the handle its shine.
+      - The mine supplied {{nickel}} to a battery manufacturer.
+      - She buys {{nickel}}-free earrings because ordinary ones irritate her ears.
+  - id: f77f36d1-1a87-4d40-a747-153cff973280
+    pos: noun
+    definition: A coin worth five cents in the United States or Canada.
+    cue: money
+    examples:
+      - He fished a {{nickel}} out of the lining of his coat.
+      - We were one {{nickel}} short of the bus fare.
+      - The collector turned the old {{nickel}} over to see the buffalo on the back.

@@ -1,0 +1,12 @@
+type: word
+id: f6009317-f2b0-48d1-9876-2def30253be7
+term: reputed
+pronunciation: /rɪˈpjuːtɪd/
+senses:
+  - id: a17bd2d3-f588-402c-9fee-46f2a0b36a26
+    pos: adjective
+    definition: Widely believed to be a particular thing or to have a particular quality, although the belief may be hard to prove.
+    examples:
+      - The cellar is {{reputed}} to extend under half the village.
+      - A {{reputed}} expert on old coins offered to examine the find.
+      - Despite its {{reputed}} healing powers, the spring attracted few visitors.

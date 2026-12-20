@@ -1,0 +1,28 @@
+type: word
+id: ecab5f29-5739-40a6-8e38-b2b7fe05cad2
+term: stern
+pronunciation: /stɜːn/
+senses:
+  - id: 879d7bec-9fdd-41c5-b71e-7f47730f4fd3
+    pos: adjective
+    definition: Strict or serious in a way that allows little room for argument or amusement.
+    cue: manner
+    examples:
+      - One {{stern}} look from the librarian silenced the whole table.
+      - The judge issued a {{stern}} warning about interrupting witnesses.
+      - Her letters grew {{sterner}} with each missed payment.
+  - id: 9729e323-04e1-4464-be5a-6f0cca94d34b
+    pos: adjective
+    definition: Demanding great effort, skill, or determination.
+    cue: difficulty
+    examples:
+      - The long uphill finish was a {{stern}} test of the young cyclist's legs.
+      - Winning back the crew's trust proved a {{sterner}} challenge than fixing the boat.
+      - The champions faced their {{sternest}} opposition in the semifinal.
+  - id: 72a90750-b81c-46cc-81f1-4b2d365014b1
+    pos: noun
+    definition: The back end of a boat or ship.
+    examples:
+      - The boat's name was painted across its {{stern}}.
+      - I sat in the {{stern}} to balance the weight of the bags up front.
+      - As the ferry pulled away, gulls gathered behind the {{stern}}.

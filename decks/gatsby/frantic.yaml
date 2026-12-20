@@ -1,0 +1,21 @@
+type: word
+id: d414a4d4-0df4-4bbe-bd66-bc49d730664f
+term: frantic
+pronunciation: /ˈfræntɪk/
+senses:
+  - id: 05706e89-84ed-48b4-852b-fd2e8a4e0124
+    pos: adjective
+    definition: So worried or frightened that it is difficult to stay calm.
+    cue: distress
+    examples:
+      - By the time the lost child was found, his parents were {{frantic}}.
+      - Her {{frantic}} voice on the phone told me something was wrong.
+      - The trapped bird grew {{frantic}} whenever anyone approached the window.
+  - id: d3c51724-c82d-43d4-9ebd-feb3c324bd29
+    pos: adjective
+    definition: Extremely hurried and full of urgent activity.
+    cue: activity
+    examples:
+      - We made a {{frantic}} dash for the last ferry.
+      - After a {{frantic}} morning in the kitchen, the wedding cake was finally ready.
+      - The band took the final chorus at a {{frantic}} pace.

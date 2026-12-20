@@ -1,0 +1,29 @@
+type: word
+id: 2117e26a-6078-4c18-b585-a282650a4336
+term: cricket
+pronunciation: /ˈkrɪkɪt/
+senses:
+  - id: 20038667-8283-4a78-aef3-859811d4b000
+    pos: noun
+    definition: A jumping insect whose males typically make a chirping sound by rubbing their wings together.
+    cue: insect
+    examples:
+      - A {{cricket}} chirped somewhere behind the stove.
+      - The gecko snapped up a {{cricket}} before it could jump away.
+      - By dusk the grass was alive with the sound of {{crickets}}.
+  - id: eece5d03-fc49-4ea9-80ee-c12e954c04be
+    pos: noun
+    definition: A game in which two teams take turns batting and bowling, and score runs while defending wickets.
+    cue: sport
+    examples:
+      - We played {{cricket}} on the beach with a tennis ball and a plank.
+      - Rain interrupted the {{cricket}} just as our captain came out to bat.
+      - Listening to {{cricket}} on the radio helped her learn what a wicket was.
+  - id: fb6fd432-3907-4c3a-9900-71982d0da6d3
+    pos: noun
+    definition: In the plural, silence when a reply or reaction was expected.
+    cue: informal response
+    examples:
+      - I asked who wanted to organise the reunion and got {{crickets}}.
+      - Her first joke brought the house down, but the second got nothing but {{crickets}}.
+      - Three emails to the landlord, and all I've heard so far is {{crickets}}.

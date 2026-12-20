@@ -1,0 +1,19 @@
+type: word
+id: 5fe8d918-5d55-4a15-9e2d-efaa1bad239f
+term: molar
+pronunciation: /ˈməʊlə/
+senses:
+  - id: 088d18e4-e2a4-4055-94a1-f0204ab97bea
+    pos: noun
+    definition: One of the broad teeth at the back of the mouth used for grinding food.
+    examples:
+      - I cracked a {{molar}} on an olive stone.
+      - The horse ground the hay between its {{molars}}.
+      - On the plaster model, the dentist pointed out the missing lower {{molar}}.
+  - id: 271f58b9-f2a5-4ce8-96fa-4c6286ef9346
+    pos: adjective
+    definition: Relating to a mole as a unit for measuring an amount of substance, including the number of moles in a litre of solution.
+    examples:
+      - Students used the formula to calculate the {{molar}} mass of the salt.
+      - The chemist recorded the {{molar}} concentration alongside the temperature.
+      - Both samples contained the two gases in the same {{molar}} ratio.

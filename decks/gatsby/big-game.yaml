@@ -1,0 +1,12 @@
+type: word
+id: 65514980-f66e-47c8-bfc7-c6222167d610
+term: big game
+pronunciation: /ˌbɪɡ ˈɡeɪm/
+senses:
+  - id: d953d2ab-ed3b-49b2-8cd5-fe31c19c6cbe
+    pos: noun
+    definition: Large wild animals, such as elephants and lions, considered as a group when people hunt them.
+    examples:
+      - The old hunting lodge was built for visitors who came to hunt {{big game}}.
+      - A licence to shoot rabbits did not cover {{big game}}.
+      - The expedition's photographs of {{big game}} proved more valuable than its trophies.

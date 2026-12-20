@@ -1,0 +1,12 @@
+type: word
+id: c3e86cb7-565d-41bc-9b3f-9e458b52f357
+term: spire
+pronunciation: /spaɪə/
+senses:
+  - id: 5b4fef97-d7f5-4749-b9a3-92673215321c
+    pos: noun
+    definition: A tall structure that rises to a point, especially on top of a church tower.
+    examples:
+      - From our attic window we could see the church {{spire}} above the poplars.
+      - A steeplejack climbed the {{spire}} to repair the weather vane.
+      - In the mist, the university's towers and {{spires}} seemed to float above the roofs.

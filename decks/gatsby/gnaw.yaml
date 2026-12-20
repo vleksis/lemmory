@@ -1,0 +1,21 @@
+type: word
+id: d4655d6c-0ab3-40e9-aa83-f1cebd854c03
+term: gnaw
+pronunciation: /nɔː/
+senses:
+  - id: 1fdccd23-8288-415d-b4d2-5edc36967f9a
+    pos: verb
+    definition: To bite or wear something away by chewing it repeatedly.
+    cue: teeth
+    examples:
+      - The puppy {{gnawed}} the corner of my suitcase while I was packing.
+      - Mice had {{gnawed}} a hole in the bottom of the flour sack.
+      - We sat on the steps {{gnawing}} the last bits of meat off the ribs.
+  - id: cd34e4d9-9bba-4632-8bc9-3d96c69f1538
+    pos: verb
+    definition: To cause someone persistent worry, guilt, or physical discomfort.
+    cue: distress
+    examples:
+      - A doubt began to {{gnaw}} at her as soon as she posted the letter.
+      - Hunger {{gnawed}} at him long before the lunch bell rang.
+      - What {{gnawed}} at me was that I had never thanked him.

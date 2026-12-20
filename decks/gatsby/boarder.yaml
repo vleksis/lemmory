@@ -1,0 +1,21 @@
+type: word
+id: f9882750-ed0c-45d0-ad84-d4bc157253f2
+term: boarder
+pronunciation: /ˈbɔːdə/
+senses:
+  - id: 21b13073-5783-45ae-9d0d-7a014fd347c8
+    pos: noun
+    definition: Someone who pays to live and eat in another person's home.
+    cue: lodging
+    examples:
+      - When the factory opened, my grandmother took in two {{boarders}}.
+      - Breakfast was included, but each {{boarder}} did their own washing.
+      - One of our former {{boarders}} still sends us a card every Christmas.
+  - id: c571e0a9-499d-48a5-9834-e32aa5651121
+    pos: noun
+    definition: A pupil who lives at school during the term.
+    cue: school
+    examples:
+      - The day pupils went home at four while the {{boarders}} stayed for supper.
+      - At thirteen she became a weekly {{boarder}} and spent weekends with her parents.
+      - Only the {{boarders}} knew which staircase creaked after lights out.

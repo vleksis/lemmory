@@ -1,0 +1,21 @@
+type: word
+id: a08254e8-0379-4da4-8ab9-5412e1cb912c
+term: beau
+pronunciation: /bəʊ/
+senses:
+  - id: ab28bd27-ec0f-4879-9027-9e90f0b21f1c
+    pos: noun
+    definition: An old-fashioned word for a boyfriend or a man who is courting someone.
+    cue: romance
+    examples:
+      - Her new {{beau}} came to Sunday lunch carrying a bunch of sweet peas.
+      - My aunt kept the postcards her {{beaux}} had sent her before she married.
+      - Nobody at the dance recognised the shy boy as her childhood {{beau}}.
+  - id: 73457333-7a4b-465f-a792-9000ca414426
+    pos: noun
+    definition: In older writing, a fashionable man who takes particular care over his clothes and appearance.
+    cue: fashion
+    examples:
+      - The portrait shows a Regency {{beau}} adjusting his elaborate neckcloth.
+      - Even the {{beaux}} of Bath asked who had cut his coat.
+      - As the town's best-known {{beau}}, he could set a fashion simply by changing his hat.

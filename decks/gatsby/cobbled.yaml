@@ -1,0 +1,12 @@
+type: word
+id: 1a62113b-a9a8-4dab-8b5a-b9ee3e5cde1d
+term: cobbled
+pronunciation: /ˈkɒbəld/
+senses:
+  - id: 9fe75d45-c542-4976-8ba4-73c8612e0a89
+    pos: adjective
+    definition: Paved with small rounded stones.
+    examples:
+      - The suitcase rattled over the {{cobbled}} courtyard.
+      - Rain made the steep {{cobbled}} street difficult to climb.
+      - A strip of the old {{cobbled}} road came to light beneath the tarmac.

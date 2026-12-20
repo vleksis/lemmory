@@ -1,0 +1,19 @@
+type: word
+id: 79753558-d57b-45b6-9153-f52e1d0ecf5d
+term: Presbyterian
+pronunciation: /ˌprezbɪˈtɪəriən/
+senses:
+  - id: 942ef363-0cf2-4015-89fe-e9c0346c0988
+    pos: adjective
+    definition: Belonging to a Protestant Christian tradition in which elders share responsibility for governing the church.
+    examples:
+      - The old {{Presbyterian}} church still holds a service every Sunday.
+      - My father was raised in a {{Presbyterian}} family in Glasgow.
+      - The historian traced the spread of {{Presbyterian}} ideas through letters and sermons.
+  - id: a27ad8cb-6d42-46e2-acb9-f9b29fa483b8
+    pos: noun
+    definition: A member of a Protestant church governed by councils of elders.
+    examples:
+      - Her father was a {{Presbyterian}} and her mother a Catholic.
+      - Local {{Presbyterians}} raised the money to build a meeting house.
+      - As a lifelong {{Presbyterian}}, he knew many of the hymns by heart.

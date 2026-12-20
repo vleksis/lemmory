@@ -1,0 +1,37 @@
+type: word
+id: 35bbfbe1-fe6a-4cc1-a8ce-55510271de8d
+term: traction
+pronunciation: /ˈtrækʃən/
+senses:
+  - id: 897fc2b5-3173-49fc-b3c8-500c2224ae37
+    pos: noun
+    definition: The power used to pull a vehicle, especially a train or tram.
+    cue: railways
+    examples:
+      - Electric {{traction}} replaced horses on the city's busiest tram route.
+      - The museum runs its passenger trains under steam {{traction}} on Sundays.
+      - With the overhead wires down, the railway switched to diesel {{traction}}.
+  - id: 0de70b2f-057e-43f9-8c01-ac5b72af256e
+    pos: noun
+    definition: The grip that keeps a wheel, shoe, or other surface from slipping.
+    cue: grip
+    examples:
+      - The tyres lost {{traction}} on the wet leaves.
+      - Her new boots gave her enough {{traction}} to climb the muddy bank.
+      - Sand scattered over the ice improved {{traction}} at the entrance.
+  - id: 8a8e5fcb-2a3b-4bb3-bc6f-455362d73a87
+    pos: noun
+    definition: Growing acceptance or support that helps an idea or project succeed.
+    cue: public support
+    examples:
+      - The campaign gained {{traction}} when local shopkeepers joined in.
+      - His explanation found little {{traction}} among the jurors.
+      - A few early sales gave the business enough {{traction}} to attract an investor.
+  - id: 77b58e4f-33da-459b-bfa1-8fbcae9548a8
+    pos: noun
+    definition: A steady pulling force applied to part of the body to hold it in position or bring bones into alignment.
+    cue: medical treatment
+    examples:
+      - He spent the first week after the accident with his leg in {{traction}}.
+      - The old photograph shows the weights once used to apply {{traction}} to a broken thighbone.
+      - Once she was out of {{traction}}, she could sit up to read.

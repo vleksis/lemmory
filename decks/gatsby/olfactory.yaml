@@ -1,0 +1,12 @@
+type: word
+id: 148fd017-7f11-4ed8-9243-830dabe4388d
+term: olfactory
+pronunciation: /ɒlˈfæktəri/
+senses:
+  - id: 6a52bffc-997f-438e-baae-4426012299ff
+    pos: adjective
+    definition: Relating to the sense of smell.
+    examples:
+      - The dog followed {{olfactory}} clues that its handler could never detect.
+      - For her test of {{olfactory}} memory, each volunteer was given six jars of spices.
+      - The installation added an {{olfactory}} element to the exhibition by releasing the scent of pine.

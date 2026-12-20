@@ -1,0 +1,19 @@
+type: word
+id: 4412438d-a12f-4271-920e-83e425418eff
+term: slum
+pronunciation: /slʌm/
+senses:
+  - id: 2cf8134d-0a4f-42ff-a418-15f455f73f96
+    pos: noun
+    definition: A poor part of a city where housing is overcrowded or in very bad condition.
+    examples:
+      - Residents of the {{slum}} shared a single water tap between twenty families.
+      - The old map marks a {{slum}} where the central station now stands.
+      - She grew up in the {{slums}} and later campaigned for better housing.
+  - id: 932b4b9d-c936-4a22-8a7f-cd6bd87af560
+    pos: verb
+    definition: To spend time in conditions less comfortable or fashionable than one is used to, often for fun.
+    examples:
+      - Our tent had a proper bed, so we were hardly {{slumming}} it.
+      - The columnist accused the wealthy visitors of {{slumming}} for the weekend.
+      - She was used to first-class travel and joked that taking the bus meant {{slumming}} it.

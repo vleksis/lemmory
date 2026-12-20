@@ -1,0 +1,12 @@
+type: word
+id: 5fb7b28a-aef9-4eec-908d-b5eea7a1fa76
+term: yolk
+pronunciation: /jəʊk/
+senses:
+  - id: e02af7d0-0bdc-4c19-8f06-d9a6f75b9777
+    pos: noun
+    definition: The usually yellow centre of an egg that provides food for the developing animal.
+    examples:
+      - The recipe calls for two egg {{yolks}} and one whole egg.
+      - I dipped a piece of toast into the soft {{yolk}}.
+      - Hold the egg up to a light and you can see the shadow of the {{yolk}}.

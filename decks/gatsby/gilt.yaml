@@ -1,0 +1,36 @@
+type: word
+id: 863cfc7b-feaa-4e5a-a092-d74033f12373
+term: gilt
+pronunciation: /ɡɪlt/
+senses:
+  - id: 1a8ea59d-6cd6-483d-ba21-71ee932c8bef
+    pos: noun
+    definition: A thin layer of gold or gold-coloured material applied to a surface.
+    cue: decoration
+    examples:
+      - The {{gilt}} had worn off the arms of the chair.
+      - A fleck of {{gilt}} came away on the restorer's brush.
+      - Under the faded {{gilt}}, she could see the frame's dark wood.
+  - id: 1af95745-0d5e-4b84-b54f-496677568b91
+    pos: adjective
+    definition: Covered or decorated with a thin layer of gold or gold-coloured material.
+    examples:
+      - A {{gilt}} mirror hung above the fireplace.
+      - The date was stamped in {{gilt}} letters on the spine.
+      - From the pavement we could see the {{gilt}} dome catching the afternoon sun.
+  - id: 06f6fb0b-4a7d-4445-b371-d85172ddba24
+    pos: noun
+    definition: A bond issued by the British government.
+    cue: finance
+    examples:
+      - The pension fund holds a mixture of shares and {{gilts}}.
+      - She bought a {{gilt}} that would mature the year she retired.
+      - The price of the ten-year {{gilt}} fell after the announcement.
+  - id: 21f4264e-f7eb-4f3e-805c-44855d56f237
+    pos: noun
+    definition: A young female pig that has not yet had a litter.
+    cue: farming
+    examples:
+      - The farmer kept one {{gilt}} from the spring litter for breeding.
+      - At the show, the judge watched each {{gilt}} walk around the ring.
+      - The two {{gilts}} rooted side by side under the apple tree.

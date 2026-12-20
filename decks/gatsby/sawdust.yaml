@@ -1,0 +1,12 @@
+type: word
+id: aa7919d1-38d8-4fa7-bbe8-e54e391a84fa
+term: sawdust
+pronunciation: /ˈsɔːdʌst/
+senses:
+  - id: dd95339c-228f-4493-b568-53301f1589c0
+    pos: noun
+    definition: Fine particles of wood left behind when wood is cut with a saw.
+    examples:
+      - A pale line of {{sawdust}} marked each cut in the plywood.
+      - Before lunch the apprentice swept the {{sawdust}} off the workshop floor.
+      - The antique toy horse was stuffed with {{sawdust}}.

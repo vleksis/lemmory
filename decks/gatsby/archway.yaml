@@ -1,0 +1,12 @@
+type: word
+id: ec3fcc48-0b1e-44f9-a150-2b4f30b738d7
+term: archway
+pronunciation: /ˈɑːtʃweɪ/
+senses:
+  - id: 44f50ec4-21ec-4751-a8f9-f9f7fd76061d
+    pos: noun
+    definition: A passage or entrance with a curved structure over it.
+    examples:
+      - A narrow {{archway}} led from the square into a quiet courtyard.
+      - The removal van was too tall to fit through the {{archway}}.
+      - Two swallows had built a nest under the old brick {{archway}}.

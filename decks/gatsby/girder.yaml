@@ -1,0 +1,12 @@
+type: word
+id: 02debbe7-0f35-49fb-9616-5505e1b53e1d
+term: girder
+pronunciation: /ˈɡɜːdə/
+senses:
+  - id: c2f72353-f793-4f77-9f19-8c636dca0cb1
+    pos: noun
+    definition: A large, strong beam that supports part of a bridge, building, or other structure.
+    examples:
+      - A crane lifted the last steel {{girder}} into place.
+      - Pigeons nested on the {{girders}} high above the platforms.
+      - The lorry was too tall to pass beneath the bridge's lowest {{girder}}.

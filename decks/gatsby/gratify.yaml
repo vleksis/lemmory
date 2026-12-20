@@ -1,0 +1,21 @@
+type: word
+id: b33d4ced-eaed-44b7-8077-3eb63d26d8ab
+term: gratify
+pronunciation: /ˈɡrætɪfaɪ/
+senses:
+  - id: d42e6881-0863-41bb-8113-c5e33e4956e2
+    pos: verb
+    definition: To give someone pleasure or satisfaction.
+    cue: pleasure
+    examples:
+      - It {{gratified}} her to hear children singing a tune she had written.
+      - He looked quietly {{gratified}} when the whole table asked for seconds.
+      - Even a small sign that the seedlings had taken root would {{gratify}} the volunteers.
+  - id: 57903b7d-bfc8-4406-8f0b-9776c896dbd3
+    pos: verb
+    definition: To satisfy a wish, need, or desire.
+    cue: desire
+    examples:
+      - She opened the locked drawer at last to {{gratify}} her curiosity.
+      - The job {{gratified}} his longing to spend more time outdoors.
+      - The bakery's tiny chocolate tarts {{gratified}} my craving for something sweet.

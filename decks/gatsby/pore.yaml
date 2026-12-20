@@ -1,0 +1,19 @@
+type: word
+id: 99846e16-eeb9-4562-b9bc-ca16fc933440
+term: pore
+pronunciation: /pɔː/
+senses:
+  - id: ee297051-7f2d-4f74-8bb9-9866d2b37ade
+    pos: noun
+    definition: A tiny opening in skin, rock, or another material through which substances can pass.
+    examples:
+      - A bead of sweat appeared at every {{pore}} on his forehead.
+      - Under the microscope, we could see the {{pores}} in the leaf.
+      - The first coat of varnish sank into the {{pores}} of the oak.
+  - id: 8b86b5d7-2b98-4721-96c8-3e6e7a61d77a
+    pos: verb
+    definition: To look at or read something carefully for a long time.
+    examples:
+      - She {{pored}} over the faded map with a magnifying glass.
+      - We spent Sunday {{poring}} over seed catalogues for the new garden.
+      - The auditor will {{pore}} over every receipt before signing the accounts.

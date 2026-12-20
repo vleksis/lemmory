@@ -1,0 +1,12 @@
+type: word
+id: 8ecebb05-41a4-44a9-b615-288c61454677
+term: turbaned
+pronunciation: /ˈtɜːbənd/
+senses:
+  - id: 16534349-3eeb-40b0-a5d1-e21f2957d99c
+    pos: adjective
+    definition: Wearing a length of cloth wrapped around the head as a turban.
+    examples:
+      - My grandfather is the {{turbaned}} man in the front row of the photograph.
+      - The painter added a touch of white to the musician's {{turbaned}} head.
+      - Her red silk scarf gave her a {{turbaned}} silhouette against the window.
